@@ -337,22 +337,48 @@ footer p{font-size:12px;color:#bda28a}
   <p>Create smarter. Publish better. Grow faster.</p>
 </footer>
 
+
 <div class="modal" id="loginModal" onclick="outsideClose(event)">
   <div class="modal-box">
+
     <button class="close" onclick="closeLogin()" aria-label="Close">×</button>
+
     <h2>Welcome, Creator!</h2>
     <p>Your creative workspace is just one step away.</p>
-    <button class="btn" onclick="demoMessage()">Continue with Google</button>
+
+    <button class="btn" onclick="signInWithGoogle()">
+      Continue with Google
+    </button>
+
     <div style="text-align:center;margin:15px">or</div>
+
     <label for="email">Email address</label>
-    <input id="email" type="email" placeholder="you@example.com">
-    <button class="btn btn-light" onclick="demoMessage()">Continue with email</button>
-    <p class="notice">
-      Account authentication is being connected. These buttons are currently
-      a visual preview and do not sign you in yet.
-    </p>
+    <input
+      id="email"
+      type="email"
+      placeholder="you@example.com"
+    >
+
+    <label for="password">Password</label>
+    <input
+      id="password"
+      type="password"
+      placeholder="Enter your password"
+    >
+
+    <button class="btn btn-light" onclick="signInWithEmail()">
+      Sign in with email
+    </button>
+
+    <button class="btn btn-light" onclick="signUpWithEmail()">
+      Create account
+    </button>
+
+    <p id="authMessage" class="notice"></p>
+
   </div>
 </div>
+  
 
 <script>
 function openLogin(event){
