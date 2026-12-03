@@ -4,214 +4,370 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TECHNORYN AI Creator</title>
+<meta name="theme-color" content="#38251e">
+<title>TECHNORYN AI Creator | Create Smarter</title>
+<meta name="description" content="Your AI-powered creative workspace. Create smarter, publish better and grow faster with TECHNORYN AI Creator.">
+
 <style>
 :root {
   --brown:#38251e;
-  --dark:#251813;
-  --cream:#fff5e5;
-  --panel:#f6e7d0;
-  --gold:#e7b95f;
-  --caramel:#a9693e;
-  --text:#38251e;
+  --dark:#241710;
+  --cream:#fff5e6;
+  --beige:#f3e3cb;
+  --gold:#e9bd68;
+  --caramel:#a9683c;
+  --muted:#d6bda5;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--brown);color:var(--cream);
-  font-family:Arial,sans-serif;
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--brown);
 }
+button,a{font:inherit}
+a{text-decoration:none;color:inherit}
 header{
-  padding:20px 6%;display:flex;justify-content:space-between;
-  align-items:center;border-bottom:1px solid #72513d;
+  background:var(--brown);
+  color:var(--cream);
+  padding:18px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
 .logo{font-size:19px;font-weight:800;letter-spacing:1px}
 .logo span{color:var(--gold)}
-.credits{
-  background:#594033;padding:10px 15px;border-radius:20px;
-  font-size:13px;color:var(--gold)
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:14px;color:#f4dfc5}
+nav a:hover{color:var(--gold)}
+.btn{
+  display:inline-block;
+  border:0;
+  border-radius:10px;
+  padding:13px 21px;
+  background:var(--caramel);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
 }
-main{max-width:1100px;margin:auto;padding:35px 20px}
-.welcome h1{font-size:30px;margin-bottom:8px}
-.welcome p{color:#ddc8b3}
-.stats{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:15px;margin:25px 0;
+.btn:hover{background:#89512f}
+.btn-light{background:var(--gold);color:var(--brown)}
+.btn-outline{
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--cream);
 }
-.card{
-  background:var(--panel);color:var(--text);
-  padding:20px;border-radius:17px;
+.hero{
+  background:linear-gradient(125deg,#38251e,#563b2b);
+  color:var(--cream);
+  padding:95px 8% 105px;
+  text-align:center;
 }
-.card small{color:#85654f}
-.card h2{margin:10px 0;font-size:27px}
-.section-title{margin:35px 0 15px}
-.tools{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:15px;
+.hero .eyebrow{
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:bold;
 }
-.tool{
-  background:var(--cream);color:var(--text);
-  padding:20px;border-radius:16px;cursor:pointer;
-  border:2px solid transparent;transition:.2s;
+.hero h1{
+  max-width:850px;
+  margin:22px auto;
+  font-size:clamp(38px,7vw,66px);
+  line-height:1.12;
 }
-.tool:hover,.tool.active{border-color:var(--gold);transform:translateY(-2px)}
-.tool .emoji{font-size:26px}
-.tool h3{margin:12px 0 7px}
-.tool p{font-size:13px;color:#806650;line-height:1.5}
-.generator{
-  background:var(--panel);color:var(--text);
-  padding:22px;border-radius:18px;margin-top:25px;
+.hero h1 span{color:var(--gold)}
+.hero p{
+  color:#e1cbb4;
+  max-width:620px;
+  margin:0 auto 30px;
+  line-height:1.8;
+  font-size:17px;
 }
-label{display:block;margin:15px 0 8px;font-weight:bold}
-input,select,textarea{
-  width:100%;padding:13px;border:1px solid #d5b99b;
-  border-radius:10px;background:#fffaf2;font-size:15px;
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.section{padding:75px 8%;text-align:center}
+.section h2{font-size:32px;margin:0 0 13px}
+.section-intro{
+  color:#866b56;
+  max-width:620px;
+  margin:0 auto 35px;
+  line-height:1.7;
 }
-textarea{min-height:110px;resize:vertical}
-button{
-  background:var(--caramel);color:white;border:0;
-  padding:13px 20px;border-radius:10px;font-weight:bold;
-  cursor:pointer;margin-top:15px;
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+  max-width:1100px;
+  margin:auto;
 }
-button:hover{background:#89502e}
-.output{
-  margin-top:18px;padding:15px;background:#fffaf2;
-  border-radius:10px;white-space:pre-wrap;min-height:55px;
+.feature{
+  background:white;
+  border:1px solid #ead8c1;
+  padding:25px;
+  border-radius:17px;
+  text-align:left;
 }
-footer{text-align:center;padding:30px;color:#c9ae98;font-size:12px}
-.hidden{display:none}
-@media(max-width:500px){
-  .welcome h1{font-size:25px}
-  header{padding:16px}
+.feature .emoji{font-size:29px}
+.feature h3{margin:14px 0 9px}
+.feature p{font-size:14px;color:#806650;line-height:1.7}
+.platforms{background:var(--beige)}
+.platform-list{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  max-width:850px;
+  margin:30px auto 0;
+}
+.platform{
+  background:#fff8ed;
+  border:1px solid #e4c9a8;
+  border-radius:30px;
+  padding:13px 19px;
+  font-weight:bold;
+}
+.credit-card{
+  max-width:650px;
+  margin:auto;
+  background:var(--brown);
+  color:var(--cream);
+  padding:35px 25px;
+  border-radius:22px;
+}
+.credit-card h2{color:var(--gold)}
+.credit-number{font-size:54px;font-weight:bold;margin:15px}
+.credit-card p{color:#e3cbb2;line-height:1.7}
+.cta{
+  background:#e9d4b8;
+  padding:70px 20px;
+  text-align:center;
+}
+.cta p{color:#806650;line-height:1.7}
+footer{
+  background:var(--dark);
+  color:#e6cfb7;
+  padding:35px 8%;
+  text-align:center;
+}
+footer p{font-size:12px;color:#bda28a}
+.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:18px}
+.footer-links a{font-size:13px}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#160e0bcf;
+  z-index:30;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+}
+.modal.show{display:flex}
+.modal-box{
+  width:100%;
+  max-width:410px;
+  background:var(--cream);
+  border-radius:20px;
+  padding:28px;
+  position:relative;
+}
+.modal-box h2{margin-top:0}
+.modal-box p{color:#806650;line-height:1.5;font-size:14px}
+.modal-box label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
+.modal-box input{
+  width:100%;
+  padding:13px;
+  border:1px solid #ddc6a9;
+  border-radius:9px;
+  background:white;
+}
+.modal-box button{width:100%;margin-top:13px}
+.close{
+  position:absolute;
+  right:18px;
+  top:13px;
+  border:0;
+  background:transparent;
+  font-size:25px;
+  cursor:pointer;
+  color:var(--brown);
+}
+.notice{
+  background:#f3e3cb;
+  padding:12px;
+  border-radius:9px;
+  font-size:12px!important;
+}
+@media(max-width:650px){
+  header{padding:16px 5%}
+  nav{gap:12px}
+  nav a:not(.nav-signin){display:none}
+  .logo{font-size:15px}
+  .hero{padding:75px 7%}
+  .section{padding:60px 6%}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">TECHNORYN <span>AI</span> CREATOR</div>
-  <div class="credits">✦ 100 Free Credits</div>
+  <a class="logo" href="#">TECHNORYN <span>AI</span></a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#platforms">Platforms</a>
+    <a href="#credits">Free credits</a>
+    <a class="btn btn-outline nav-signin" href="#" onclick="openLogin(event)">Sign in</a>
+  </nav>
 </header>
 
-<main>
-  <section class="welcome">
-    <h1>Create smarter. Publish better. Grow faster.</h1>
-    <p>Your creative workspace for every social platform.</p>
-  </section>
+<section class="hero">
+  <div class="eyebrow">INTRODUCING TECHNORYN AI CREATOR</div>
+  <h1>Create smarter.<br><span>Publish better.</span><br>Grow faster.</h1>
+  <p>
+    Your creative journey deserves better tools.
+    Discover an intelligent workspace for social media creators,
+    content ideas, scripts, captions and more.
+  </p>
+  <div class="hero-actions">
+    <button class="btn btn-light" onclick="openLogin()">Start Creating →</button>
+    <a class="btn btn-outline" href="#features">Explore Features</a>
+  </div>
+</section>
 
-  <section class="stats">
-    <div class="card">
-      <small>Monthly free credits</small>
-      <h2>100</h2>
-      <small>Demo display · Not connected yet</small>
-    </div>
-    <div class="card">
-      <small>Creations</small>
-      <h2 id="creationCount">0</h2>
-      <small>Created in this session</small>
-    </div>
-    <div class="card">
-      <small>Platforms</small>
-      <h2>6</h2>
-      <small>Your social channels</small>
-    </div>
-  </section>
+<section class="section" id="features">
+  <h2>Everything creators need</h2>
+  <p class="section-intro">
+    Spend less time struggling with ideas and more time creating
+    content your audience loves.
+  </p>
 
-  <h2 class="section-title">Choose your creative tool</h2>
-  <section class="tools">
-    <div class="tool" onclick="chooseTool('Caption Generator','Write an engaging caption for your post.')">
-      <div class="emoji">✍️</div><h3>Caption Generator</h3>
-      <p>Create engaging captions and descriptions.</p>
-    </div>
-    <div class="tool" onclick="chooseTool('Video Script Writer','Write a video script for your audience.')">
-      <div class="emoji">🎬</div><h3>Video Script Writer</h3>
-      <p>Plan videos with compelling scripts.</p>
-    </div>
-    <div class="tool" onclick="chooseTool('Title & Hook Generator','Create attention-grabbing titles and hooks.')">
-      <div class="emoji">⚡</div><h3>Titles & Hooks</h3>
-      <p>Make people stop scrolling.</p>
-    </div>
-    <div class="tool" onclick="chooseTool('Hashtag Generator','Suggest relevant hashtags for your content.')">
-      <div class="emoji">#️⃣</div><h3>Hashtag Generator</h3>
-      <p>Discover hashtags for your content.</p>
-    </div>
-    <div class="tool" onclick="chooseTool('Content Ideas','Suggest fresh content ideas for your niche.')">
-      <div class="emoji">💡</div><h3>Content Ideas</h3>
-      <p>Find inspiration for your next post.</p>
-    </div>
-    <div class="tool" onclick="chooseTool('Thumbnail Concepts','Describe an attractive video thumbnail concept.')">
-      <div class="emoji">🖼️</div><h3>Thumbnail Concepts</h3>
-      <p>Plan eye-catching thumbnail designs.</p>
-    </div>
-    <div class="tool" onclick="chooseTool('Content Strategy','Create a practical social media content strategy.')">
-      <div class="emoji">📈</div><h3>Content Strategy</h3>
-      <p>Build a smarter publishing plan.</p>
-    </div>
-    <div class="tool" onclick="chooseTool('Content Calendar','Plan your upcoming publishing schedule.')">
-      <div class="emoji">📅</div><h3>Content Calendar</h3>
-      <p>Organise your upcoming posts.</p>
-    </div>
-  </section>
+  <div class="features">
+    <article class="feature">
+      <div class="emoji">✍️</div>
+      <h3>AI Captions</h3>
+      <p>Write engaging captions and descriptions for your posts.</p>
+    </article>
+    <article class="feature">
+      <div class="emoji">🎬</div>
+      <h3>Video Scripts</h3>
+      <p>Develop structured scripts for your next video.</p>
+    </article>
+    <article class="feature">
+      <div class="emoji">⚡</div>
+      <h3>Titles & Hooks</h3>
+      <p>Create compelling titles and opening lines.</p>
+    </article>
+    <article class="feature">
+      <div class="emoji">#️⃣</div>
+      <h3>Hashtags</h3>
+      <p>Find relevant hashtag suggestions for your niche.</p>
+    </article>
+    <article class="feature">
+      <div class="emoji">💡</div>
+      <h3>Content Ideas</h3>
+      <p>Discover fresh ideas for your next creation.</p>
+    </article>
+    <article class="feature">
+      <div class="emoji">🖼️</div>
+      <h3>Thumbnail Concepts</h3>
+      <p>Plan eye-catching thumbnail concepts.</p>
+    </article>
+    <article class="feature">
+      <div class="emoji">📈</div>
+      <h3>Content Strategy</h3>
+      <p>Organise your ideas into a practical content strategy.</p>
+    </article>
+    <article class="feature">
+      <div class="emoji">📅</div>
+      <h3>Content Calendar</h3>
+      <p>Plan and organise your publishing schedule.</p>
+    </article>
+  </div>
+</section>
 
-  <section class="generator" id="generator">
-    <h2 id="toolTitle">Your creative workspace</h2>
-    <p id="toolDescription">Choose a tool above to get started.</p>
+<section class="section platforms" id="platforms">
+  <h2>One workspace. Six platforms.</h2>
+  <p class="section-intro">
+    Plan content for the social platforms where your audience lives.
+  </p>
+  <div class="platform-list">
+    <div class="platform">▶ YouTube</div>
+    <div class="platform">📸 Instagram</div>
+    <div class="platform">f Facebook</div>
+    <div class="platform">♪ TikTok</div>
+    <div class="platform">in LinkedIn</div>
+    <div class="platform">𝕏 X</div>
+  </div>
+</section>
 
-    <label for="platform">Social platform</label>
-    <select id="platform">
-      <option>YouTube</option>
-      <option>Instagram</option>
-      <option>Facebook</option>
-      <option>TikTok</option>
-      <option>LinkedIn</option>
-      <option>X</option>
-    </select>
+<section class="section" id="credits">
+  <div class="credit-card">
+    <div class="eyebrow">A LITTLE SOMETHING TO GET STARTED</div>
+    <h2>Your creativity starts here.</h2>
+    <div class="credit-number">100</div>
+    <strong>FREE CREDITS EVERY MONTH</strong>
+    <p>
+      Start exploring your creative possibilities with monthly free credits.
+      Unused monthly free credits expire at the end of each monthly cycle.
+    </p>
+    <button class="btn btn-light" onclick="openLogin()">Get Started →</button>
+  </div>
+</section>
 
-    <label for="topic">Your topic or idea</label>
-    <textarea id="topic" placeholder="Describe what you want to create..."></textarea>
-
-    <button onclick="generateDemo()">Generate preview</button>
-    <div class="output" id="output">Your preview will appear here.</div>
-  </section>
-</main>
+<section class="cta">
+  <h2>Your next great idea starts here.</h2>
+  <p>Make your creative workflow smarter with TECHNORYN AI Creator.</p>
+  <button class="btn" onclick="openLogin()">Start Creating Today →</button>
+</section>
 
 <footer>
-  © 2026 TECHNORYN AI · Creator Workspace
+  <div class="logo">TECHNORYN <span>AI</span> CREATOR</div>
+  <div class="footer-links">
+    <a href="#features">Features</a>
+    <a href="#platforms">Platforms</a>
+    <a href="#credits">Free credits</a>
+    <a href="https://technorynai.us.ci/">TECHNORYN AI</a>
+  </div>
+  <p>© 2026 TECHNORYN AI. All rights reserved.</p>
+  <p>Create smarter. Publish better. Grow faster.</p>
 </footer>
 
+<div class="modal" id="loginModal" onclick="outsideClose(event)">
+  <div class="modal-box">
+    <button class="close" onclick="closeLogin()" aria-label="Close">×</button>
+    <h2>Welcome, Creator!</h2>
+    <p>Your creative workspace is just one step away.</p>
+    <button class="btn" onclick="demoMessage()">Continue with Google</button>
+    <div style="text-align:center;margin:15px">or</div>
+    <label for="email">Email address</label>
+    <input id="email" type="email" placeholder="you@example.com">
+    <button class="btn btn-light" onclick="demoMessage()">Continue with email</button>
+    <p class="notice">
+      Account authentication is being connected. These buttons are currently
+      a visual preview and do not sign you in yet.
+    </p>
+  </div>
+</div>
+
 <script>
-let selectedTool = "";
-
-function chooseTool(name, description) {
-  selectedTool = name;
-  document.getElementById("toolTitle").textContent = name;
-  document.getElementById("toolDescription").textContent = description;
-  document.getElementById("generator").scrollIntoView({behavior:"smooth"});
+function openLogin(event){
+  if(event) event.preventDefault();
+  document.getElementById("loginModal").classList.add("show");
 }
-
-function generateDemo() {
-  const topic = document.getElementById("topic").value.trim();
-  const platform = document.getElementById("platform").value;
-  const output = document.getElementById("output");
-
-  if (!selectedTool) {
-    output.textContent = "Please select a creative tool first.";
-    return;
-  }
-  if (!topic) {
-    output.textContent = "Please enter your topic or idea first.";
-    return;
-  }
-
-  output.textContent =
-    "Demo preview only\n\n" +
-    "Tool: " + selectedTool + "\n" +
-    "Platform: " + platform + "\n" +
-    "Topic: " + topic + "\n\n" +
-    "Your AI generation service will be connected in the next development stage.";
-
-  document.getElementById("creationCount").textContent =
-    Number(document.getElementById("creationCount").textContent) + 1;
+function closeLogin(){
+  document.getElementById("loginModal").classList.remove("show");
+}
+function outsideClose(event){
+  if(event.target.id==="loginModal") closeLogin();
+}
+function demoMessage(){
+  alert("Authentication is coming soon. Your account will be connected in the next development stage.");
 }
 </script>
+
 </body>
 </html>
