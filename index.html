@@ -473,7 +473,18 @@ async function signUpWithEmail() {
     showAuthMessage("Account created. Please check your email for the confirmation link.");
   }
 }
+
+<script>
+const SUPABASE_URL = "https://ixbbhzdhwnketqxcnhhd.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_j8o7MznuA9PNVKtOQuqP7w_S-5RGJwp";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 </script>
+  
   
 
 </body>
