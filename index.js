@@ -94,7 +94,7 @@ export default {
         ? balanceData[0]?.balance
         : balanceData?.balance;
 
-      if (typeof balance !== "number" || balance < 1) {
+      if (typeof balance !== "number" || balance < 10) {
         return reply({ error: "You have insufficient credits." }, 402);
       }
 
