@@ -96,29 +96,136 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:12px}
 </section>
 </main>
 <footer>© TECHNORYN AI · Creator Studio</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const promptBox=document.getElementById("prompt");
-const task=document.getElementById("task");
-const tone=document.getElementById("tone");
-const language=document.getElementById("language");
-const statusBox=document.getElementById("status");
-const result=document.getElementById("result");
-const output=document.getElementById("output");
+const SUPABASE_URL = "https://ixbbhzdhwnketqxcnhhd.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
+const WRITER_API = "https://technoryn-ai-writer-api.technoryn-ai.workers.dev";
 
-document.getElementById("clear").addEventListener("click",()=>{
-promptBox.value="";
-result.style.display="none";
-statusBox.textContent="Ready for a new idea.";
-});
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
-document.getElementById("copy").addEventListener("click",async()=>{
-try{
-await navigator.clipboard.writeText(output.textContent);
-statusBox.textContent="Content copied.";
-}catch(error){
-statusBox.textContent="Please select and copy the content manually.";
+const promptBox = document.getElementById("prompt");
+const task = document.getElementById("task");
+const tone = document.getElementById("tone");
+const language = document.getElementById("language");
+const statusBox = document.getElementById("status");
+const result = document.getElementById("result");
+const output = document.getElementById("output");
+const generateButton = document.getElementById("generate");
+
+let currentSession = null;
+
+async function checkLogin() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    statusBox.textContent = "Unable to check your login. Please refresh.";
+    return;
+  }
+
+  currentSession = data.session;
+
+  if (currentSession) {
+    generateButton.disabled = false;
+    statusBox.textContent = "You're signed in. Your AI Writer is ready.";
+  } else {
+    generateButton.disabled = true;
+    statusBox.textContent =
+      "Please sign in through Creator Studio first, then return here.";
+  }
 }
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  currentSession = session;
+
+  generateButton.disabled = !session;
+
+  statusBox.textContent = session
+    ? "You're signed in. Your AI Writer is ready."
+    : "Please sign in through Creator Studio first.";
 });
+
+generateButton.addEventListener("click", async () => {
+  const prompt = promptBox.value.trim();
+
+  if (!prompt) {
+    statusBox.textContent = "Please describe what you want to create.";
+    return;
+  }
+
+  if (!currentSession) {
+    await checkLogin();
+
+    if (!currentSession) {
+      statusBox.textContent =
+        "Please sign in through Creator Studio first.";
+      return;
+    }
+  }
+
+  generateButton.disabled = true;
+  generateButton.textContent = "Creating...";
+  statusBox.textContent = "Your content is being generated...";
+  result.style.display = "none";
+
+  try {
+    const response = await fetch(WRITER_API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + currentSession.access_token
+      },
+      body: JSON.stringify({
+        task: task.value,
+        tone: tone.value,
+        language: language.value,
+        prompt: prompt
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Generation failed.");
+    }
+
+    output.textContent = data.content;
+    result.style.display = "block";
+    statusBox.textContent = "Your content is ready.";
+
+  } catch (error) {
+    statusBox.textContent =
+      error.message || "Something went wrong. Please try again.";
+  } finally {
+    generateButton.disabled = !currentSession;
+    generateButton.textContent = "Generate content";
+  }
+});
+
+document.getElementById("clear").addEventListener("click", () => {
+  promptBox.value = "";
+  output.textContent = "";
+  result.style.display = "none";
+  statusBox.textContent = currentSession
+    ? "Ready for a new idea."
+    : "Please sign in through Creator Studio first.";
+});
+
+document.getElementById("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(output.textContent);
+    statusBox.textContent = "Content copied successfully.";
+  } catch (error) {
+    statusBox.textContent = "Please select and copy the content manually.";
+  }
+});
+
+checkLogin();
 </script>
+  
 </body>
 </html>
