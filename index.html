@@ -158,7 +158,14 @@
       <div class="eyebrow" style="color:var(--caramel)">Creator tools</div><h2 style="font-size:30px;margin:8px 0">Choose your next creation</h2><p>These tools are being prepared and are not yet available for generation.</p>
     </div>
     <section class="tools-grid">
-      <article class="tool-card"><div class="feature-icon">✧</div><h3>AI Image Creator</h3><p>Turn a text idea into a visual concept.</p><span class="soon">Coming soon</span></article>
+      <article class="tool-card">
+  <div class="feature-icon">✧</div>
+  <h3>AI Image Creator</h3>
+  <p>Turn your imagination into beautiful AI-generated images.</p>
+  <button class="btn btn-primary" id="openImageCreator" type="button">
+    Open Image Creator
+  </button>
+      </article>
       <article class="tool-card"><div class="feature-icon">▶</div><h3>AI Video Creator</h3><p>Develop video concepts and creative scenes.</p><span class="soon">Coming soon</span></article>
       <article class="tool-card"><div class="feature-icon">✎</div><h3>AI Writer</h3><p>Shape ideas into scripts, articles and copy.</p><span class="soon">Coming soon</span></article>
       <article class="tool-card"><div class="feature-icon">♫</div><h3>AI Music Studio</h3><p>Explore music and sound concepts.</p><span class="soon">Coming soon</span></article>
@@ -360,5 +367,89 @@
       if (data.session) showDashboard(data.session);
     })();
   </script>
+  
+<!-- TECHNORYN AI Image Creator -->
+<section id="imageCreatorPanel" style="display:none;max-width:900px;margin:35px auto;padding:25px;background:#f1e3ce;color:#39251d;border-radius:18px">
+  <h2>✧ AI Image Creator</h2>
+  <p>Describe the image you wish to create.</p>
+
+  <textarea id="imagePrompt" maxlength="2048"
+    placeholder="A futuristic city at sunset..."
+    style="width:100%;min-height:120px;padding:14px;border:1px solid #c49a70;border-radius:10px;font:inherit;box-sizing:border-box"></textarea>
+
+  <button id="generateImage" type="button"
+    style="margin-top:15px;padding:13px 22px;background:#a96836;color:white;border:0;border-radius:9px;font-weight:bold">
+    Generate Image
+  </button>
+
+  <p id="imageStatus" role="status" aria-live="polite"></p>
+
+  <div id="imageResult" style="margin-top:20px">
+    <img id="generatedImage" alt="Generated AI image"
+      style="display:none;width:100%;max-width:650px;border-radius:12px">
+  </div>
+
+  <a id="downloadImage" download="technoryn-ai-image.jpg"
+    style="display:none;margin-top:15px;color:#75421f">Download Image</a>
+</section>
+
+<script>
+(() => {
+  const API = "https://technoryn-ai-image-api.technoryn-ai.workers.dev";
+
+  const openButton = document.getElementById("openImageCreator");
+  const panel = document.getElementById("imageCreatorPanel");
+  const generateButton = document.getElementById("generateImage");
+  const promptInput = document.getElementById("imagePrompt");
+  const status = document.getElementById("imageStatus");
+  const image = document.getElementById("generatedImage");
+  const download = document.getElementById("downloadImage");
+
+  if (!openButton || !panel || !generateButton) return;
+
+  openButton.addEventListener("click", () => {
+    panel.style.display = "block";
+    panel.scrollIntoView({ behavior: "smooth" });
+  });
+
+  generateButton.addEventListener("click", async () => {
+    const prompt = promptInput.value.trim();
+
+    if (!prompt) {
+      status.textContent = "Please enter an image description.";
+      return;
+    }
+
+    generateButton.disabled = true;
+    status.textContent = "Creating your image. Please wait...";
+    image.style.display = "none";
+    download.style.display = "none";
+
+    try {
+      const response = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.image) {
+        throw new Error(data.error || "Image generation failed.");
+      }
+
+      image.src = data.image;
+      image.style.display = "block";
+      download.href = data.image;
+      download.style.display = "inline-block";
+      status.textContent = "Your image is ready!";
+    } catch (error) {
+      status.textContent = error.message || "Something went wrong. Please try again.";
+    } finally {
+      generateButton.disabled = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>
