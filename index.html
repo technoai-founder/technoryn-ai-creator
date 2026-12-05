@@ -404,6 +404,10 @@
   const status = document.getElementById("imageStatus");
   const image = document.getElementById("generatedImage");
   const download = document.getElementById("downloadImage");
+  openButton.addEventListener("click", () => {
+  panel.style.display = "block";
+  panel.scrollIntoView({ behavior: "smooth" });
+});
 
   if (!openButton || !panel || !generateButton) {
   console.error("Image Creator: Required HTML element missing", {
