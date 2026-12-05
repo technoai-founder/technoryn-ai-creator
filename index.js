@@ -112,7 +112,7 @@ export default {
         {
           method: "POST",
           headers,
-          body: JSON.stringify({ credits_to_use: 1 })
+          body: JSON.stringify({ credits_to_use: 10 })
         }
       );
 
