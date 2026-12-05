@@ -405,20 +405,12 @@
   const image = document.getElementById("generatedImage");
   const download = document.getElementById("downloadImage");
 
-  if (!openButton || !panel || !generateButton) return;
-
-  openButton.addEventListener("click", () => {
-    panel.style.display = "block";
-    panel.scrollIntoView({ behavior: "smooth" });
+  if (!openButton || !panel || !generateButton) {
+  console.error("Image Creator: Required HTML element missing", {
+    openButton, panel, generateButton
   });
-
-  generateButton.addEventListener("click", async () => {
-    const prompt = promptInput.value.trim();
-
-    if (!prompt) {
-      status.textContent = "Please enter an image description.";
-      return;
-    }
+  return;
+  }
 
     generateButton.disabled = true;
     status.textContent = "Creating your image. Please wait...";
