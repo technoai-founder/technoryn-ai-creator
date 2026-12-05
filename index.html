@@ -255,7 +255,7 @@
         image.classList.remove("hidden");
         download.href = result.image;
         download.classList.remove("hidden");
-        setImageStatus("Your image is ready. One credit has been used.");
+        setImageStatus("Your image is ready. 10 credits have been used.");
         await loadCredits();
       } catch (error) {
         setImageStatus(error.message || "Something went wrong. Please try again.", true);
