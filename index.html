@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#39251c">
+  <title>TECHNORYN AI Creator</title>
+  <meta name="description" content="Create with intelligence. Your creative workspace by TECHNORYN AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--dark:#241710;--brown:#39251c;--brown2:#60402e;--caramel:#a96e43;--gold:#e7bd75;--cream:#f7eddf;--ivory:#fffaf2;--beige:#ead9c5;--muted:#8c7564;--line:rgba(96,64,46,.16);--shadow:0 18px 50px rgba(36,23,16,.12)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--dark);font-family:"DM Sans",Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.6;cursor:not-allowed}.hidden{display:none!important}
+    .topbar{min-height:74px;padding:10px 6%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,250,242,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.brand{display:flex;align-items:center;gap:12px;color:var(--brown);font-weight:700;letter-spacing:.04em}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,var(--brown),#76503a);display:grid;place-items:center;color:var(--gold);font-family:"Playfair Display",serif;font-size:19px}.brand small{display:block;font-size:10px;letter-spacing:.22em;color:var(--muted);font-weight:600;margin-top:2px}.nav-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .btn{border:0;border-radius:999px;padding:12px 20px;font-weight:700;transition:.2s}.btn:hover{filter:brightness(1.04)}.btn-primary{background:var(--caramel);color:white;box-shadow:0 8px 20px #a96e4330}.btn-dark{background:var(--brown);color:var(--cream)}.btn-light{background:var(--cream);color:var(--brown);border:1px solid var(--line)}
+    .hero{background:radial-gradient(circle at 82% 25%,#81573a 0,transparent 30%),linear-gradient(120deg,#241710,#503322 70%,#69452f);color:var(--cream);padding:90px 8% 100px;min-height:510px;display:flex;align-items:center}.hero-content{max-width:700px}.eyebrow{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}h1,h2,h3{font-family:"Playfair Display",Georgia,serif}h1{font-size:clamp(42px,6vw,70px);line-height:1.05;margin:20px 0}.hero h1 span{color:var(--gold)}.hero p{font-size:17px;line-height:1.8;color:#f3e5d5;max-width:570px;margin:0 0 28px}.hero-note{font-size:12px;color:#d7bda4;margin-top:16px}
+    .section{padding:72px 7%}.section-heading{text-align:center;max-width:650px;margin:0 auto 38px}.section-heading h2{font-size:36px;margin:12px 0}.section-heading p{color:var(--muted);line-height:1.7}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin:auto}.feature{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 8px 30px #39251c08}.feature-icon{width:44px;height:44px;border-radius:14px;background:var(--cream);display:grid;place-items:center;font-size:21px}.feature h3{font-size:20px;margin:17px 0 8px}.feature p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+    .credit-strip{max-width:1050px;margin:0 auto 65px;background:var(--cream);border:1px solid var(--beige);border-radius:20px;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}.credit-strip p{margin:5px 0 0;color:var(--muted);font-size:13px}footer{padding:28px 7%;background:var(--dark);color:#d9c7b6;display:flex;justify-content:space-between;gap:15px;font-size:12px}footer strong{color:var(--gold)}
+    .dashboard{min-height:calc(100vh - 74px);padding:42px 6% 70px;background:#f8f1e8}.dash-head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:28px}.dash-head h1{font-size:34px;color:var(--brown);margin:0 0 6px}.dash-head p{margin:0;color:var(--muted)}.account-pill{background:white;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-size:13px;color:var(--brown);max-width:100%;overflow-wrap:anywhere}.credit-card{background:linear-gradient(120deg,#39251c,#704a32);color:var(--cream);border-radius:22px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1100px;margin-bottom:32px;box-shadow:var(--shadow)}.credit-card small{color:var(--gold);letter-spacing:.15em;text-transform:uppercase;font-weight:700}.credit-number{font-family:"Playfair Display",serif;font-size:42px;margin-top:5px}.credit-caption{font-size:12px;color:#e2cdb9;margin-top:4px}.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px}.tool-card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;min-height:190px;display:flex;flex-direction:column;align-items:flex-start}.tool-card h3{font-size:21px;margin:16px 0 7px}.tool-card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 18px}.tool-card .btn{margin-top:auto}.soon{margin-top:auto;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--caramel);font-weight:700;background:#f8eee4;padding:7px 10px;border-radius:999px}
+    .history-panel,.creator-panel{max-width:1100px;background:white;border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:28px}.history-panel h2,.creator-panel h2{font-size:23px;margin:0 0 8px;color:var(--brown)}.history-panel p{color:var(--muted);font-size:13px;margin:0;line-height:1.6}.creator-panel{background:#f1e3ce;color:#39251d;border-color:#e2c9aa}.creator-panel>p{font-size:13px;line-height:1.6}.creator-panel textarea{width:100%;min-height:120px;padding:14px;border:1px solid #c49a70;border-radius:10px;font:inherit;resize:vertical;background:#fffaf2;color:#39251d}.creator-panel input[type=file]{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid #c49a70;border-radius:10px;background:#fffaf2;color:#39251d}.creator-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}.creator-status{font-size:13px;line-height:1.5;margin-top:14px;min-height:20px;color:#60402e}.creator-result{margin-top:18px}.creator-result img,.creator-result video{display:block;width:100%;max-width:700px;height:auto;border-radius:12px;background:#241710}.download-link{display:inline-block;margin-top:14px;color:#75421f;font-weight:700}
+    .modal-backdrop{position:fixed;inset:0;background:#1b100bd9;display:grid;place-items:center;padding:18px;z-index:50}.modal{width:min(100%,440px);max-height:92vh;overflow:auto;background:var(--ivory);border-radius:24px;padding:30px;box-shadow:0 25px 90px #0005;position:relative}.modal h2{font-size:29px;color:var(--brown);margin:0 0 7px}.modal-sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 20px}.close-modal{position:absolute;right:17px;top:14px;border:0;background:transparent;font-size:25px;color:var(--muted)}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:700;color:var(--brown);margin-bottom:7px}.field input{width:100%;padding:13px 14px;border:1px solid var(--beige);border-radius:12px;background:white;outline:none}.full{width:100%;margin-top:10px}.divider{display:flex;align-items:center;gap:12px;color:#a18a78;font-size:11px;margin:18px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}.google-btn{width:100%;padding:12px;border-radius:12px;border:1px solid var(--beige);background:white;color:var(--brown);font-weight:700}.modal-links{display:flex;justify-content:space-between;gap:10px;margin-top:17px;font-size:12px}.link-btn{border:0;background:none;color:var(--caramel);font-weight:700;padding:0}.status{font-size:12px;line-height:1.5;margin-top:12px;color:var(--brown);min-height:18px}.status.error{color:#a13e2d}.status.success{color:#35734b}
+    @media(max-width:760px){.topbar{min-height:66px;padding:10px 5%}.brand{font-size:13px}.brand-mark{width:34px;height:34px}.nav-actions{gap:6px}.nav-actions .btn{padding:9px 11px;font-size:11px}.hero{padding:70px 7%;min-height:470px}.section{padding:55px 6%}.features,.tools-grid{grid-template-columns:1fr}.credit-strip,.credit-card{align-items:flex-start;flex-direction:column}.dashboard{padding:30px 5% 55px}.dash-head h1{font-size:29px}footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">T</div><div>TECHNORYN AI<small>CREATOR</small></div></div>
+    <div class="nav-actions">
+      <button class="btn btn-light" id="headerSignIn" type="button">Sign in</button>
+      <button class="btn btn-primary" id="headerGetStarted" type="button">Get started</button>
+      <button class="btn btn-light hidden" id="signOutButton" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main id="homePage">
+    <section class="hero"><div class="hero-content">
+      <div class="eyebrow">Your creative workspace</div>
+      <h1>Ideas into reality.<br><span>Intelligently.</span></h1>
+      <p>Welcome to TECHNORYN AI Creator — a thoughtfully designed space for the next generation of digital creativity. Sign in to access your creator dashboard.</p>
+      <button class="btn btn-primary" id="heroGetStarted" type="button">Enter your workspace →</button>
+      <div class="hero-note">One account. A world of creative possibilities.</div>
+    </div></section>
+    <section class="section">
+      <div class="section-heading"><div class="eyebrow" style="color:var(--caramel)">Made for creators</div><h2>Everything begins with an idea</h2><p>Your creative toolkit brings multiple workflows together in one simple, elegant workspace.</p></div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">✦</div><h3>AI-powered creation</h3><p>A unified home for creative tools, designed to make the process feel effortless.</p></article>
+        <article class="feature"><div class="feature-icon">◈</div><h3>Your own workspace</h3><p>Sign in securely and access your creator account and available credits.</p></article>
+        <article class="feature"><div class="feature-icon">⌁</div><h3>Built to grow</h3><p>A flexible foundation for new tools and features as TECHNORYN AI evolves.</p></article>
+      </div>
+    </section>
+    <div class="credit-strip"><div><strong>Start with 100 initial creator credits</strong><p>Credits are assigned to your account when it is created.</p></div><button class="btn btn-dark" id="stripGetStarted" type="button">Create account</button></div>
+  </main>
+
+  <main id="dashboardPage" class="dashboard hidden">
+    <div class="dash-head"><div><div class="eyebrow" style="color:var(--caramel)">Your workspace</div><h1>Welcome, Creator.</h1><p>Your TECHNORYN AI Creator dashboard</p></div><div class="account-pill" id="accountEmail">Signed in</div></div>
+    <section class="credit-card"><div><small>Available credits</small><div class="credit-number" id="creditBalance">—</div><div class="credit-caption" id="creditCaption">Loading your account balance…</div></div><button class="btn btn-primary" id="refreshCredits" type="button">Refresh balance</button></section>
+    <div class="section-heading" style="text-align:left;margin:0 0 22px;max-width:1100px"><div class="eyebrow" style="color:var(--caramel)">Creator tools</div><h2 style="font-size:30px;margin:8px 0">Choose your next creation</h2><p>Start creating with the tools currently available in your workspace.</p></div>
+    <section class="tools-grid">
+      <article class="tool-card"><div class="feature-icon">✧</div><h3>AI Image Creator</h3><p>Turn your imagination into beautiful AI-generated images.</p><button class="btn btn-primary" id="openImageCreator" type="button">Open Image Creator</button></article>
+      <article class="tool-card"><div class="feature-icon">▶</div><h3>AI Video Creator</h3><p>Create videos from text prompts or animate uploaded images.</p><button class="btn btn-primary" id="openVideoCreator" type="button">Open Video Creator</button></article>
+      <article class="tool-card"><div class="feature-icon">✎</div><h3>AI Writer</h3><p>Shape ideas into scripts, articles and copy.</p><span class="soon">Coming soon</span></article>
+      <article class="tool-card"><div class="feature-icon">♫</div><h3>AI Music Studio</h3><p>Explore music and sound concepts.</p><span class="soon">Coming soon</span></article>
+      <article class="tool-card"><div class="feature-icon">▧</div><h3>Thumbnail Maker</h3><p>Plan striking artwork for your content.</p><span class="soon">Coming soon</span></article>
+      <article class="tool-card"><div class="feature-icon">✦</div><h3>AI Assistant</h3><p>Get help organising and developing ideas.</p><span class="soon">Coming soon</span></article>
+    </section>
+
+    <section id="imageCreatorPanel" class="creator-panel hidden" aria-labelledby="imageCreatorTitle">
+      <h2 id="imageCreatorTitle">✧ AI Image Creator</h2>
+      <p>Describe the image you wish to create. 10 credits are used after a successful generation.</p>
+      <label for="imagePrompt"><strong>Image description</strong></label>
+      <textarea id="imagePrompt" maxlength="2048" placeholder="A cinematic red sports car driving through a futuristic city at sunset..."></textarea>
+      <div class="creator-actions"><button class="btn btn-primary" id="generateImage" type="button">Generate Image</button><button class="btn btn-light" id="closeImageCreator" type="button">Close</button></div>
+      <p id="imageStatus" class="creator-status" role="status" aria-live="polite"></p>
+      <div id="imageResult" class="creator-result"><img id="generatedImage" class="hidden" alt="Generated AI image"><a id="downloadImage" class="download-link hidden" download="technoryn-ai-image.png">Download Image</a></div>
+    </section>
+
+    <section id="videoCreatorPanel" class="creator-panel hidden" aria-labelledby="videoCreatorTitle">
+      <h2 id="videoCreatorTitle">▶ AI Video Creator</h2>
+      <p>Create a video from a written prompt or animate an uploaded image.</p>
+      <label for="videoPrompt"><strong>Video description</strong></label>
+      <textarea id="videoPrompt" maxlength="2048" placeholder="A cinematic aerial view of a futuristic city at sunset, glowing lights and gentle camera movement..."></textarea>
+      <label for="videoImage"><strong>Upload an image (optional)</strong></label>
+      <input id="videoImage" type="file" accept="image/png,image/jpeg,image/webp">
+      <p id="videoImageName" class="creator-status">No image selected. Leave this empty for text-to-video.</p>
+      <img id="videoImagePreview" class="hidden" alt="Selected image preview" style="max-width:320px;margin-top:12px;border-radius:12px">
+      <div class="creator-actions"><button class="btn btn-primary" id="generateVideo" type="button" disabled>Video generation not connected yet</button><button class="btn btn-light" id="closeVideoCreator" type="button">Close</button></div>
+      <p id="videoStatus" class="creator-status" role="status" aria-live="polite">Video generation service is not connected yet. No credits will be charged.</p>
+      <div class="creator-result"><video id="generatedVideo" class="hidden" controls playsinline></video><a id="downloadVideo" class="download-link hidden" download="technoryn-ai-video.mp4">Download Video</a></div>
+    </section>
+
+    <section class="history-panel"><h2>Creation history</h2><p>Your saved generations will appear here once the history system is connected.</p></section>
+    <div class="status" id="dashboardStatus" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer id="siteFooter"><div>© <span id="year"></span> <strong>TECHNORYN AI</strong>. All rights reserved.</div><div>Designed for creators. Built with intelligence.</div></footer>
+
+  <div class="modal-backdrop hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section class="modal">
+      <button class="close-modal" id="closeModal" type="button" aria-label="Close">×</button>
+      <h2 id="modalTitle">Welcome back</h2><p class="modal-sub" id="modalSubtitle">Sign in to continue to your creator workspace.</p>
+      <form id="authForm">
+        <div class="field"><label for="emailInput">Email address</label><input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="passwordInput">Password</label><input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+        <button class="btn btn-primary full" id="emailSubmit" type="submit">Sign in with email</button>
+      </form>
+      <div class="divider">OR</div><button class="google-btn" id="googleSignIn" type="button">Continue with Google</button>
+      <div class="modal-links"><button class="link-btn" id="toggleAuthMode" type="button">Create an account</button><button class="link-btn" id="forgotPassword" type="button">Forgot password?</button></div>
+      <div class="status" id="authStatus" role="status" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    "use strict";
+
+    const SUPABASE_URL = "https://ixbbhzdhwnketqxcnhhd.supabase.co";
+    // IMPORTANT: Replace this placeholder with the exact publishable/anon key already configured for your Supabase project.
+    // Do not use a service-role or secret key in this browser file.
+    const SUPABASE_PUBLISHABLE_KEY = "REPLACE_WITH_YOUR_EXISTING_SUPABASE_PUBLISHABLE_KEY";
+    const IMAGE_API = "https://technoryn-ai-image-api.technoryn-ai.workers.dev";
+
+    const $ = id => document.getElementById(id);
+    let supabaseClient = null;
+    let currentSession = null;
+    let authMode = "signin";
+    let isGeneratingImage = false;
+    let selectedVideoImageUrl = null;
+
+    $("year").textContent = new Date().getFullYear();
+
+    function setStatus(element, message, type = "") {
+      element.textContent = message;
+      element.className = "status" + (type ? " " + type : "");
+    }
+
+    function setImageStatus(message, isError = false) {
+      $("imageStatus").textContent = message;
+      $("imageStatus").style.color = isError ? "#a13e2d" : "#60402e";
+    }
+
+    function openLogin(mode = "signin") {
+      setAuthMode(mode);
+      $("loginModal").classList.remove("hidden");
+      setStatus($("authStatus"), "");
+    }
+
+    function closeLogin() {
+      $("loginModal").classList.add("hidden");
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode === "signup" ? "signup" : "signin";
+      const signingUp = authMode === "signup";
+      $("modalTitle").textContent = signingUp ? "Create your account" : "Welcome back";
+      $("modalSubtitle").textContent = signingUp
+        ? "Create your TECHNORYN AI Creator account to get started."
+        : "Sign in to continue to your creator workspace.";
+      $("emailSubmit").textContent = signingUp ? "Create account" : "Sign in with email";
+      $("toggleAuthMode").textContent = signingUp ? "Already have an account? Sign in" : "Create an account";
+      $("forgotPassword").classList.toggle("hidden", signingUp);
+      $("passwordInput").autocomplete = signingUp ? "new-password" : "current-password";
+      setStatus($("authStatus"), "");
+    }
+
+    function showHome() {
+      $("homePage").classList.remove("hidden");
+      $("dashboardPage").classList.add("hidden");
+      $("siteFooter").classList.remove("hidden");
+      $("headerSignIn").classList.remove("hidden");
+      $("headerGetStarted").classList.remove("hidden");
+      $("signOutButton").classList.add("hidden");
+    }
+
+    async function showDashboard(session) {
+      currentSession = session;
+      if (!session) {
+        showHome();
+        return;
+      }
+      $("homePage").classList.add("hidden");
+      $("dashboardPage").classList.remove("hidden");
+      $("siteFooter").classList.add("hidden");
+      $("headerSignIn").classList.add("hidden");
+      $("headerGetStarted").classList.add("hidden");
+      $("signOutButton").classList.remove("hidden");
+      $("accountEmail").textContent = session.user?.email || "Signed in";
+      closeLogin();
+      await loadCredits();
+    }
+
+    function extractCreditBalance(data) {
+      let value = Array.isArray(data) ? data[0] : data;
+      if (value && typeof value === "object") {
+        value = value.balance ?? value.credits ?? value.available_credits ?? value.get_my_credits;
+      }
+      if (typeof value === "string" && value.trim() !== "") value = Number(value);
+      return typeof value === "number" && Number.isFinite(value) ? value : null;
+    }
+
+    async function loadCredits() {
+      if (!currentSession || !supabaseClient) return;
+      $("creditBalance").textContent = "…";
+      $("creditCaption").textContent = "Loading your account balance…";
+      const { data, error } = await supabaseClient.rpc("get_my_credits");
+      if (error) {
+        $("creditBalance").textContent = "—";
+        $("creditCaption").textContent = "Unable to load credits. Please refresh.";
+        setStatus($("dashboardStatus"), "Credit balance could not be loaded: " + error.message, "error");
+        return;
+      }
+      const balance = extractCreditBalance(data);
+      if (balance === null) {
+        $("creditBalance").textContent = "—";
+        $("creditCaption").textContent = "Your account is signed in, but the credit response was not recognised.";
+        setStatus($("dashboardStatus"), "The get_my_credits response did not contain a readable balance. No account data has been changed.", "error");
+        return;
+      }
+      $("creditBalance").textContent = String(balance);
+      $("creditCaption").textContent = "Credits available in your account";
+      setStatus($("dashboardStatus"), "");
+    }
+
+    async function handleEmailAuth(event) {
+      event.preventDefault();
+      if (!supabaseClient) {
+        setStatus($("authStatus"), "Authentication is not configured. Please check the Supabase key in this file.", "error");
+        return;
+      }
+      const email = $("emailInput").value.trim();
+      const password = $("passwordInput").value;
+      const submitButton = $("emailSubmit");
+      submitButton.disabled = true;
+      setStatus($("authStatus"), authMode === "signup" ? "Creating your account…" : "Signing you in…");
+      try {
+        const result = authMode === "signup"
+          ? await supabaseClient.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } })
+          : await supabaseClient.auth.signInWithPassword({ email, password });
+        if (result.error) throw result.error;
+        if (authMode === "signup" && !result.data.session) {
+          setStatus($("authStatus"), "Account request submitted. Check your email for the confirmation link.", "success");
+        } else if (result.data.session) {
+          currentSession = result.data.session;
+          closeLogin();
+          await showDashboard(result.data.session);
+        } else {
+          setStatus($("authStatus"), "Request completed. Follow any confirmation instructions sent to your email.", "success");
+        }
+      } catch (error) {
+        setStatus($("authStatus"), error.message || "Authentication failed. Please try again.", "error");
+      } finally {
+        submitButton.disabled = false;
+      }
+    }
+
+    async function handleGoogleSignIn() {
+      if (!supabaseClient) {
+        setStatus($("authStatus"), "Authentication is not configured. Please check the Supabase key in this file.", "error");
+        return;
+      }
+      const button = $("googleSignIn");
+      button.disabled = true;
+      setStatus($("authStatus"), "Connecting to Google…");
+      try {
+        const { error } = await supabaseClient.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: window.location.origin }
+        });
+        if (error) throw error;
+      } catch (error) {
+        setStatus($("authStatus"), error.message || "Google sign-in could not be started.", "error");
+        button.disabled = false;
+      }
+    }
+
+    async function handleForgotPassword() {
+      if (!supabaseClient) return;
+      const email = $("emailInput").value.trim();
+      if (!email) {
+        setStatus($("authStatus"), "Enter your email address first, then select Forgot password?", "error");
+        $("emailInput").focus();
+        return;
+      }
+      const button = $("forgotPassword");
+      button.disabled = true;
+      try {
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin
+        });
+        if (error) throw error;
+        setStatus($("authStatus"), "Password reset instructions have been requested. Check your email.", "success");
+      } catch (error) {
+        setStatus($("authStatus"), error.message || "Could not request a password reset.", "error");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function handleSignOut() {
+      if (!supabaseClient) return;
+      const button = $("signOutButton");
+      button.disabled = true;
+      try {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) throw error;
+        currentSession = null;
+        showHome();
+        $("creditBalance").textContent = "—";
+      } catch (error) {
+        setStatus($("dashboardStatus"), error.message || "Sign out failed.", "error");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function openCreatorPanel(panelId) {
+      $("imageCreatorPanel").classList.add("hidden");
+      $("videoCreatorPanel").classList.add("hidden");
+      $(panelId).classList.remove("hidden");
+      $(panelId).scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function closeCreatorPanel(panelId) {
+      $(panelId).classList.add("hidden");
+    }
+
+    function normaliseImageSource(payload) {
+      const candidate = payload?.image ?? payload?.image_url ?? payload?.url ?? payload?.output;
+      if (typeof candidate !== "string" || !candidate.trim()) return null;
+      const value = candidate.trim();
+      if (value.startsWith("data:image/")) return value;
+      if (/^https?:\/\//i.test(value)) return value;
+      // Some image endpoints return raw base64 without a data-URL prefix.
+      if (/^[A-Za-z0-9+/=\r\n]+$/.test(value) && value.length > 100) {
+        return "data:image/png;base64," + value.replace(/\s/g, "");
+      }
+      return null;
+    }
+
+    async function generateImage() {
+      if (isGeneratingImage) return;
+      if (!currentSession) {
+        openLogin("signin");
+        setStatus($("authStatus"), "Please sign in before generating an image.", "error");
+        return;
+      }
+      const prompt = $("imagePrompt").value.trim();
+      if (!prompt) {
+        setImageStatus("Please enter an image description first.", true);
+        $("imagePrompt").focus();
+        return;
+      }
+      isGeneratingImage = true;
+      const button = $("generateImage");
+      button.disabled = true;
+      button.textContent = "Generating…";
+      $("generatedImage").classList.add("hidden");
+      $("downloadImage").classList.add("hidden");
+      setImageStatus("Your image is being created. Please keep this page open…");
+      try {
+        const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+        if (sessionError) throw sessionError;
+        const session = sessionData.session;
+        if (!session?.access_token) throw new Error("Your sign-in session has expired. Please sign in again.");
+        const response = await fetch(IMAGE_API, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + session.access_token
+          },
+          body: JSON.stringify({ prompt })
+        });
+        const responseText = await response.text();
+        let payload;
+        try { payload = responseText ? JSON.parse(responseText) : {}; }
+        catch { payload = { message: responseText }; }
+        if (!response.ok) {
+          throw new Error(payload.error || payload.message || "Image generation failed (HTTP " + response.status + ").");
+        }
+        const imageSource = normaliseImageSource(payload);
+        if (!imageSource) throw new Error("The image service responded, but no readable image was found in its response.");
+        $("generatedImage").src = imageSource;
+        $("generatedImage").classList.remove("hidden");
+        $("downloadImage").href = imageSource;
+        $("downloadImage").classList.remove("hidden");
+        setImageStatus("Your image is ready. 10 credits have been used.");
+        try { await loadCredits(); } catch (creditError) { console.error("Credit refresh issue:", creditError); }
+      } catch (error) {
+        setImageStatus(error.message || "Something went wrong while creating the image.", true);
+      } finally {
+        isGeneratingImage = false;
+        button.disabled = false;
+        button.textContent = "Generate Image";
+      }
+    }
+
+    function handleVideoImageSelection(event) {
+      const file = event.target.files && event.target.files[0];
+      if (selectedVideoImageUrl) {
+        URL.revokeObjectURL(selectedVideoImageUrl);
+        selectedVideoImageUrl = null;
+      }
+      if (!file) {
+        $("videoImageName").textContent = "No image selected. Leave this empty for text-to-video.";
+        $("videoImagePreview").classList.add("hidden");
+        $("videoImagePreview").removeAttribute("src");
+        return;
+      }
+      if (!file.type.startsWith("image/")) {
+        event.target.value = "";
+        $("videoImageName").textContent = "Please choose a valid image file.";
+        $("videoImagePreview").classList.add("hidden");
+        return;
+      }
+      selectedVideoImageUrl = URL.createObjectURL(file);
+      $("videoImageName").textContent = file.name + " selected. Video generation is not connected yet.";
+      $("videoImagePreview").src = selectedVideoImageUrl;
+      $("videoImagePreview").classList.remove("hidden");
+      $("videoStatus").textContent = "Your image is ready for the future image-to-video workflow. No credits will be charged.";
+    }
+
+    function initialiseSupabase() {
+      if (!window.supabase?.createClient) {
+        showHome();
+        setStatus($("authStatus"), "The Supabase library could not be loaded. Check your internet connection and refresh.", "error");
+        return;
+      }
+      if (!SUPABASE_PUBLISHABLE_KEY || SUPABASE_PUBLISHABLE_KEY.includes("REPLACE_WITH_")) {
+        showHome();
+        setStatus($("authStatus"), "Supabase setup is incomplete: replace the publishable-key placeholder with your existing project key before using sign-in.", "error");
+        return;
+      }
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        currentSession = session;
+        // Defer UI work out of the Supabase auth callback to avoid holding its internal auth lock.
+        Promise.resolve().then(() => showDashboard(session));
+      });
+      supabaseClient.auth.getSession().then(({ data, error }) => {
+        if (error) {
+          showHome();
+          setStatus($("authStatus"), error.message, "error");
+          return;
+        }
+        showDashboard(data.session);
+      }).catch(error => {
+        showHome();
+        setStatus($("authStatus"), error.message || "Could not restore your sign-in session.", "error");
+      });
+    }
+
+    // Main navigation and authentication controls.
+    $("headerSignIn").addEventListener("click", () => openLogin("signin"));
+    $("headerGetStarted").addEventListener("click", () => openLogin("signup"));
+    $("heroGetStarted").addEventListener("click", () => openLogin("signup"));
+    $("stripGetStarted").addEventListener("click", () => openLogin("signup"));
+    $("closeModal").addEventListener("click", closeLogin);
+    $("toggleAuthMode").addEventListener("click", () => setAuthMode(authMode === "signin" ? "signup" : "signin"));
+    $("authForm").addEventListener("submit", handleEmailAuth);
+    $("googleSignIn").addEventListener("click", handleGoogleSignIn);
+    $("forgotPassword").addEventListener("click", handleForgotPassword);
+    $("signOutButton").addEventListener("click", handleSignOut);
+    $("refreshCredits").addEventListener("click", loadCredits);
+
+    // Creator tool panels.
+    $("openImageCreator").addEventListener("click", () => openCreatorPanel("imageCreatorPanel"));
+    $("closeImageCreator").addEventListener("click", () => closeCreatorPanel("imageCreatorPanel"));
+    $("generateImage").addEventListener("click", generateImage);
+    $("openVideoCreator").addEventListener("click", () => openCreatorPanel("videoCreatorPanel"));
+    $("closeVideoCreator").addEventListener("click", () => closeCreatorPanel("videoCreatorPanel"));
+    $("videoImage").addEventListener("change", handleVideoImageSelection);
+
+    // Keep the video button disabled until a real video-generation service is connected.
+    // No video credits are deducted by this page.
+    initialiseSupabase();
+  </script>
+</body>
+</html>
