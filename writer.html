@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#39251c">
+<title>AI Writer | TECHNORYN AI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#241710;--brown:#39251c;--brown2:#60402e;--caramel:#a96e43;--gold:#e7bd75;--cream:#f7eddf;--ivory:#fffaf2;--muted:#8c7564;--line:rgba(96,64,46,.16)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--dark);font-family:"DM Sans",Arial,sans-serif}
+header{padding:18px 6%;background:var(--brown);color:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:700;letter-spacing:.06em}
+.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:.2em;margin-top:4px}
+a{color:inherit;text-decoration:none}
+.back{background:var(--cream);color:var(--brown);padding:10px 16px;border-radius:30px;font-weight:700;font-size:13px}
+main{max-width:850px;margin:45px auto;padding:0 20px}
+h1,h2{font-family:"Playfair Display",Georgia,serif}
+h1{font-size:42px;color:var(--brown);margin-bottom:8px}
+.intro{color:var(--muted);line-height:1.7}
+.panel{margin-top:28px;background:#f1e3ce;border:1px solid #e2c9aa;border-radius:20px;padding:25px}
+label{display:block;font-size:13px;font-weight:700;color:var(--brown);margin:18px 0 8px}
+select,textarea,input{width:100%;padding:13px;border:1px solid #c49a70;border-radius:10px;background:var(--ivory);color:var(--dark);font:inherit}
+textarea{min-height:150px;resize:vertical}
+button{border:0;border-radius:30px;padding:13px 22px;background:var(--caramel);color:white;font-weight:700;font-size:14px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.secondary{background:var(--brown)}
+#status{font-size:13px;color:var(--brown2);margin-top:15px;min-height:20px}
+#result{display:none;margin-top:25px;background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
+#output{white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+@media(max-width:600px){h1{font-size:34px}.panel{padding:18px}main{margin:30px auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">TECHNORYN AI<small>CREATOR STUDIO · AI WRITER</small></div>
+<a class="back" href="https://creator.technorynai.us.ci/">← Dashboard</a>
+</header>
+<main>
+<div>
+<div style="color:#a96e43;font-weight:700;font-size:12px;letter-spacing:.2em">YOUR CREATIVE WRITING ASSISTANT</div>
+<h1>AI Writer</h1>
+<p class="intro">Turn your ideas into clear, engaging content. Choose a writing task, describe what you need, and create your first draft.</p>
+</div>
+<section class="panel">
+<label for="task">What would you like to create?</label>
+<select id="task">
+<option value="Blog article">Blog article</option>
+<option value="YouTube video script">YouTube video script</option>
+<option value="YouTube title and description">YouTube title and description</option>
+<option value="Social media caption">Social media caption</option>
+<option value="Business email">Business email</option>
+<option value="Product description">Product description</option>
+<option value="Grammar correction">Grammar correction</option>
+<option value="Rewrite and improve">Rewrite and improve</option>
+<option value="Summarise text">Summarise text</option>
+</select>
+<label for="tone">Writing tone</label>
+<select id="tone">
+<option>Professional</option>
+<option>Friendly</option>
+<option>Creative</option>
+<option>Persuasive</option>
+<option>Casual</option>
+<option>Formal</option>
+<option>Educational</option>
+</select>
+<label for="language">Output language</label>
+<select id="language">
+<option>English</option>
+<option>Hindi</option>
+<option>Malayalam</option>
+<option>Tamil</option>
+<option>Spanish</option>
+<option>French</option>
+<option>German</option>
+</select>
+<label for="prompt">Describe your requirements</label>
+<textarea id="prompt" placeholder="Describe your topic, audience, key points and any instructions..."></textarea>
+<div class="actions">
+<button id="generate" type="button" disabled>Generate content</button>
+<button class="secondary" id="clear" type="button">Clear</button>
+</div>
+<div id="status">AI generation will be enabled after the secure AI service is connected.</div>
+<div id="result">
+<h2>Your content</h2>
+<div id="output"></div>
+<div class="actions">
+<button id="copy" type="button">Copy content</button>
+</div>
+</div>
+</section>
+</main>
+<footer>© TECHNORYN AI · Creator Studio</footer>
+<script>
+const promptBox=document.getElementById("prompt");
+const task=document.getElementById("task");
+const tone=document.getElementById("tone");
+const language=document.getElementById("language");
+const statusBox=document.getElementById("status");
+const result=document.getElementById("result");
+const output=document.getElementById("output");
+
+document.getElementById("clear").addEventListener("click",()=>{
+promptBox.value="";
+result.style.display="none";
+statusBox.textContent="Ready for a new idea.";
+});
+
+document.getElementById("copy").addEventListener("click",async()=>{
+try{
+await navigator.clipboard.writeText(output.textContent);
+statusBox.textContent="Content copied.";
+}catch(error){
+statusBox.textContent="Please select and copy the content manually.";
+}
+});
+</script>
+</body>
+</html>
