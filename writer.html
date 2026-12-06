@@ -1,99 +1,167 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#39251c">
+<meta name="theme-color" content="#241710">
+<meta name="description" content="Create thoughtful, engaging content with the TECHNORYN AI Writer.">
 <title>AI Writer | TECHNORYN AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--dark:#241710;--brown:#39251c;--brown2:#60402e;--caramel:#a96e43;--gold:#e7bd75;--cream:#f7eddf;--ivory:#fffaf2;--muted:#8c7564;--line:rgba(96,64,46,.16)}
+:root{
+  --dark:#241710;--brown:#39251c;--brown2:#60402e;--caramel:#a96e43;
+  --gold:#e7bd75;--gold-light:#f3d9a5;--cream:#f7eddf;--ivory:#fffaf2;
+  --muted:#a9917d;--line:rgba(231,189,117,.22);--panel:rgba(61,39,28,.78);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ivory);color:var(--dark);font-family:"DM Sans",Arial,sans-serif}
-header{padding:18px 6%;background:var(--brown);color:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-weight:700;letter-spacing:.06em}
-.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:.2em;margin-top:4px}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;color:var(--cream);
+  background:radial-gradient(ellipse at 78% 12%,#62432e 0,transparent 34%),
+             radial-gradient(ellipse at 8% 48%,#3d281d 0,transparent 42%),var(--dark);
+  font-family:"DM Sans",Arial,sans-serif;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;z-index:-1;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
 a{color:inherit;text-decoration:none}
-.back{background:var(--cream);color:var(--brown);padding:10px 16px;border-radius:30px;font-weight:700;font-size:13px}
-main{max-width:850px;margin:45px auto;padding:0 20px}
+header{
+  position:relative;z-index:5;padding:17px clamp(20px,6vw,88px);
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  background:rgba(36,23,16,.76);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px)
+}
+.brand{font-weight:700;letter-spacing:.09em;font-size:14px}
+.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:.24em;margin-top:5px}
+.back{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--dark);
+  padding:11px 18px;border-radius:30px;font-weight:700;font-size:12px;
+  box-shadow:0 7px 24px rgba(231,189,117,.17);transition:transform .25s,box-shadow .25s}
+.back:hover{transform:translateY(-2px);box-shadow:0 11px 30px rgba(231,189,117,.25)}
+main{position:relative;max-width:1050px;margin:0 auto;padding:64px 22px 70px}
+.hero{position:relative;padding:10px 0 12px;min-height:220px}
+.eyebrow{color:var(--gold);font-weight:700;font-size:10px;letter-spacing:.28em;text-transform:uppercase}
 h1,h2{font-family:"Playfair Display",Georgia,serif}
-h1{font-size:42px;color:var(--brown);margin-bottom:8px}
-.intro{color:var(--muted);line-height:1.7}
-.panel{margin-top:28px;background:#f1e3ce;border:1px solid #e2c9aa;border-radius:20px;padding:25px}
-label{display:block;font-size:13px;font-weight:700;color:var(--brown);margin:18px 0 8px}
-select,textarea,input{width:100%;padding:13px;border:1px solid #c49a70;border-radius:10px;background:var(--ivory);color:var(--dark);font:inherit}
-textarea{min-height:150px;resize:vertical}
-button{border:0;border-radius:30px;padding:13px 22px;background:var(--caramel);color:white;font-weight:700;font-size:14px;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.secondary{background:var(--brown)}
-#status{font-size:13px;color:var(--brown2);margin-top:15px;min-height:20px}
-#result{display:none;margin-top:25px;background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
-#output{white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
-footer{text-align:center;padding:30px;color:var(--muted);font-size:12px}
-@media(max-width:600px){h1{font-size:34px}.panel{padding:18px}main{margin:30px auto}}
+h1{font-size:clamp(42px,7vw,68px);line-height:1.04;letter-spacing:-.035em;
+  color:var(--ivory);margin:18px 0 14px;max-width:650px;animation:rise .8s both}
+h1 span{color:var(--gold)}
+.intro{color:#c9b6a4;line-height:1.8;max-width:610px;font-size:15px;animation:rise .9s .08s both}
+.hero-orb{position:absolute;right:7%;top:4px;width:180px;height:180px;pointer-events:none;
+  perspective:700px;animation:float 6s ease-in-out infinite}
+.orb-core{position:absolute;inset:34px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#fff0c7 0,#d6a45e 12%,#80502e 38%,#2a1a12 72%);
+  box-shadow:inset -15px -18px 28px rgba(0,0,0,.65),inset 8px 8px 18px rgba(255,239,199,.35),0 0 55px rgba(231,189,117,.17)}
+.orb-ring{position:absolute;inset:18px;border:2px solid rgba(231,189,117,.8);border-radius:50%;
+  transform:rotateX(67deg) rotateZ(-25deg);box-shadow:0 0 18px rgba(231,189,117,.2)}
+.orb-ring.two{inset:5px;transform:rotateY(68deg) rotateZ(28deg);border-color:rgba(243,217,165,.48)}
+.panel{
+  position:relative;margin-top:28px;padding:clamp(22px,4vw,38px);
+  background:linear-gradient(145deg,rgba(247,237,223,.11),rgba(96,64,46,.17)),var(--panel);
+  border:1px solid rgba(231,189,117,.28);border-radius:26px;
+  box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);overflow:hidden
+}
+.panel:before{content:"";position:absolute;width:260px;height:260px;right:-140px;top:-160px;
+  border-radius:50%;border:1px solid rgba(231,189,117,.17);box-shadow:0 0 0 22px rgba(231,189,117,.025),0 0 0 44px rgba(231,189,117,.02)}
+.panel-heading{position:relative;margin-bottom:24px}
+.panel-heading h2{font-size:25px;margin:0 0 7px;color:var(--ivory)}
+.panel-heading p{font-size:13px;color:#bca895;margin:0;line-height:1.6}
+label{position:relative;display:block;font-size:11px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--gold-light);margin:21px 0 9px}
+select,textarea,input{
+  width:100%;padding:14px 15px;border:1px solid rgba(231,189,117,.25);border-radius:12px;
+  background:rgba(28,18,13,.72);color:var(--ivory);font:inherit;outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s
+}
+select{cursor:pointer}
+select option{background:#39251c;color:#fffaf2}
+textarea{min-height:160px;resize:vertical;line-height:1.65}
+textarea::placeholder{color:#9b8572}
+select:focus,textarea:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(231,189,117,.12);background:rgba(28,18,13,.9)}
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:22px}
+button{border:1px solid transparent;border-radius:30px;padding:13px 23px;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--dark);
+  font-weight:700;font-size:13px;cursor:pointer;transition:transform .2s,filter .2s,box-shadow .2s}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 9px 24px rgba(231,189,117,.18)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:rgba(247,237,223,.07);color:var(--cream);border-color:rgba(231,189,117,.28)}
+#status{font-size:12px;color:#d5bd9e;margin-top:17px;min-height:20px;line-height:1.6}
+#result{display:none;margin-top:25px;background:rgba(255,250,242,.97);color:var(--dark);
+  border:1px solid rgba(231,189,117,.45);border-radius:18px;padding:22px;
+  box-shadow:0 18px 45px rgba(0,0,0,.2);animation:rise .35s both}
+#result h2{font-size:24px;color:var(--brown);margin:0 0 16px}
+#output{white-space:pre-wrap;line-height:1.85;overflow-wrap:anywhere;color:#392b22;font-size:14px}
+#result .actions{margin-top:20px}
+#result button{background:var(--brown);color:var(--cream)}
+footer{text-align:center;padding:28px 20px;color:#9e8875;font-size:11px;border-top:1px solid rgba(231,189,117,.12)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(4deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){
+  header{padding:15px 18px}.brand{font-size:12px}.back{padding:10px 13px;font-size:11px}
+  main{padding:42px 17px 50px}.hero{min-height:205px}h1{font-size:43px;max-width:80%}
+  .intro{font-size:13px;max-width:90%}.hero-orb{width:112px;height:112px;right:0;top:20px}
+  .orb-core{inset:25px}.orb-ring{inset:13px}.orb-ring.two{inset:3px}
+  .panel{padding:21px 17px;border-radius:20px}textarea{min-height:145px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="brand">TECHNORYN AI<small>CREATOR STUDIO · AI WRITER</small></div>
-<a class="back" href="https://creator.technorynai.us.ci/">← Dashboard</a>
+  <div class="brand">TECHNORYN AI<small>CREATOR STUDIO · AI WRITER</small></div>
+  <a class="back" href="https://creator.technorynai.us.ci/">← Dashboard</a>
 </header>
 <main>
-<div>
-<div style="color:#a96e43;font-weight:700;font-size:12px;letter-spacing:.2em">YOUR CREATIVE WRITING ASSISTANT</div>
-<h1>AI Writer</h1>
-<p class="intro">Turn your ideas into clear, engaging content. Choose a writing task, describe what you need, and create your first draft.</p>
-</div>
-<section class="panel">
-<label for="task">What would you like to create?</label>
-<select id="task">
-<option value="Blog article">Blog article</option>
-<option value="YouTube video script">YouTube video script</option>
-<option value="YouTube title and description">YouTube title and description</option>
-<option value="Social media caption">Social media caption</option>
-<option value="Business email">Business email</option>
-<option value="Product description">Product description</option>
-<option value="Grammar correction">Grammar correction</option>
-<option value="Rewrite and improve">Rewrite and improve</option>
-<option value="Summarise text">Summarise text</option>
-</select>
-<label for="tone">Writing tone</label>
-<select id="tone">
-<option>Professional</option>
-<option>Friendly</option>
-<option>Creative</option>
-<option>Persuasive</option>
-<option>Casual</option>
-<option>Formal</option>
-<option>Educational</option>
-</select>
-<label for="language">Output language</label>
-<select id="language">
-<option>English</option>
-<option>Hindi</option>
-<option>Malayalam</option>
-<option>Tamil</option>
-<option>Spanish</option>
-<option>French</option>
-<option>German</option>
-</select>
-<label for="prompt">Describe your requirements</label>
-<textarea id="prompt" placeholder="Describe your topic, audience, key points and any instructions..."></textarea>
-<div class="actions">
-<button id="generate" type="button" disabled>Generate content</button>
-<button class="secondary" id="clear" type="button">Clear</button>
-</div>
-<div id="status">AI generation will be enabled after the secure AI service is connected.</div>
-<div id="result">
-<h2>Your content</h2>
-<div id="output"></div>
-<div class="actions">
-<button id="copy" type="button">Copy content</button>
-</div>
-</div>
-</section>
+  <section class="hero">
+    <div class="eyebrow">Your creative writing assistant</div>
+    <h1>Ideas into <span>words.</span></h1>
+    <p class="intro">Turn your ideas into clear, engaging content. Choose a writing task, describe what you need, and create your first draft.</p>
+    <div class="hero-orb" aria-hidden="true"><div class="orb-core"></div><div class="orb-ring"></div><div class="orb-ring two"></div></div>
+  </section>
+  <section class="panel">
+    <div class="panel-heading">
+      <h2>Start creating</h2>
+      <p>Shape your brief, choose your style, and let your ideas take form.</p>
+    </div>
+    <label for="task">What would you like to create?</label>
+    <select id="task">
+      <option value="Blog article">Blog article</option>
+      <option value="YouTube video script">YouTube video script</option>
+      <option value="YouTube title and description">YouTube title and description</option>
+      <option value="Social media caption">Social media caption</option>
+      <option value="Business email">Business email</option>
+      <option value="Product description">Product description</option>
+      <option value="Grammar correction">Grammar correction</option>
+      <option value="Rewrite and improve">Rewrite and improve</option>
+      <option value="Summarise text">Summarise text</option>
+    </select>
+    <label for="tone">Writing tone</label>
+    <select id="tone">
+      <option>Professional</option><option>Friendly</option><option>Creative</option>
+      <option>Persuasive</option><option>Casual</option><option>Formal</option><option>Educational</option>
+    </select>
+    <label for="language">Output language</label>
+    <select id="language">
+      <option>English</option><option>Hindi</option><option>Malayalam</option>
+      <option>Tamil</option><option>Spanish</option><option>French</option><option>German</option>
+    </select>
+    <label for="prompt">Describe your requirements</label>
+    <textarea id="prompt" placeholder="Describe your topic, audience, key points and any instructions..."></textarea>
+    <div class="actions">
+      <button id="generate" type="button" disabled>Generate content</button>
+      <button class="secondary" id="clear" type="button">Clear</button>
+    </div>
+    <div id="status">AI generation will be enabled after the secure AI service is connected.</div>
+    <div id="result">
+      <h2>Your content</h2>
+      <div id="output"></div>
+      <div class="actions"><button id="copy" type="button">Copy content</button></div>
+    </div>
+  </section>
 </main>
 <footer>© TECHNORYN AI · Creator Studio</footer>
 
@@ -141,9 +209,7 @@ async function checkLogin() {
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
   currentSession = session;
-
   generateButton.disabled = !session;
-
   statusBox.textContent = session
     ? "You're signed in. Your AI Writer is ready."
     : "Please sign in through Creator Studio first.";
@@ -159,10 +225,8 @@ generateButton.addEventListener("click", async () => {
 
   if (!currentSession) {
     await checkLogin();
-
     if (!currentSession) {
-      statusBox.textContent =
-        "Please sign in through Creator Studio first.";
+      statusBox.textContent = "Please sign in through Creator Studio first.";
       return;
     }
   }
@@ -196,7 +260,6 @@ generateButton.addEventListener("click", async () => {
     output.textContent = data.content;
     result.style.display = "block";
     statusBox.textContent = "Your content is ready.";
-
   } catch (error) {
     statusBox.textContent =
       error.message || "Something went wrong. Please try again.";
@@ -226,6 +289,5 @@ document.getElementById("copy").addEventListener("click", async () => {
 
 checkLogin();
 </script>
-  
 </body>
 </html>
