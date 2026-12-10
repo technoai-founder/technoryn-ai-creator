@@ -198,11 +198,75 @@
       *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
       .rise{opacity:1!important;filter:none!important;transform:none!important}
     }
+
+    /* Prisma-inspired editorial direction — TECHNORYN AI */
+    .topbar{position:absolute;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:86px;border:0;background:linear-gradient(180deg,rgba(13,11,9,.62),transparent);padding-top:22px}
+    .prisma-nav{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.5vw,38px)}
+    .prisma-nav a{font-size:13px;color:var(--soft);white-space:nowrap;transition:color .25s}
+    .prisma-nav a:hover{color:var(--cream)}
+    .nav-actions{justify-self:end;flex-wrap:nowrap}
+    .nav-actions .btn{min-height:38px;padding:8px 15px;font-size:12px}
+    .prisma-hero{min-height:100svh;padding:0 var(--pad) clamp(34px,5vh,58px);justify-content:stretch;background:var(--base);border:0}
+    .prisma-hero::before{z-index:-2;background:radial-gradient(ellipse 72% 70% at 68% 44%,rgba(138,91,53,.24),transparent 67%),radial-gradient(ellipse 48% 42% at 20% 80%,rgba(95,62,39,.15),transparent 72%),linear-gradient(180deg,rgba(13,11,9,.25),rgba(13,11,9,.1) 48%,rgba(13,11,9,.78))}
+    .prisma-hero::after{opacity:.22;background-size:90px 90px;mask-image:linear-gradient(90deg,transparent,black 50%,transparent)}
+    .hero-art{right:8%;top:45%;width:clamp(300px,43vw,610px);opacity:.56;filter:saturate(.72)}
+    .prisma-hero-nav{display:flex;justify-content:space-between;padding-top:clamp(105px,15vh,150px);color:var(--dim);font:10px var(--mono);letter-spacing:.13em}
+    .prisma-hero-main{flex:1;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);align-items:end;gap:clamp(24px,4vw,72px);padding-bottom:clamp(18px,3vh,34px)}
+    .prisma-wordmark{max-width:none!important;margin:0 0 -.02em -.045em!important;font-family:var(--display)!important;font-size:clamp(62px,14.6vw,190px)!important;line-height:.84!important;letter-spacing:-.075em!important;font-weight:500!important;white-space:nowrap}
+    .prisma-wordmark sup{font-size:.23em;letter-spacing:0;vertical-align:top;position:relative;top:.16em;margin-left:.08em;color:var(--gold-bright)}
+    .prisma-hero-side{justify-self:end;max-width:385px;padding-bottom:.25em}
+    .prisma-hero-side p{font-size:15px;line-height:1.75;color:var(--soft);margin:0 0 25px}
+    .prisma-pill{display:inline-flex;align-items:center;gap:14px;padding:6px 6px 6px 21px;border-radius:999px;border:1px solid var(--line);background:rgba(243,239,230,.075);color:var(--cream);font-size:14px;font-weight:500;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .35s var(--ease),background .35s,border-color .35s}
+    .prisma-pill:hover{transform:translateY(-2px);background:rgba(243,239,230,.13);border-color:rgba(243,239,230,.3)}
+    .prisma-pill-icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--base);font-size:20px;transition:transform .35s}
+    .prisma-pill:hover .prisma-pill-icon{transform:rotate(45deg)}
+    .prisma-scroll{position:absolute;right:var(--pad);bottom:40px;color:var(--dim);font:9px var(--mono);letter-spacing:.14em;writing-mode:vertical-rl}
+    .prisma-section{padding-top:clamp(100px,14vh,155px)}
+    .prisma-section .section-intro{max-width:850px}
+    .prisma-section .section-title{font-size:clamp(40px,5.6vw,74px);max-width:15ch}
+    .prisma-section .features{margin-top:64px}
+    .prisma-section .feature{min-height:245px;border-radius:19px;background:rgba(243,239,230,.035);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:30px 28px}
+    .prisma-section .feature-index{padding-bottom:0;margin-bottom:auto}
+    .prisma-section .feature-icon{display:none}
+    .prisma-section .feature h3{font-size:24px}
+    .quote-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .prisma-quote{max-width:1100px;margin:0 auto;text-align:center;padding:clamp(88px,13vh,140px) var(--pad);font-family:var(--display);font-size:clamp(30px,4.4vw,60px);font-weight:500;line-height:1.08;letter-spacing:-.035em}
+    .prisma-quote span{display:block;margin-top:28px;font:10px var(--mono);letter-spacing:.1em;color:var(--dim)}
+    .prisma-closing{justify-content:center;text-align:center;flex-direction:column;gap:28px;margin-bottom:0;padding-top:clamp(95px,14vh,150px);padding-bottom:clamp(90px,13vh,130px);border:0;border-radius:0;background:transparent;box-shadow:none}
+    .prisma-closing strong{font-family:var(--display);font-size:clamp(38px,5.4vw,72px);font-weight:500;letter-spacing:-.04em}
+    .prisma-closing p{font-size:15px}
+    #siteFooter{max-width:1280px;margin:0 auto;background:transparent}
+    @media(max-width:900px){
+      .topbar{grid-template-columns:1fr auto}
+      .prisma-nav{display:none}
+      .prisma-hero-main{grid-template-columns:1fr;align-content:end;gap:25px}
+      .prisma-wordmark{font-size:clamp(52px,13vw,100px)!important;white-space:normal}
+      .prisma-hero-side{justify-self:start;max-width:410px}
+      .prisma-hero-nav{font-size:8px;padding-top:100px}
+      .hero-art{right:-18%;top:42%;width:clamp(280px,75vw,480px);opacity:.42}
+      .prisma-section .features{grid-template-columns:1fr}
+      .prisma-section .feature{min-height:185px}
+      .prisma-section .feature-index{margin-bottom:40px}
+      .prisma-scroll{display:none}
+    }
+    @media(max-width:430px){
+      .topbar{padding-left:16px;padding-right:16px}
+      .brand{font-size:10px;gap:8px}
+      .brand-mark{width:32px;height:32px}
+      .nav-actions{gap:6px}
+      .nav-actions .btn{padding:7px 10px;font-size:10px;min-height:34px}
+      .prisma-hero-nav span:last-child{display:none}
+      .prisma-wordmark{font-size:clamp(48px,12.4vw,64px)!important}
+    }
+
   </style>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="TECHNORYN AI Creator home"><span class="brand-mark" aria-hidden="true">T</span><span>TECHNORYN AI<small>CREATOR STUDIO</small></span></a>
+    <nav class="prisma-nav" aria-label="Primary navigation">
+      <a href="#story">Our story</a><a href="#collective">Creative tools</a><a href="#collective">Explore</a><a href="#join">Get started</a>
+    </nav>
     <div class="nav-actions">
       <button class="btn btn-light" id="headerSignIn" type="button">Sign in</button>
       <button class="btn btn-primary" id="headerGetStarted" type="button">Get started <span aria-hidden="true">↗</span></button>
@@ -211,32 +275,29 @@
   </header>
 
   <main id="homePage">
-    <section class="hero" id="top" aria-labelledby="heroTitle">
+    <section class="hero prisma-hero" id="top" aria-labelledby="heroTitle">
       <div class="hero-art" aria-hidden="true"><div class="hero-halo"></div><div class="hero-orb"></div><div class="hero-orbit"></div></div>
-      <div class="hero-content">
-        <div class="eyebrow rise delay-1">A creative workspace by TECHNORYN AI</div>
-        <h1 class="rise delay-2" id="heroTitle">Ideas into<br><span>the extraordinary.</span></h1>
-        <div class="hero-bottom">
-          <div>
-            <p class="rise delay-3">A considered space to turn ambitious ideas into images, stories and new creative directions. Make something remarkable, one prompt at a time.</p>
-            <div class="hero-note rise delay-4">ONE ACCOUNT · A GROWING WORLD OF CREATIVE TOOLS</div>
-          </div>
+      <div class="prisma-hero-nav" aria-hidden="true"><span>INDEPENDENT CREATIVE TECHNOLOGY</span><span>BUILT FOR THE CURIOUS</span></div>
+      <div class="prisma-hero-main">
+        <h1 class="prisma-wordmark rise delay-2" id="heroTitle">TECHNORYN<sup>AI</sup></h1>
+        <div class="prisma-hero-side">
+          <p class="rise delay-3">A creative space for curious minds, makers and storytellers. Turn an unusual perspective into something worth sharing — one idea at a time.</p>
           <div class="hero-cta rise delay-4">
-            <button class="btn btn-primary" id="heroGetStarted" type="button"><span>Enter Creator Studio</span><span class="cta-dot" aria-hidden="true">↗</span></button>
+            <button class="prisma-pill" id="heroGetStarted" type="button"><span>Enter Creator Studio</span><span class="prisma-pill-icon" aria-hidden="true">↗</span></button>
           </div>
         </div>
       </div>
-      <div class="hero-scroll" aria-hidden="true">Scroll to explore</div>
+      <div class="prisma-scroll" aria-hidden="true">SCROLL TO EXPLORE</div>
     </section>
 
     <div class="page-body">
-      <section class="section" id="story">
+      <section class="section prisma-section" id="collective"><div id="story">
         <div class="section-intro">
           <div class="eyebrow">The workspace</div>
           <h2 class="section-title">A clearer space for creative thinking.</h2>
           <p class="section-lead">Your creative process deserves room to breathe. Bring your ideas into one elegant workspace, with tools designed to help you explore, refine and create.</p>
         </div>
-        <div class="features">
+        </div><div class="features">
           <article class="feature">
             <span class="feature-index">01 / CREATE</span>
             <div class="feature-icon" aria-hidden="true">✧</div>
@@ -258,8 +319,10 @@
         </div>
       </section>
 
-      <section class="credit-strip" id="join">
-        <div><strong>Your next idea starts here.</strong><p>Create an account to enter your personal workspace and view your available credits.</p></div>
+      <section class="quote-band"><blockquote class="prisma-quote">“The best ideas begin when you look at the familiar from an unfamiliar angle.”<span>THE TECHNORYN AI CREATIVE PRINCIPLE</span></blockquote></section>
+
+      <section class="credit-strip prisma-closing" id="join">
+        <div><strong>Come make something remarkable.</strong><p>Step into your creative workspace and see where your next idea takes you.</p></div>
         <button class="btn btn-primary" id="stripGetStarted" type="button">Create your account <span aria-hidden="true">↗</span></button>
       </section>
     </div>
