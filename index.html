@@ -42,14 +42,14 @@
     /* Minimal navigation */
     .topbar{position:absolute;top:0;left:0;right:0;z-index:30;min-height:82px;padding:20px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid rgba(243,239,230,.10);background:linear-gradient(180deg,rgba(13,11,9,.52),rgba(13,11,9,0));}
     .brand{display:inline-flex;align-items:center;gap:12px;color:var(--cream);font-weight:600;font-size:12px;letter-spacing:.12em;white-space:nowrap}
-    .brand-mark{width:38px;height:38px;border:1px solid rgba(240,211,160,.55);border-radius:50%;display:grid;place-items:center;color:var(--gold-bright);font-family:var(--display);font-size:20px;font-weight:600;box-shadow:0 0 26px rgba(215,173,112,.14),inset 0 0 16px rgba(215,173,112,.08)}
+    .brand-mark{width:38px;height:38px;border:1px solid rgba(243,239,230,.55);border-radius:50%;display:grid;place-items:center;color:var(--gold-bright);font-family:var(--display);font-size:20px;font-weight:600;box-shadow:0 0 26px rgba(243,239,230,.14),inset 0 0 16px rgba(243,239,230,.08)}
     .brand small{display:block;margin-top:1px;color:var(--gold);font:9px var(--mono);letter-spacing:.25em}
     .nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
     .btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:44px;padding:11px 20px;border:1px solid transparent;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.005em;transition:transform .35s var(--ease),background .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease),color .35s var(--ease)}
     .btn:hover:not(:disabled){transform:translateY(-2px)}
-    .btn-primary{color:#1a120c;background:linear-gradient(135deg,#f1d8a9,#d5a76b 60%,#a8794d);box-shadow:0 9px 30px rgba(177,126,70,.18),inset 0 1px 1px rgba(255,255,255,.72)}
-    .btn-primary:hover:not(:disabled){box-shadow:0 13px 36px rgba(177,126,70,.28)}
-    .btn-dark{color:var(--gold-bright);background:rgba(215,173,112,.12);border-color:rgba(215,173,112,.35)}
+    .btn-primary{color:#1a120c;background:linear-gradient(135deg,#f1d8a9,#d5a76b 60%,#a8794d);box-shadow:0 9px 30px rgba(243,239,230,.18),inset 0 1px 1px rgba(255,255,255,.72)}
+    .btn-primary:hover:not(:disabled){box-shadow:0 13px 36px rgba(243,239,230,.28)}
+    .btn-dark{color:var(--gold-bright);background:rgba(243,239,230,.12);border-color:rgba(243,239,230,.35)}
     .btn-light{color:var(--cream);background:rgba(243,239,230,.055);border-color:var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
     .btn-light:hover:not(:disabled),.btn-dark:hover:not(:disabled){background:rgba(243,239,230,.12);border-color:rgba(243,239,230,.3)}
 
@@ -60,9 +60,9 @@
     .hero-art{position:absolute;z-index:-1;right:clamp(-170px,5vw,90px);top:50%;width:clamp(330px,47vw,690px);aspect-ratio:1;transform:translateY(-54%);pointer-events:none;opacity:.94}
     .hero-orb{position:absolute;inset:15%;border-radius:50%;background:radial-gradient(circle at 31% 25%,#f7e7c7 0%,#d8ad75 5%,#986b43 22%,#51351f 47%,#21140d 72%,#0e0b09 100%);box-shadow:inset -42px -38px 72px rgba(0,0,0,.7),inset 13px 10px 28px rgba(255,239,207,.28),0 0 95px rgba(198,145,83,.18);animation:orbDrift 12s ease-in-out infinite}
     .hero-orb::before{content:"";position:absolute;inset:11%;border-radius:50%;border:1px solid rgba(255,232,191,.10);box-shadow:0 0 45px rgba(231,189,117,.08)}
-    .hero-orbit{position:absolute;left:-2%;top:34%;width:105%;height:34%;border:1px solid rgba(240,211,160,.62);border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 28px rgba(215,173,112,.13),inset 0 0 18px rgba(215,173,112,.05);animation:orbitTurn 28s linear infinite}
+    .hero-orbit{position:absolute;left:-2%;top:34%;width:105%;height:34%;border:1px solid rgba(243,239,230,.62);border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 28px rgba(243,239,230,.13),inset 0 0 18px rgba(243,239,230,.05);animation:orbitTurn 28s linear infinite}
     .hero-orbit::after{content:"";position:absolute;left:15%;top:7%;width:9px;height:9px;border-radius:50%;background:#f5dfb8;box-shadow:0 0 18px 5px rgba(241,210,160,.55)}
-    .hero-halo{position:absolute;inset:2%;border:1px solid rgba(240,211,160,.10);border-radius:50%;box-shadow:0 0 0 24px rgba(240,211,160,.018),0 0 0 62px rgba(240,211,160,.012),0 0 0 110px rgba(240,211,160,.008)}
+    .hero-halo{position:absolute;inset:2%;border:1px solid rgba(243,239,230,.10);border-radius:50%;box-shadow:0 0 0 24px rgba(243,239,230,.018),0 0 0 62px rgba(243,239,230,.012),0 0 0 110px rgba(243,239,230,.008)}
     .hero-content{position:relative;z-index:2;width:min(100%,980px)}
     .eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
     .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold);opacity:.8}
@@ -92,14 +92,14 @@
     .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:66px}
     .feature{position:relative;isolation:isolate;overflow:hidden;min-height:260px;padding:29px 28px 31px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(243,239,230,.075),rgba(243,239,230,.018));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .4s var(--ease),border-color .4s var(--ease),background .4s var(--ease)}
     .feature::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(125deg,transparent 20%,rgba(243,239,230,.08) 48%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
-    .feature:hover{transform:translateY(-6px);border-color:rgba(240,211,160,.42);background:linear-gradient(145deg,rgba(243,239,230,.10),rgba(243,239,230,.025))}
+    .feature:hover{transform:translateY(-6px);border-color:rgba(243,239,230,.42);background:linear-gradient(145deg,rgba(243,239,230,.10),rgba(243,239,230,.025))}
     .feature:hover::before{transform:translateX(120%)}
     .feature-index{display:block;margin-bottom:58px;color:var(--dim);font:11px var(--mono);letter-spacing:.06em}
-    .feature-icon{width:42px;height:42px;margin:0 0 18px;border:1px solid rgba(240,211,160,.38);border-radius:50%;display:grid;place-items:center;color:var(--gold-bright);font-size:20px;background:rgba(215,173,112,.07)}
+    .feature-icon{width:42px;height:42px;margin:0 0 18px;border:1px solid rgba(243,239,230,.38);border-radius:50%;display:grid;place-items:center;color:var(--gold-bright);font-size:20px;background:rgba(243,239,230,.07)}
     .feature h3{margin:0 0 10px;font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.035em;line-height:1.12;color:var(--cream)}
     .feature p{max-width:34ch;margin:0;color:var(--soft);font-size:13px;line-height:1.75}
-    .credit-strip{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:22px;width:calc(100% - 2 * var(--pad));max-width:1290px;margin:0 auto clamp(90px,13vh,150px);padding:clamp(25px,4vw,42px);border:1px solid rgba(240,211,160,.26);border-radius:22px;background:linear-gradient(110deg,rgba(57,39,27,.88),rgba(115,78,46,.72));box-shadow:var(--shadow)}
-    .credit-strip::after{content:"";position:absolute;z-index:-1;right:9%;top:-160px;width:280px;height:280px;border:1px solid rgba(240,211,160,.30);border-radius:50%;box-shadow:0 0 0 25px rgba(240,211,160,.035),0 0 0 55px rgba(240,211,160,.02)}
+    .credit-strip{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:22px;width:calc(100% - 2 * var(--pad));max-width:1290px;margin:0 auto clamp(90px,13vh,150px);padding:clamp(25px,4vw,42px);border:1px solid rgba(243,239,230,.26);border-radius:22px;background:linear-gradient(110deg,rgba(57,39,27,.88),rgba(115,78,46,.72));box-shadow:var(--shadow)}
+    .credit-strip::after{content:"";position:absolute;z-index:-1;right:9%;top:-160px;width:280px;height:280px;border:1px solid rgba(243,239,230,.30);border-radius:50%;box-shadow:0 0 0 25px rgba(243,239,230,.035),0 0 0 55px rgba(243,239,230,.02)}
     .credit-strip strong{display:block;color:var(--cream);font-family:var(--display);font-weight:600;font-size:clamp(19px,2.2vw,27px);letter-spacing:-.03em}
     .credit-strip p{margin:7px 0 0;color:var(--soft);font-size:13px}
     footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:27px var(--pad) 34px;border-top:1px solid var(--line);background:#0b0907;color:var(--dim);font-size:11px}
@@ -108,37 +108,37 @@
 
     /* Signed-in creator workspace */
     .dashboard{position:relative;isolation:isolate;min-height:100vh;padding:clamp(118px,15vh,160px) var(--pad) 90px;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 88% 4%,rgba(143,93,52,.22),transparent 68%),linear-gradient(180deg,#100c09,#17100c 58%,#100c09)}
-    .dashboard::before{content:"";position:absolute;z-index:-1;top:150px;right:-210px;width:560px;aspect-ratio:1;border:1px solid rgba(240,211,160,.09);border-radius:50%;box-shadow:0 0 0 28px rgba(240,211,160,.018),0 0 0 72px rgba(240,211,160,.012),0 0 0 130px rgba(240,211,160,.008);pointer-events:none}
+    .dashboard::before{content:"";position:absolute;z-index:-1;top:150px;right:-210px;width:560px;aspect-ratio:1;border:1px solid rgba(243,239,230,.09);border-radius:50%;box-shadow:0 0 0 28px rgba(243,239,230,.018),0 0 0 72px rgba(243,239,230,.012),0 0 0 130px rgba(243,239,230,.008);pointer-events:none}
     .dash-head{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;width:min(100%,1290px);margin:0 auto 34px}
     .dash-head h1{max-width:800px;margin:16px 0 8px;font-family:var(--display);font-size:clamp(48px,7vw,88px);line-height:.92;letter-spacing:-.065em;font-weight:600}
     .dash-head p{margin:0;color:var(--soft);font-size:14px}
     .account-pill{max-width:100%;padding:10px 16px;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;background:rgba(243,239,230,.055);color:var(--gold-bright);font:11px var(--mono);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-    .credit-card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(100%,1290px);margin:0 auto 64px;padding:clamp(27px,4vw,40px);border:1px solid rgba(240,211,160,.33);border-radius:22px;background:radial-gradient(circle at 88% 8%,rgba(244,211,157,.22),transparent 35%),linear-gradient(112deg,#302015,#68462d);box-shadow:0 24px 65px rgba(0,0,0,.32)}
-    .credit-card::after{content:"";position:absolute;z-index:-1;right:14%;top:-145px;width:280px;height:280px;border:1px solid rgba(240,211,160,.33);border-radius:50%;box-shadow:0 0 0 24px rgba(240,211,160,.045),0 0 0 52px rgba(240,211,160,.025)}
+    .credit-card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(100%,1290px);margin:0 auto 64px;padding:clamp(27px,4vw,40px);border:1px solid rgba(243,239,230,.33);border-radius:22px;background:radial-gradient(circle at 88% 8%,rgba(244,211,157,.22),transparent 35%),linear-gradient(112deg,#302015,#68462d);box-shadow:0 24px 65px rgba(0,0,0,.32)}
+    .credit-card::after{content:"";position:absolute;z-index:-1;right:14%;top:-145px;width:280px;height:280px;border:1px solid rgba(243,239,230,.33);border-radius:50%;box-shadow:0 0 0 24px rgba(243,239,230,.045),0 0 0 52px rgba(243,239,230,.025)}
     .credit-card small{color:var(--gold-bright);font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-    .credit-number{margin-top:8px;color:#fff1d4;font-family:var(--display);font-size:clamp(56px,7vw,84px);line-height:.95;font-weight:600;letter-spacing:-.06em}
+    .credit-number{margin-top:8px;color:#f3efe6;font-family:var(--display);font-size:clamp(56px,7vw,84px);line-height:.95;font-weight:600;letter-spacing:-.06em}
     .credit-caption{margin-top:9px;color:rgba(255,245,228,.75);font-size:12px}
     .dash-section-heading{width:min(100%,1290px);margin:0 auto 23px}
     .dash-section-heading h2{margin:13px 0 7px;font-family:var(--display);font-size:clamp(31px,4vw,48px);font-weight:600;letter-spacing:-.045em;line-height:1}
     .dash-section-heading p{margin:0;color:var(--soft);font-size:13px}
     .tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(100%,1290px);margin:0 auto}
     .tool-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:235px;padding:26px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(243,239,230,.075),rgba(243,239,230,.018));box-shadow:0 16px 42px rgba(0,0,0,.18);transition:transform .38s var(--ease),border-color .38s var(--ease),background .38s var(--ease)}
-    .tool-card::after{content:"";position:absolute;z-index:-1;right:-50px;top:-75px;width:165px;height:165px;border:1px solid rgba(240,211,160,.10);border-radius:50%;box-shadow:0 0 0 18px rgba(240,211,160,.018),0 0 0 42px rgba(240,211,160,.012);pointer-events:none}
-    .tool-card:hover{transform:translateY(-5px);border-color:rgba(240,211,160,.4);background:linear-gradient(145deg,rgba(243,239,230,.10),rgba(243,239,230,.025))}
+    .tool-card::after{content:"";position:absolute;z-index:-1;right:-50px;top:-75px;width:165px;height:165px;border:1px solid rgba(243,239,230,.10);border-radius:50%;box-shadow:0 0 0 18px rgba(243,239,230,.018),0 0 0 42px rgba(243,239,230,.012);pointer-events:none}
+    .tool-card:hover{transform:translateY(-5px);border-color:rgba(243,239,230,.4);background:linear-gradient(145deg,rgba(243,239,230,.10),rgba(243,239,230,.025))}
     .tool-card .feature-icon{margin:0 0 4px}
     .tool-card h3{margin:18px 0 8px;font-family:var(--display);font-size:25px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
     .tool-card p{max-width:34ch;margin:0 0 20px;color:var(--soft);font-size:13px;line-height:1.7}
     .tool-card>.btn,.tool-card>.soon{margin-top:auto}
-    .soon{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid rgba(215,173,112,.34);border-radius:999px;background:rgba(215,173,112,.08);color:var(--gold-bright);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .soon{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid rgba(243,239,230,.34);border-radius:999px;background:rgba(243,239,230,.08);color:var(--gold-bright);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
     .history-panel,.creator-panel{width:min(100%,1290px);margin:25px auto 0;padding:clamp(23px,3.2vw,34px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(52,36,26,.88),rgba(24,17,13,.94));box-shadow:0 18px 50px rgba(0,0,0,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
     .history-panel h2,.creator-panel h2{margin:0 0 10px;color:var(--gold-bright);font-family:var(--display);font-size:clamp(25px,3vw,34px);font-weight:600;letter-spacing:-.04em}
     .history-panel p,.creator-panel>p{margin:0;color:var(--soft);font-size:13px;line-height:1.75}
     .creator-panel{scroll-margin-top:26px;margin-top:24px;background:linear-gradient(145deg,rgba(69,46,31,.96),rgba(32,22,16,.98))}
     .creator-panel label{display:block;margin:20px 0 8px;color:var(--gold-bright);font-size:12px;font-weight:600}
-    .creator-panel textarea{display:block;width:100%;min-height:135px;padding:16px;border:1px solid rgba(240,211,160,.28);border-radius:14px;outline:none;background:rgba(13,11,9,.72);color:var(--cream);font:14px/1.7 var(--body);resize:vertical;transition:border-color .25s,box-shadow .25s}
+    .creator-panel textarea{display:block;width:100%;min-height:135px;padding:16px;border:1px solid rgba(243,239,230,.28);border-radius:14px;outline:none;background:rgba(13,11,9,.72);color:var(--cream);font:14px/1.7 var(--body);resize:vertical;transition:border-color .25s,box-shadow .25s}
     .creator-panel textarea::placeholder{color:rgba(243,239,230,.35)}
-    .creator-panel textarea:focus,.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(215,173,112,.14)}
-    .creator-panel input[type=file]{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid rgba(240,211,160,.28);border-radius:13px;background:rgba(13,11,9,.72);color:var(--cream);font-size:13px}
+    .creator-panel textarea:focus,.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(243,239,230,.14)}
+    .creator-panel input[type=file]{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid rgba(243,239,230,.28);border-radius:13px;background:rgba(13,11,9,.72);color:var(--cream);font-size:13px}
     .creator-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:17px}
     .creator-status{min-height:20px;margin:13px 0 0;color:var(--soft);font-size:12px;line-height:1.65}
     .creator-result{margin-top:20px}
@@ -149,13 +149,13 @@
 
     /* Authentication modal */
     .modal-backdrop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:rgba(6,5,4,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-    .modal{position:relative;width:min(100%,470px);max-height:min(92vh,780px);overflow:auto;padding:clamp(26px,5vw,38px);border:1px solid rgba(240,211,160,.34);border-radius:24px;background:linear-gradient(145deg,#211710,#110d0a);box-shadow:0 35px 110px rgba(0,0,0,.65);color:var(--cream)}
+    .modal{position:relative;width:min(100%,470px);max-height:min(92vh,780px);overflow:auto;padding:clamp(26px,5vw,38px);border:1px solid rgba(243,239,230,.34);border-radius:24px;background:linear-gradient(145deg,#211710,#110d0a);box-shadow:0 35px 110px rgba(0,0,0,.65);color:var(--cream)}
     .modal h2{margin:0 36px 9px 0;color:var(--cream);font-family:var(--display);font-size:34px;font-weight:600;line-height:1.08;letter-spacing:-.045em}
     .modal-sub{margin:0 0 22px;color:var(--soft);font-size:13px;line-height:1.65}
     .close-modal{position:absolute;top:15px;right:15px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:rgba(243,239,230,.06);color:var(--cream);font-size:22px;line-height:1}
     .field{margin:15px 0}
     .field label{display:block;margin-bottom:7px;color:var(--gold-bright);font-size:11px;font-weight:600}
-    .field input{width:100%;padding:13px 14px;border:1px solid rgba(240,211,160,.24);border-radius:12px;background:#0e0b09;color:var(--cream);outline:none;font-size:14px;transition:border-color .25s,box-shadow .25s}
+    .field input{width:100%;padding:13px 14px;border:1px solid rgba(243,239,230,.24);border-radius:12px;background:#0e0b09;color:var(--cream);outline:none;font-size:14px;transition:border-color .25s,box-shadow .25s}
     .field input::placeholder{color:rgba(243,239,230,.34)}
     .full{width:100%;margin-top:8px}
     .divider{display:flex;align-items:center;gap:13px;margin:20px 0;color:var(--dim);font:10px var(--mono)}
@@ -263,8 +263,8 @@
 /* Cinematic editorial treatment based on the supplied reference */
 body{background:#0d0b09;color:#f3efe6}
 body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgba(119,76,45,.18),transparent 72%),radial-gradient(ellipse 45% 55% at 82% 76%,rgba(92,55,31,.13),transparent 75%),linear-gradient(180deg,#0d0b09,#100c09 56%,#0d0b09)}
-.cinema-atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 38% 42% at 72% 48%,rgba(173,119,70,.15),transparent 72%),radial-gradient(ellipse 55% 65% at 25% 70%,rgba(77,47,29,.12),transparent 74%)}
-.cinema-atmosphere:before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse 34% 38% at 60% 45%,rgba(201,151,96,.10),transparent 72%),radial-gradient(ellipse 26% 35% at 30% 64%,rgba(112,72,43,.10),transparent 75%);filter:blur(28px);animation:cinemaDrift 24s ease-in-out infinite alternate}
+.cinema-atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 38% 42% at 72% 48%,rgba(243,239,230,.15),transparent 72%),radial-gradient(ellipse 55% 65% at 25% 70%,rgba(77,47,29,.12),transparent 74%)}
+.cinema-atmosphere:before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse 34% 38% at 60% 45%,rgba(243,239,230,.10),transparent 72%),radial-gradient(ellipse 26% 35% at 30% 64%,rgba(112,72,43,.10),transparent 75%);filter:blur(28px);animation:cinemaDrift 24s ease-in-out infinite alternate}
 .cinema-atmosphere:after{content:"";position:absolute;inset:0;opacity:.12;background-image:radial-gradient(rgba(243,239,230,.45) .55px,transparent .7px);background-size:5px 5px;mask-image:linear-gradient(90deg,transparent,#000 35%,#000 75%,transparent)}
 @keyframes cinemaDrift{from{transform:translate3d(-2%,1%,0) scale(.96)}to{transform:translate3d(3%,-2%,0) scale(1.08)}}
 .cinema-scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 42%,rgba(13,11,9,.55) 100%),linear-gradient(to bottom,rgba(13,11,9,.55),rgba(13,11,9,.04) 28%,rgba(13,11,9,.08) 60%,rgba(13,11,9,.82) 100%)}
@@ -272,7 +272,7 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
 .topbar{position:absolute;z-index:30;min-height:78px;padding:18px var(--pad);border:0;background:linear-gradient(180deg,rgba(13,11,9,.62),transparent)}
 .brand{font-size:11px;letter-spacing:.16em}.brand-mark{width:36px;height:36px;box-shadow:none}
 .nav-actions{gap:8px}.nav-actions .btn{min-height:38px;padding:8px 16px;font-size:11px}
-.btn-primary{background:linear-gradient(135deg,#f3dfbd,#d6b17d 62%,#a77a50);box-shadow:0 5px 20px rgba(177,126,70,.13)}
+.btn-primary{background:linear-gradient(135deg,#f3dfbd,#d6b17d 62%,#a77a50);box-shadow:0 5px 20px rgba(243,239,230,.13)}
 .btn-light{background:rgba(243,239,230,.055);border-color:rgba(243,239,230,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .prisma-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(18px,3vw,42px);white-space:nowrap}
 .prisma-nav a{font-size:12px;color:rgba(243,239,230,.68);transition:color .3s var(--ease)}.prisma-nav a:hover{color:#f3efe6}
@@ -325,14 +325,61 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
 @media(max-width:390px){.brand small{font-size:7px}.nav-actions .btn{padding:6px 9px}.prisma-wordmark{font-size:13vw}.prisma-hero-side{max-width:84%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise,.reveal,.reveal.in,.cinema-atmosphere:before{animation:none!important;opacity:1!important;filter:none!important;transform:none!important;transition:none!important}.prisma-pill,.prisma-pill-icon{transition:none!important}}
 
+/* Upgrade: hero headline, auth, account controls, session history */
+.hero-headline{margin:0 0 12px;font:600 clamp(22px,2.2vw,30px)/1.1 var(--display);letter-spacing:-.035em;color:var(--cream)}
+.pw-wrap{position:relative}.pw-wrap input{padding-right:78px}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:34px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:rgba(243,239,230,.06);color:var(--soft);font:500 11px var(--body);cursor:pointer}
+.pw-toggle:hover{color:var(--cream)}
+.is-recovery #emailField,.is-recovery .divider,.is-recovery #googleSignIn,.is-recovery .modal-links{display:none!important}
+.btn[disabled],.google-btn[disabled],.link-btn[disabled]{opacity:.62;cursor:progress}
+.is-loading::before{content:"";width:13px;height:13px;flex:none;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:tnSpin .8s linear infinite}
+@keyframes tnSpin{to{transform:rotate(360deg)}}
+.tool-card>.soon.soon-inline{margin:0 0 18px}
+.account-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+.account-controls .btn{min-height:38px;padding:8px 15px;font-size:12px}
+.session-history{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}.session-history:empty{display:none}
+.session-history figure{margin:0}.session-history img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);border-radius:12px}
+.session-history figcaption{margin-top:6px;color:var(--dim);font-size:11px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:900px){.hero-headline{font-size:20px;margin-bottom:8px}.account-controls{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.is-loading::before{animation-duration:2.4s}}
+/* Prisma style layer: cream on dark, film behind everything, no coloured accent */
+:root{--gold:rgba(243,239,230,.46);--gold-bright:#f3efe6;--caramel:rgba(243,239,230,.3);--soft:rgba(243,239,230,.7);--dim:rgba(243,239,230,.46);--line:rgba(243,239,230,.16)}
+.bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#0d0b09;pointer-events:none}
+.cinema-scrim{background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(13,11,9,0) 45%,rgba(13,11,9,.55) 100%),linear-gradient(to bottom,rgba(13,11,9,.74) 0%,rgba(13,11,9,.32) 11%,rgba(13,11,9,.05) 26%,rgba(13,11,9,.03) 58%,rgba(13,11,9,.42) 80%,rgba(13,11,9,.86) 100%)}
+.cinema-vignette{box-shadow:inset 0 0 220px 70px #0d0b09}
+#dashboardPage{z-index:3}
+.topbar{border:0;background:transparent}
+.brand-mark{border-color:var(--line);color:var(--cream);box-shadow:none;background:rgba(243,239,230,.05)}
+.brand small{color:var(--dim)}
+.btn-primary{color:#0d0b09;background:var(--cream);box-shadow:none}
+.btn-primary:hover:not(:disabled){background:#fff;box-shadow:none;transform:translateY(-2px)}
+.btn-light{background:rgba(243,239,230,.08);border-color:var(--line)}
+.prisma-hero-main{grid-template-columns:minmax(0,1fr) minmax(220px,28vw)}
+.prisma-wordmark{font-size:clamp(56px,9.2vw,150px);letter-spacing:-.045em;line-height:.86}
+.prisma-wordmark sup{color:var(--cream)}
+.prisma-scroll:after{background:linear-gradient(var(--dim),transparent)}
+.page-body{background:linear-gradient(to bottom,rgba(13,11,9,0) 0,rgba(13,11,9,.55) 260px,rgba(13,11,9,.66) 100%)}
+.quote-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feature,.tool-card,.credit-card,.history-panel,.creator-panel{border:1px solid var(--line);background:rgba(243,239,230,.035);box-shadow:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.feature-icon,.soon{border-color:var(--line);background:rgba(243,239,230,.05);color:var(--cream)}
+.dashboard{background:linear-gradient(to bottom,rgba(13,11,9,.45),rgba(13,11,9,.62) 40%,rgba(13,11,9,.72))}
+.account-pill{color:var(--soft)}
+.credit-card small,.creator-panel label,.field label,.history-panel h2,.creator-panel h2,footer strong,.download-link,.link-btn{color:var(--cream)}
+.modal-backdrop{background:rgba(13,11,9,.72)}
+.modal{border-color:var(--line);background:rgba(13,11,9,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.field input,.creator-panel textarea,.creator-panel input[type=file]{border-color:var(--line);background:rgba(13,11,9,.6)}
+.creator-panel textarea:focus,.field input:focus{border-color:rgba(243,239,230,.5);box-shadow:0 0 0 3px rgba(243,239,230,.08)}
+:focus-visible{outline-color:var(--cream)}
+@media(max-width:900px){.prisma-hero-main{grid-template-columns:1fr}.prisma-wordmark{font-size:clamp(52px,13.8vw,104px)}}
+@media(prefers-reduced-motion:reduce){.btn-primary:hover:not(:disabled),.prisma-pill:hover,.prisma-pill:hover .prisma-pill-icon{transform:none!important}}
 </style>
 </head>
 <body>
-<div class="cinema-atmosphere" aria-hidden="true"></div><div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
+<video class="bg-video" src="https://zxdefgavgwfxastwmmjm.supabase.co/storage/v1/object/public/assets/prisma.mp4" autoplay muted loop playsinline aria-hidden="true"></video><div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="TECHNORYN AI Creator home"><span class="brand-mark" aria-hidden="true">T</span><span>TECHNORYN AI<small>CREATOR STUDIO</small></span></a>
     <nav class="prisma-nav" aria-label="Primary navigation">
-      <a href="#story">Our story</a><a href="#collective">Creative tools</a><a href="#collective">Explore</a><a href="#join">Get started</a>
+      <a href="#story">Our story</a><a href="#collective">Creative tools</a><a href="#vision">Explore</a><a href="#join">Get started</a>
     </nav>
     <div class="nav-actions">
       <button class="btn btn-light" id="headerSignIn" type="button">Sign in</button>
@@ -347,7 +394,8 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
       <div class="prisma-hero-main">
         <h1 class="prisma-wordmark rise delay-2" id="heroTitle">TECHNORYN<sup>AI</sup></h1>
         <div class="prisma-hero-side">
-          <p class="rise delay-3">A creative space for curious minds, makers and storytellers. Turn an unusual perspective into something worth sharing — one idea at a time.</p>
+          <h2 class="hero-headline rise delay-3">Create beyond imagination.</h2>
+          <p class="rise delay-3">An independent creative technology space for curious minds, makers and storytellers. Discover powerful creative tools and turn unusual ideas into something extraordinary.</p>
           <div class="hero-cta rise delay-4">
             <button class="prisma-pill" id="heroGetStarted" type="button"><span>Enter Creator Studio</span><span class="prisma-pill-icon" aria-hidden="true">↗</span></button>
           </div>
@@ -370,18 +418,26 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
             <h3>Make the idea visible.</h3>
             <p>Transform a written prompt into an original image with the AI Image Creator.</p>
           </article>
-          <article class="feature">
+          <article class="feature reveal">
             <span class="feature-index">02 / DEVELOP</span>
             <div class="feature-icon" aria-hidden="true">⌁</div>
             <h3>Find the right words.</h3>
             <p>Shape scripts, articles, captions and concepts with the connected AI Writer.</p>
           </article>
-          <article class="feature">
+          <article class="feature reveal">
             <span class="feature-index">03 / EXPLORE</span>
             <div class="feature-icon" aria-hidden="true">◈</div>
             <h3>Room to grow.</h3>
             <p>Discover a growing collection of creative tools as the TECHNORYN AI studio evolves.</p>
           </article>
+        </div>
+      </section>
+
+      <section class="section prisma-section" id="vision">
+        <div class="section-intro reveal">
+          <div class="eyebrow">The vision</div>
+          <h2 class="section-title">Tools that follow your ideas.</h2>
+          <p class="section-lead">TECHNORYN AI Creator Studio is built by an independent studio, one tool at a time. Image creation and the AI Writer are live today. Video, music, thumbnails and an assistant join the collection only when they genuinely work.</p>
         </div>
       </section>
 
@@ -397,7 +453,7 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
   <main id="dashboardPage" class="dashboard hidden">
     <div class="dash-head">
       <div><div class="eyebrow">Your private workspace</div><h1>Welcome, Creator.</h1><p>A space for your next great idea.</p></div>
-      <div class="account-pill" id="accountEmail">Signed in</div>
+      <div class="account-controls"><div class="account-pill" id="accountEmail">Signed in</div><button class="btn btn-light" id="dashResetPassword" type="button">Change password</button><button class="btn btn-light" id="dashSignOut" type="button">Sign out</button></div>
     </div>
 
     <section class="credit-card" aria-label="Available creator credits">
@@ -408,7 +464,7 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
     <div class="dash-section-heading"><div class="eyebrow">The collection</div><h2>Choose what to create.</h2><p>Your available creative tools, gathered in one place.</p></div>
     <section class="tools-grid" aria-label="Creator tools">
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">✧</div><h3>AI Image Creator</h3><p>Turn your imagination into beautiful AI-generated images.</p><button class="btn btn-primary" id="openImageCreator" type="button">Open Image Creator <span aria-hidden="true">↗</span></button></article>
-      <article class="tool-card"><div class="feature-icon" aria-hidden="true">▶</div><h3>AI Video Creator</h3><p>Prepare video concepts and preview an image for a future animation workflow.</p><button class="btn btn-primary" id="openVideoCreator" type="button">Open Video Creator <span aria-hidden="true">↗</span></button></article>
+      <article class="tool-card"><div class="feature-icon" aria-hidden="true">▶</div><h3>AI Video Creator</h3><p>Prepare video concepts and preview an image for a future animation workflow.</p><span class="soon soon-inline">Generation coming soon</span><button class="btn btn-primary" id="openVideoCreator" type="button">Open Video Creator <span aria-hidden="true">↗</span></button></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">✎</div><h3>AI Writer</h3><p>Create articles, YouTube scripts, captions, emails and more with AI.</p><a class="btn btn-primary" href="writer.html">Open AI Writer <span aria-hidden="true">↗</span></a></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">♫</div><h3>AI Music Studio</h3><p>Explore new musical ideas and sound concepts.</p><span class="soon">Coming soon</span></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">▧</div><h3>Thumbnail Maker</h3><p>Plan striking artwork and visual directions for your content.</p><span class="soon">Coming soon</span></article>
@@ -439,7 +495,7 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
       <div class="creator-result"><video id="generatedVideo" class="hidden" controls playsinline></video><a id="downloadVideo" class="download-link hidden" download="technoryn-ai-video.mp4">Download Video</a></div>
     </section>
 
-    <section class="history-panel"><h2>Creation history</h2><p>Your saved generations will appear here once the history system is connected.</p></section>
+    <section class="history-panel"><h2>Creation history</h2><p>Images you create during this visit appear below. Permanent saved history arrives once the history system is connected.</p><div id="sessionHistory" class="session-history"></div></section>
     <div class="status" id="dashboardStatus" role="status" aria-live="polite"></div>
   </main>
 
@@ -450,8 +506,8 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
       <button class="close-modal" id="closeModal" type="button" aria-label="Close">×</button>
       <h2 id="modalTitle">Welcome back</h2><p class="modal-sub" id="modalSubtitle">Sign in to continue to your creator workspace.</p>
       <form id="authForm">
-        <div class="field"><label for="emailInput">Email address</label><input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" required></div>
-        <div class="field"><label for="passwordInput">Password</label><input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+        <div class="field" id="emailField"><label for="emailInput">Email address</label><input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="passwordInput" id="passwordLabel">Password</label><div class="pw-wrap"><input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="pw-toggle" id="togglePassword" type="button" aria-controls="passwordInput" aria-pressed="false" aria-label="Show password">Show</button></div></div>
         <button class="btn btn-primary full" id="emailSubmit" type="submit">Sign in with email</button>
       </form>
       <div class="divider">OR</div><button class="google-btn" id="googleSignIn" type="button">Continue with Google</button>
@@ -460,7 +516,8 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
     </section>
   </div>
 
-  <script>(function(){var items=document.querySelectorAll("#homePage .reveal");var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce||!("IntersectionObserver" in window)){items.forEach(function(el){el.classList.add("in")});return}var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target)}})},{threshold:.14,rootMargin:"0px 0px -8% 0px"});items.forEach(function(el){observer.observe(el)})})();</script>
+  <script>(function(){var items=document.querySelectorAll(".reveal");var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce||!("IntersectionObserver" in window)){items.forEach(function(el){el.classList.add("in")});return}var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target)}})},{threshold:.14,rootMargin:"0px 0px -8% 0px"});items.forEach(function(el){observer.observe(el)})})();</script>
+<script>(function(){var v=document.querySelector(".bg-video");if(!v)return;function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}v.addEventListener("canplay",play);window.addEventListener("load",play)})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     "use strict";
@@ -485,7 +542,7 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
 
     function setImageStatus(message, isError = false) {
       $("imageStatus").textContent = message;
-      $("imageStatus").style.color = isError ? "#ff9b83" : "#e8d4bb";
+      $("imageStatus").style.color = isError ? "#ffad9a" : "rgba(243,239,230,.7)";
     }
 
     function openLogin(mode = "signin") {
@@ -496,19 +553,33 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
 
     function closeLogin() {
       $("loginModal").classList.add("hidden");
+      $("passwordInput").type = "password";
+      $("togglePassword").textContent = "Show";
+      $("togglePassword").setAttribute("aria-pressed", "false");
+      $("togglePassword").setAttribute("aria-label", "Show password");
+    }
+
+    function submitLabel() {
+      return authMode === "recovery" ? "Save new password" : authMode === "signup" ? "Create account" : "Sign in with email";
     }
 
     function setAuthMode(mode) {
-      authMode = mode === "signup" ? "signup" : "signin";
+      authMode = mode === "signup" || mode === "recovery" ? mode : "signin";
       const signingUp = authMode === "signup";
-      $("modalTitle").textContent = signingUp ? "Create your account" : "Welcome back";
-      $("modalSubtitle").textContent = signingUp
-        ? "Create your TECHNORYN AI Creator account to get started."
-        : "Sign in to continue to your creator workspace.";
-      $("emailSubmit").textContent = signingUp ? "Create account" : "Sign in with email";
+      const recovering = authMode === "recovery";
+      $("modalTitle").textContent = recovering ? "Set a new password" : signingUp ? "Create your account" : "Welcome back";
+      $("modalSubtitle").textContent = recovering
+        ? "Choose a new password for your TECHNORYN AI account."
+        : signingUp
+          ? "Create your TECHNORYN AI Creator account to get started."
+          : "Sign in to continue to your creator workspace.";
+      $("emailSubmit").textContent = submitLabel();
       $("toggleAuthMode").textContent = signingUp ? "Already have an account? Sign in" : "Create an account";
-      $("forgotPassword").classList.toggle("hidden", signingUp);
-      $("passwordInput").autocomplete = signingUp ? "new-password" : "current-password";
+      $("forgotPassword").classList.toggle("hidden", signingUp || recovering);
+      $("loginModal").classList.toggle("is-recovery", recovering);
+      $("emailInput").required = !recovering;
+      $("passwordLabel").textContent = recovering ? "New password" : "Password";
+      $("passwordInput").autocomplete = signingUp || recovering ? "new-password" : "current-password";
       setStatus($("authStatus"), "");
     }
 
@@ -534,7 +605,7 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
       $("headerGetStarted").classList.add("hidden");
       $("signOutButton").classList.remove("hidden");
       $("accountEmail").textContent = session.user?.email || "Signed in";
-      closeLogin();
+      if (authMode !== "recovery") closeLogin();
       await loadCredits();
     }
 
@@ -579,7 +650,17 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
       const email = $("emailInput").value.trim();
       const password = $("passwordInput").value;
       const submitButton = $("emailSubmit");
+      if ((authMode === "signup" || authMode === "recovery") && password.length < 6) {
+        setStatus($("authStatus"), "Use a password of at least 6 characters.", "error");
+        $("passwordInput").focus();
+        return;
+      }
+      if (authMode === "recovery") {
+        await handlePasswordUpdate(password);
+        return;
+      }
       submitButton.disabled = true;
+      submitButton.classList.add("is-loading");
       setStatus($("authStatus"), authMode === "signup" ? "Creating your account…" : "Signing you in…");
       try {
         const result = authMode === "signup"
@@ -599,9 +680,31 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
         setStatus($("authStatus"), error.message || "Authentication failed. Please try again.", "error");
       } finally {
         submitButton.disabled = false;
+        submitButton.classList.remove("is-loading");
+        submitButton.textContent = submitLabel();
       }
     }
     
+    async function handlePasswordUpdate(password) {
+      const button = $("emailSubmit");
+      button.disabled = true;
+      button.classList.add("is-loading");
+      setStatus($("authStatus"), "Saving your new password…");
+      try {
+        const { error } = await supabaseClient.auth.updateUser({ password });
+        if (error) throw error;
+        $("passwordInput").value = "";
+        setAuthMode("signin");
+        closeLogin();
+        setStatus($("dashboardStatus"), "Your password has been updated.", "success");
+      } catch (error) {
+        setStatus($("authStatus"), error.message || "Your password could not be updated.", "error");
+      } finally {
+        button.disabled = false;
+        button.classList.remove("is-loading");
+      }
+    }
+
     async function handleGoogleSignIn() {
       if (!supabaseClient) {
         setStatus($("authStatus"), "Authentication is not configured. Please check the Supabase key in this file.", "error");
@@ -609,6 +712,7 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
       }
       const button = $("googleSignIn");
       button.disabled = true;
+      button.classList.add("is-loading");
       setStatus($("authStatus"), "Connecting to Google…");
       try {
         const { error } = await supabaseClient.auth.signInWithOAuth({
@@ -619,6 +723,7 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
       } catch (error) {
         setStatus($("authStatus"), error.message || "Google sign-in could not be started.", "error");
         button.disabled = false;
+        button.classList.remove("is-loading");
       }
     }
 
@@ -655,6 +760,7 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
         currentSession = null;
         showHome();
         $("creditBalance").textContent = "—";
+        $("sessionHistory").innerHTML = "";
       } catch (error) {
         setStatus($("dashboardStatus"), error.message || "Sign out failed.", "error");
       } finally {
@@ -698,10 +804,16 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
         $("imagePrompt").focus();
         return;
       }
+      const shownBalance = Number($("creditBalance").textContent);
+      if ($("creditBalance").textContent.trim() !== "" && Number.isFinite(shownBalance) && shownBalance < 10) {
+        setImageStatus("You need at least 10 credits to create an image. Your current balance is " + shownBalance + ".", true);
+        return;
+      }
       isGeneratingImage = true;
       const button = $("generateImage");
       button.disabled = true;
       button.textContent = "Generating…";
+      button.classList.add("is-loading");
       $("generatedImage").classList.add("hidden");
       $("downloadImage").classList.add("hidden");
       setImageStatus("Your image is being created. Please keep this page open…");
@@ -730,16 +842,31 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
         $("generatedImage").src = imageSource;
         $("generatedImage").classList.remove("hidden");
         $("downloadImage").href = imageSource;
+        $("downloadImage").download = "technoryn-ai-image." + (imageSource.startsWith("data:image/jpeg") ? "jpg" : "png");
         $("downloadImage").classList.remove("hidden");
         setImageStatus("Your image is ready. 10 credits have been used.");
+        addSessionCreation(imageSource, prompt);
         try { await loadCredits(); } catch (creditError) { console.error("Credit refresh issue:", creditError); }
       } catch (error) {
         setImageStatus(error.message || "Something went wrong while creating the image.", true);
       } finally {
         isGeneratingImage = false;
         button.disabled = false;
-        button.textContent = "Generate Image";
+        button.classList.remove("is-loading");
+        button.innerHTML = 'Generate Image <span aria-hidden="true">↗</span>';
       }
+    }
+
+    function addSessionCreation(src, prompt) {
+      const figure = document.createElement("figure");
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = prompt;
+      img.loading = "lazy";
+      const caption = document.createElement("figcaption");
+      caption.textContent = prompt;
+      figure.append(img, caption);
+      $("sessionHistory").prepend(figure);
     }
 
     function handleVideoImageSelection(event) {
@@ -781,8 +908,9 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
       });
-      supabaseClient.auth.onAuthStateChange((_event, session) => {
+      supabaseClient.auth.onAuthStateChange((event, session) => {
         currentSession = session;
+        if (event === "PASSWORD_RECOVERY") openLogin("recovery");
         Promise.resolve().then(() => showDashboard(session));
       });
       supabaseClient.auth.getSession().then(({ data, error }) => {
@@ -815,6 +943,28 @@ body::before{z-index:0;background:radial-gradient(ellipse 78% 68% at 52% 46%,rgb
     $("openVideoCreator").addEventListener("click", () => openCreatorPanel("videoCreatorPanel"));
     $("closeVideoCreator").addEventListener("click", () => closeCreatorPanel("videoCreatorPanel"));
     $("videoImage").addEventListener("change", handleVideoImageSelection);
+    $("dashSignOut").addEventListener("click", handleSignOut);
+    $("togglePassword").addEventListener("click", () => {
+      const input = $("passwordInput");
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      $("togglePassword").textContent = show ? "Hide" : "Show";
+      $("togglePassword").setAttribute("aria-pressed", String(show));
+      $("togglePassword").setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+    $("dashResetPassword").addEventListener("click", async () => {
+      const email = currentSession?.user?.email;
+      if (!supabaseClient || !email) return;
+      const button = $("dashResetPassword");
+      button.disabled = true;
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
+      button.disabled = false;
+      setStatus($("dashboardStatus"), error ? (error.message || "Could not send the reset email.") : "A password reset link has been sent to " + email + ".", error ? "error" : "success");
+    });
+    $("loginModal").addEventListener("click", event => { if (event.target === $("loginModal")) closeLogin(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !$("loginModal").classList.contains("hidden")) closeLogin();
+    });
 
     // Video generation remains disabled until a real service is connected; no video credits are charged.
     initialiseSupabase();
