@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0b09">
+  <meta name="description" content="TECHNORYN AI Creator — a considered workspace for turning ideas into images, stories and new creative directions.">
+  <title>TECHNORYN AI Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --base:#0d0b09;
+      --base-soft:#15100d;
+      --base-raised:#211711;
+      --cream:#f3efe6;
+      --soft:rgba(243,239,230,.72);
+      --dim:rgba(243,239,230,.48);
+      --line:rgba(243,239,230,.15);
+      --gold:#d7ad70;
+      --gold-bright:#f0d3a0;
+      --caramel:#9d7049;
+      --display:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+      --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+      --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      --ease:cubic-bezier(.2,.7,.2,1);
+      --pad:clamp(20px,5vw,76px);
+      --shadow:0 28px 90px rgba(0,0,0,.38);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;min-width:320px;background:var(--base);color:var(--cream);font-family:var(--body);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 82% 18%,rgba(145,96,55,.12),transparent 70%),radial-gradient(ellipse 60% 60% at 7% 80%,rgba(195,143,81,.06),transparent 72%)}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    button:disabled{cursor:not-allowed;opacity:.55}
+    :focus-visible{outline:2px solid var(--gold-bright);outline-offset:4px}
+    .hidden{display:none!important}
+
+    /* Minimal navigation */
+    .topbar{position:absolute;top:0;left:0;right:0;z-index:30;min-height:82px;padding:20px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid rgba(243,239,230,.10);background:linear-gradient(180deg,rgba(13,11,9,.52),rgba(13,11,9,0));}
+    .brand{display:inline-flex;align-items:center;gap:12px;color:var(--cream);font-weight:600;font-size:12px;letter-spacing:.12em;white-space:nowrap}
+    .brand-mark{width:38px;height:38px;border:1px solid rgba(240,211,160,.55);border-radius:50%;display:grid;place-items:center;color:var(--gold-bright);font-family:var(--display);font-size:20px;font-weight:600;box-shadow:0 0 26px rgba(215,173,112,.14),inset 0 0 16px rgba(215,173,112,.08)}
+    .brand small{display:block;margin-top:1px;color:var(--gold);font:9px var(--mono);letter-spacing:.25em}
+    .nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:44px;padding:11px 20px;border:1px solid transparent;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.005em;transition:transform .35s var(--ease),background .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease),color .35s var(--ease)}
+    .btn:hover:not(:disabled){transform:translateY(-2px)}
+    .btn-primary{color:#1a120c;background:linear-gradient(135deg,#f1d8a9,#d5a76b 60%,#a8794d);box-shadow:0 9px 30px rgba(177,126,70,.18),inset 0 1px 1px rgba(255,255,255,.72)}
+    .btn-primary:hover:not(:disabled){box-shadow:0 13px 36px rgba(177,126,70,.28)}
+    .btn-dark{color:var(--gold-bright);background:rgba(215,173,112,.12);border-color:rgba(215,173,112,.35)}
+    .btn-light{color:var(--cream);background:rgba(243,239,230,.055);border-color:var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .btn-light:hover:not(:disabled),.btn-dark:hover:not(:disabled){background:rgba(243,239,230,.12);border-color:rgba(243,239,230,.3)}
+
+    /* Cinematic opening frame */
+    .hero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(150px,22vh,220px) var(--pad) clamp(48px,8vh,88px);background:radial-gradient(ellipse 70% 75% at 78% 42%,rgba(139,91,52,.34),transparent 68%),linear-gradient(115deg,#0d0b09 0%,#17100c 53%,#21160f 100%);border-bottom:1px solid var(--line)}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 55% 45% at 56% 18%,rgba(243,239,230,.045),transparent 70%),linear-gradient(180deg,rgba(13,11,9,.15),rgba(13,11,9,.18) 48%,rgba(13,11,9,.78))}
+    .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.48;background-image:radial-gradient(rgba(243,239,230,.38) .7px,transparent .7px);background-size:74px 74px;mask-image:linear-gradient(90deg,transparent,black 52%,transparent)}
+    .hero-art{position:absolute;z-index:-1;right:clamp(-170px,5vw,90px);top:50%;width:clamp(330px,47vw,690px);aspect-ratio:1;transform:translateY(-54%);pointer-events:none;opacity:.94}
+    .hero-orb{position:absolute;inset:15%;border-radius:50%;background:radial-gradient(circle at 31% 25%,#f7e7c7 0%,#d8ad75 5%,#986b43 22%,#51351f 47%,#21140d 72%,#0e0b09 100%);box-shadow:inset -42px -38px 72px rgba(0,0,0,.7),inset 13px 10px 28px rgba(255,239,207,.28),0 0 95px rgba(198,145,83,.18);animation:orbDrift 12s ease-in-out infinite}
+    .hero-orb::before{content:"";position:absolute;inset:11%;border-radius:50%;border:1px solid rgba(255,232,191,.10);box-shadow:0 0 45px rgba(231,189,117,.08)}
+    .hero-orbit{position:absolute;left:-2%;top:34%;width:105%;height:34%;border:1px solid rgba(240,211,160,.62);border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 28px rgba(215,173,112,.13),inset 0 0 18px rgba(215,173,112,.05);animation:orbitTurn 28s linear infinite}
+    .hero-orbit::after{content:"";position:absolute;left:15%;top:7%;width:9px;height:9px;border-radius:50%;background:#f5dfb8;box-shadow:0 0 18px 5px rgba(241,210,160,.55)}
+    .hero-halo{position:absolute;inset:2%;border:1px solid rgba(240,211,160,.10);border-radius:50%;box-shadow:0 0 0 24px rgba(240,211,160,.018),0 0 0 62px rgba(240,211,160,.012),0 0 0 110px rgba(240,211,160,.008)}
+    .hero-content{position:relative;z-index:2;width:min(100%,980px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold);opacity:.8}
+    .hero h1{max-width:1000px;margin:25px 0 24px;font-family:var(--display);font-size:clamp(65px,12vw,164px);line-height:.84;font-weight:600;letter-spacing:-.075em;text-wrap:balance}
+    .hero h1 span{display:block;color:var(--gold-bright);font-weight:500}
+    .hero-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px;max-width:940px}
+    .hero p{max-width:475px;margin:0;color:var(--soft);font-size:clamp(14px,1.35vw,17px);line-height:1.8}
+    .hero-note{margin-top:17px;color:var(--dim);font:10px var(--mono);letter-spacing:.06em}
+    .hero-cta{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+    .hero-cta .btn{min-height:52px;padding:7px 8px 7px 22px;font-size:14px}
+    .cta-dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#1a120c;background:var(--cream);font-size:20px;line-height:1;transition:transform .35s var(--ease)}
+    .hero-cta .btn:hover .cta-dot{transform:rotate(45deg)}
+    .hero-scroll{position:absolute;right:var(--pad);bottom:52px;display:flex;align-items:center;gap:11px;color:var(--dim);font:9px var(--mono);letter-spacing:.15em;text-transform:uppercase;writing-mode:vertical-rl}
+    .hero-scroll::after{content:"";width:1px;height:46px;background:linear-gradient(var(--gold),transparent)}
+    @keyframes orbDrift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,-13px,0) scale(1.018)}}
+    @keyframes orbitTurn{from{transform:rotate(-24deg)}to{transform:rotate(336deg)}}
+    @keyframes riseIn{from{opacity:0;filter:blur(12px);transform:translateY(24px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+    .rise{opacity:0;animation:riseIn .95s var(--ease) forwards}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.34s}.delay-4{animation-delay:.5s}
+
+    /* Editorial story and feature cards */
+    .page-body{position:relative;background:linear-gradient(180deg,#100c09 0%,#15100d 44%,#100c09 100%)}
+    .section{width:min(100%,1440px);margin:0 auto;padding:clamp(92px,13vh,158px) var(--pad)}
+    .section-intro{max-width:810px}
+    .section-title{max-width:14ch;margin:20px 0 0;font-family:var(--display);font-size:clamp(42px,6.4vw,82px);font-weight:500;line-height:.98;letter-spacing:-.055em;text-wrap:balance}
+    .section-lead{max-width:560px;margin:22px 0 0;color:var(--soft);font-size:16px;line-height:1.8}
+    .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:66px}
+    .feature{position:relative;isolation:isolate;overflow:hidden;min-height:260px;padding:29px 28px 31px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(243,239,230,.075),rgba(243,239,230,.018));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .4s var(--ease),border-color .4s var(--ease),background .4s var(--ease)}
+    .feature::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(125deg,transparent 20%,rgba(243,239,230,.08) 48%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+    .feature:hover{transform:translateY(-6px);border-color:rgba(240,211,160,.42);background:linear-gradient(145deg,rgba(243,239,230,.10),rgba(243,239,230,.025))}
+    .feature:hover::before{transform:translateX(120%)}
+    .feature-index{display:block;margin-bottom:58px;color:var(--dim);font:11px var(--mono);letter-spacing:.06em}
+    .feature-icon{width:42px;height:42px;margin:0 0 18px;border:1px solid rgba(240,211,160,.38);border-radius:50%;display:grid;place-items:center;color:var(--gold-bright);font-size:20px;background:rgba(215,173,112,.07)}
+    .feature h3{margin:0 0 10px;font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.035em;line-height:1.12;color:var(--cream)}
+    .feature p{max-width:34ch;margin:0;color:var(--soft);font-size:13px;line-height:1.75}
+    .credit-strip{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:22px;width:calc(100% - 2 * var(--pad));max-width:1290px;margin:0 auto clamp(90px,13vh,150px);padding:clamp(25px,4vw,42px);border:1px solid rgba(240,211,160,.26);border-radius:22px;background:linear-gradient(110deg,rgba(57,39,27,.88),rgba(115,78,46,.72));box-shadow:var(--shadow)}
+    .credit-strip::after{content:"";position:absolute;z-index:-1;right:9%;top:-160px;width:280px;height:280px;border:1px solid rgba(240,211,160,.30);border-radius:50%;box-shadow:0 0 0 25px rgba(240,211,160,.035),0 0 0 55px rgba(240,211,160,.02)}
+    .credit-strip strong{display:block;color:var(--cream);font-family:var(--display);font-weight:600;font-size:clamp(19px,2.2vw,27px);letter-spacing:-.03em}
+    .credit-strip p{margin:7px 0 0;color:var(--soft);font-size:13px}
+    footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:27px var(--pad) 34px;border-top:1px solid var(--line);background:#0b0907;color:var(--dim);font-size:11px}
+    footer strong{color:var(--gold-bright);font-weight:600}
+    footer .footer-note{font-family:var(--mono);font-size:10px;letter-spacing:.05em}
+
+    /* Signed-in creator workspace */
+    .dashboard{position:relative;isolation:isolate;min-height:100vh;padding:clamp(118px,15vh,160px) var(--pad) 90px;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 88% 4%,rgba(143,93,52,.22),transparent 68%),linear-gradient(180deg,#100c09,#17100c 58%,#100c09)}
+    .dashboard::before{content:"";position:absolute;z-index:-1;top:150px;right:-210px;width:560px;aspect-ratio:1;border:1px solid rgba(240,211,160,.09);border-radius:50%;box-shadow:0 0 0 28px rgba(240,211,160,.018),0 0 0 72px rgba(240,211,160,.012),0 0 0 130px rgba(240,211,160,.008);pointer-events:none}
+    .dash-head{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;width:min(100%,1290px);margin:0 auto 34px}
+    .dash-head h1{max-width:800px;margin:16px 0 8px;font-family:var(--display);font-size:clamp(48px,7vw,88px);line-height:.92;letter-spacing:-.065em;font-weight:600}
+    .dash-head p{margin:0;color:var(--soft);font-size:14px}
+    .account-pill{max-width:100%;padding:10px 16px;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;background:rgba(243,239,230,.055);color:var(--gold-bright);font:11px var(--mono);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .credit-card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(100%,1290px);margin:0 auto 64px;padding:clamp(27px,4vw,40px);border:1px solid rgba(240,211,160,.33);border-radius:22px;background:radial-gradient(circle at 88% 8%,rgba(244,211,157,.22),transparent 35%),linear-gradient(112deg,#302015,#68462d);box-shadow:0 24px 65px rgba(0,0,0,.32)}
+    .credit-card::after{content:"";position:absolute;z-index:-1;right:14%;top:-145px;width:280px;height:280px;border:1px solid rgba(240,211,160,.33);border-radius:50%;box-shadow:0 0 0 24px rgba(240,211,160,.045),0 0 0 52px rgba(240,211,160,.025)}
+    .credit-card small{color:var(--gold-bright);font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+    .credit-number{margin-top:8px;color:#fff1d4;font-family:var(--display);font-size:clamp(56px,7vw,84px);line-height:.95;font-weight:600;letter-spacing:-.06em}
+    .credit-caption{margin-top:9px;color:rgba(255,245,228,.75);font-size:12px}
+    .dash-section-heading{width:min(100%,1290px);margin:0 auto 23px}
+    .dash-section-heading h2{margin:13px 0 7px;font-family:var(--display);font-size:clamp(31px,4vw,48px);font-weight:600;letter-spacing:-.045em;line-height:1}
+    .dash-section-heading p{margin:0;color:var(--soft);font-size:13px}
+    .tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(100%,1290px);margin:0 auto}
+    .tool-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:235px;padding:26px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(243,239,230,.075),rgba(243,239,230,.018));box-shadow:0 16px 42px rgba(0,0,0,.18);transition:transform .38s var(--ease),border-color .38s var(--ease),background .38s var(--ease)}
+    .tool-card::after{content:"";position:absolute;z-index:-1;right:-50px;top:-75px;width:165px;height:165px;border:1px solid rgba(240,211,160,.10);border-radius:50%;box-shadow:0 0 0 18px rgba(240,211,160,.018),0 0 0 42px rgba(240,211,160,.012);pointer-events:none}
+    .tool-card:hover{transform:translateY(-5px);border-color:rgba(240,211,160,.4);background:linear-gradient(145deg,rgba(243,239,230,.10),rgba(243,239,230,.025))}
+    .tool-card .feature-icon{margin:0 0 4px}
+    .tool-card h3{margin:18px 0 8px;font-family:var(--display);font-size:25px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
+    .tool-card p{max-width:34ch;margin:0 0 20px;color:var(--soft);font-size:13px;line-height:1.7}
+    .tool-card>.btn,.tool-card>.soon{margin-top:auto}
+    .soon{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid rgba(215,173,112,.34);border-radius:999px;background:rgba(215,173,112,.08);color:var(--gold-bright);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .history-panel,.creator-panel{width:min(100%,1290px);margin:25px auto 0;padding:clamp(23px,3.2vw,34px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(52,36,26,.88),rgba(24,17,13,.94));box-shadow:0 18px 50px rgba(0,0,0,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+    .history-panel h2,.creator-panel h2{margin:0 0 10px;color:var(--gold-bright);font-family:var(--display);font-size:clamp(25px,3vw,34px);font-weight:600;letter-spacing:-.04em}
+    .history-panel p,.creator-panel>p{margin:0;color:var(--soft);font-size:13px;line-height:1.75}
+    .creator-panel{scroll-margin-top:26px;margin-top:24px;background:linear-gradient(145deg,rgba(69,46,31,.96),rgba(32,22,16,.98))}
+    .creator-panel label{display:block;margin:20px 0 8px;color:var(--gold-bright);font-size:12px;font-weight:600}
+    .creator-panel textarea{display:block;width:100%;min-height:135px;padding:16px;border:1px solid rgba(240,211,160,.28);border-radius:14px;outline:none;background:rgba(13,11,9,.72);color:var(--cream);font:14px/1.7 var(--body);resize:vertical;transition:border-color .25s,box-shadow .25s}
+    .creator-panel textarea::placeholder{color:rgba(243,239,230,.35)}
+    .creator-panel textarea:focus,.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(215,173,112,.14)}
+    .creator-panel input[type=file]{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid rgba(240,211,160,.28);border-radius:13px;background:rgba(13,11,9,.72);color:var(--cream);font-size:13px}
+    .creator-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:17px}
+    .creator-status{min-height:20px;margin:13px 0 0;color:var(--soft);font-size:12px;line-height:1.65}
+    .creator-result{margin-top:20px}
+    .creator-result img,.creator-result video{display:block;width:100%;max-width:780px;height:auto;border:1px solid var(--line);border-radius:17px;background:#0b0907;box-shadow:0 18px 45px rgba(0,0,0,.35)}
+    .download-link{display:inline-flex;margin-top:14px;color:var(--gold-bright);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+    .dashboard .status{width:min(100%,1290px);margin:16px auto 0;color:var(--soft);font-size:12px;line-height:1.6;min-height:18px}
+    .status.error{color:#ffad9a}.status.success{color:#b5dfb9}
+
+    /* Authentication modal */
+    .modal-backdrop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:rgba(6,5,4,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .modal{position:relative;width:min(100%,470px);max-height:min(92vh,780px);overflow:auto;padding:clamp(26px,5vw,38px);border:1px solid rgba(240,211,160,.34);border-radius:24px;background:linear-gradient(145deg,#211710,#110d0a);box-shadow:0 35px 110px rgba(0,0,0,.65);color:var(--cream)}
+    .modal h2{margin:0 36px 9px 0;color:var(--cream);font-family:var(--display);font-size:34px;font-weight:600;line-height:1.08;letter-spacing:-.045em}
+    .modal-sub{margin:0 0 22px;color:var(--soft);font-size:13px;line-height:1.65}
+    .close-modal{position:absolute;top:15px;right:15px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:rgba(243,239,230,.06);color:var(--cream);font-size:22px;line-height:1}
+    .field{margin:15px 0}
+    .field label{display:block;margin-bottom:7px;color:var(--gold-bright);font-size:11px;font-weight:600}
+    .field input{width:100%;padding:13px 14px;border:1px solid rgba(240,211,160,.24);border-radius:12px;background:#0e0b09;color:var(--cream);outline:none;font-size:14px;transition:border-color .25s,box-shadow .25s}
+    .field input::placeholder{color:rgba(243,239,230,.34)}
+    .full{width:100%;margin-top:8px}
+    .divider{display:flex;align-items:center;gap:13px;margin:20px 0;color:var(--dim);font:10px var(--mono)}
+    .divider::before,.divider::after{content:"";height:1px;flex:1;background:var(--line)}
+    .google-btn{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:rgba(243,239,230,.07);color:var(--cream);font-weight:600;transition:background .2s,border-color .2s}
+    .google-btn:hover{background:rgba(243,239,230,.12);border-color:rgba(243,239,230,.28)}
+    .modal-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .link-btn{padding:0;border:0;background:none;color:var(--gold-bright);font-size:11px;font-weight:600;text-align:left}
+    .modal .status{min-height:18px;margin-top:14px;font-size:12px;line-height:1.55}
+
+    /* Responsive and motion preferences */
+    @media(max-width:900px){
+      .hero-art{right:-13%;opacity:.72}
+      .hero h1{font-size:clamp(65px,13vw,118px)}
+      .features,.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .hero-bottom{grid-template-columns:1fr;gap:24px}
+      .hero-cta{justify-self:start}
+    }
+    @media(max-width:640px){
+      .topbar{min-height:70px;padding:14px 5%;background:linear-gradient(180deg,rgba(13,11,9,.78),rgba(13,11,9,0))}
+      .brand{gap:9px;font-size:10px;letter-spacing:.1em}.brand-mark{width:34px;height:34px;font-size:18px}
+      .nav-actions{gap:6px}.nav-actions .btn{min-height:38px;padding:8px 12px;font-size:10px}
+      .hero{min-height:100svh;padding:150px 6% 70px;justify-content:flex-end}
+      .hero-art{right:-48%;top:39%;width:clamp(330px,100vw,510px);opacity:.48;transform:translateY(-50%)}
+      .hero h1{font-size:clamp(59px,16vw,94px);line-height:.88;margin:22px 0}
+      .hero-bottom{gap:22px}.hero p{max-width:95%;font-size:14px}.hero-note{font-size:9px}
+      .hero-scroll{display:none}
+      .section{padding:82px 6%}.section-title{font-size:clamp(41px,12vw,62px)}.section-lead{font-size:14px}
+      .features,.tools-grid{grid-template-columns:1fr;gap:12px;margin-top:42px}
+      .feature{min-height:220px;padding:24px}.feature-index{margin-bottom:38px}
+      .credit-strip{align-items:flex-start;flex-direction:column;width:88%;padding:25px;margin-bottom:80px}
+      footer{align-items:flex-start;flex-direction:column;padding:25px 6%}
+      .dashboard{padding:112px 5% 62px}.dash-head{align-items:flex-start}.dash-head h1{font-size:clamp(47px,13vw,66px)}
+      .credit-card{align-items:flex-start;flex-direction:column;padding:25px;margin-bottom:48px}.credit-number{font-size:64px}
+      .tool-card{min-height:205px;padding:24px}.creator-panel{padding:22px 18px}
+      .modal{padding:27px 22px}.modal h2{font-size:30px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .rise{opacity:1!important;filter:none!important;transform:none!important}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="TECHNORYN AI Creator home"><span class="brand-mark" aria-hidden="true">T</span><span>TECHNORYN AI<small>CREATOR STUDIO</small></span></a>
+    <div class="nav-actions">
+      <button class="btn btn-light" id="headerSignIn" type="button">Sign in</button>
+      <button class="btn btn-primary" id="headerGetStarted" type="button">Get started <span aria-hidden="true">↗</span></button>
+      <button class="btn btn-light hidden" id="signOutButton" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main id="homePage">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero-art" aria-hidden="true"><div class="hero-halo"></div><div class="hero-orb"></div><div class="hero-orbit"></div></div>
+      <div class="hero-content">
+        <div class="eyebrow rise delay-1">A creative workspace by TECHNORYN AI</div>
+        <h1 class="rise delay-2" id="heroTitle">Ideas into<br><span>the extraordinary.</span></h1>
+        <div class="hero-bottom">
+          <div>
+            <p class="rise delay-3">A considered space to turn ambitious ideas into images, stories and new creative directions. Make something remarkable, one prompt at a time.</p>
+            <div class="hero-note rise delay-4">ONE ACCOUNT · A GROWING WORLD OF CREATIVE TOOLS</div>
+          </div>
+          <div class="hero-cta rise delay-4">
+            <button class="btn btn-primary" id="heroGetStarted" type="button"><span>Enter Creator Studio</span><span class="cta-dot" aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">Scroll to explore</div>
+    </section>
+
+    <div class="page-body">
+      <section class="section" id="story">
+        <div class="section-intro">
+          <div class="eyebrow">The workspace</div>
+          <h2 class="section-title">A clearer space for creative thinking.</h2>
+          <p class="section-lead">Your creative process deserves room to breathe. Bring your ideas into one elegant workspace, with tools designed to help you explore, refine and create.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <span class="feature-index">01 / CREATE</span>
+            <div class="feature-icon" aria-hidden="true">✧</div>
+            <h3>Make the idea visible.</h3>
+            <p>Transform a written prompt into an original image with the AI Image Creator.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-index">02 / DEVELOP</span>
+            <div class="feature-icon" aria-hidden="true">⌁</div>
+            <h3>Find the right words.</h3>
+            <p>Shape scripts, articles, captions and concepts with the connected AI Writer.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-index">03 / EXPLORE</span>
+            <div class="feature-icon" aria-hidden="true">◈</div>
+            <h3>Room to grow.</h3>
+            <p>Discover a growing collection of creative tools as the TECHNORYN AI studio evolves.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="credit-strip" id="join">
+        <div><strong>Your next idea starts here.</strong><p>Create an account to enter your personal workspace and view your available credits.</p></div>
+        <button class="btn btn-primary" id="stripGetStarted" type="button">Create your account <span aria-hidden="true">↗</span></button>
+      </section>
+    </div>
+  </main>
+
+  <main id="dashboardPage" class="dashboard hidden">
+    <div class="dash-head">
+      <div><div class="eyebrow">Your private workspace</div><h1>Welcome, Creator.</h1><p>A space for your next great idea.</p></div>
+      <div class="account-pill" id="accountEmail">Signed in</div>
+    </div>
+
+    <section class="credit-card" aria-label="Available creator credits">
+      <div><small>Available credits</small><div class="credit-number" id="creditBalance">—</div><div class="credit-caption" id="creditCaption">Loading your account balance…</div></div>
+      <button class="btn btn-primary" id="refreshCredits" type="button">Refresh balance <span aria-hidden="true">↻</span></button>
+    </section>
+
+    <div class="dash-section-heading"><div class="eyebrow">The collection</div><h2>Choose what to create.</h2><p>Your available creative tools, gathered in one place.</p></div>
+    <section class="tools-grid" aria-label="Creator tools">
+      <article class="tool-card"><div class="feature-icon" aria-hidden="true">✧</div><h3>AI Image Creator</h3><p>Turn your imagination into beautiful AI-generated images.</p><button class="btn btn-primary" id="openImageCreator" type="button">Open Image Creator <span aria-hidden="true">↗</span></button></article>
+      <article class="tool-card"><div class="feature-icon" aria-hidden="true">▶</div><h3>AI Video Creator</h3><p>Prepare video concepts and preview an image for a future animation workflow.</p><button class="btn btn-primary" id="openVideoCreator" type="button">Open Video Creator <span aria-hidden="true">↗</span></button></article>
+      <article class="tool-card"><div class="feature-icon" aria-hidden="true">✎</div><h3>AI Writer</h3><p>Create articles, YouTube scripts, captions, emails and more with AI.</p><a class="btn btn-primary" href="writer.html">Open AI Writer <span aria-hidden="true">↗</span></a></article>
+      <article class="tool-card"><div class="feature-icon" aria-hidden="true">♫</div><h3>AI Music Studio</h3><p>Explore new musical ideas and sound concepts.</p><span class="soon">Coming soon</span></article>
+      <article class="tool-card"><div class="feature-icon" aria-hidden="true">▧</div><h3>Thumbnail Maker</h3><p>Plan striking artwork and visual directions for your content.</p><span class="soon">Coming soon</span></article>
+      <article class="tool-card"><div class="feature-icon" aria-hidden="true">✦</div><h3>AI Assistant</h3><p>Get help organising, shaping and developing your ideas.</p><span class="soon">Coming soon</span></article>
+    </section>
+
+    <section id="imageCreatorPanel" class="creator-panel hidden" aria-labelledby="imageCreatorTitle">
+      <h2 id="imageCreatorTitle">✧ AI Image Creator</h2>
+      <p>Describe the image you wish to create. 10 credits are used after a successful generation.</p>
+      <label for="imagePrompt">Image description</label>
+      <textarea id="imagePrompt" maxlength="2048" placeholder="A cinematic red sports car driving through a futuristic city at sunset..."></textarea>
+      <div class="creator-actions"><button class="btn btn-primary" id="generateImage" type="button">Generate Image <span aria-hidden="true">↗</span></button><button class="btn btn-light" id="closeImageCreator" type="button">Close</button></div>
+      <p id="imageStatus" class="creator-status" role="status" aria-live="polite"></p>
+      <div id="imageResult" class="creator-result"><img id="generatedImage" class="hidden" alt="Generated AI image"><a id="downloadImage" class="download-link hidden" download="technoryn-ai-image.png">Download Image</a></div>
+    </section>
+
+    <section id="videoCreatorPanel" class="creator-panel hidden" aria-labelledby="videoCreatorTitle">
+      <h2 id="videoCreatorTitle">▶ AI Video Creator</h2>
+      <p>Prepare a video description or preview an image for a future image-to-video workflow. Video generation is not connected yet, and no credits will be charged.</p>
+      <label for="videoPrompt">Video description</label>
+      <textarea id="videoPrompt" maxlength="2048" placeholder="A cinematic aerial view of a futuristic city at sunset, glowing lights and gentle camera movement..."></textarea>
+      <label for="videoImage">Upload an image (optional)</label>
+      <input id="videoImage" type="file" accept="image/png,image/jpeg,image/webp">
+      <p id="videoImageName" class="creator-status">No image selected. Leave this empty for text-to-video.</p>
+      <img id="videoImagePreview" class="hidden" alt="Selected image preview" style="max-width:320px;width:100%;height:auto;margin-top:12px;border-radius:12px">
+      <div class="creator-actions"><button class="btn btn-primary" id="generateVideo" type="button" disabled>Video generation not connected yet</button><button class="btn btn-light" id="closeVideoCreator" type="button">Close</button></div>
+      <p id="videoStatus" class="creator-status" role="status" aria-live="polite">Video generation service is not connected yet. No credits will be charged.</p>
+      <div class="creator-result"><video id="generatedVideo" class="hidden" controls playsinline></video><a id="downloadVideo" class="download-link hidden" download="technoryn-ai-video.mp4">Download Video</a></div>
+    </section>
+
+    <section class="history-panel"><h2>Creation history</h2><p>Your saved generations will appear here once the history system is connected.</p></section>
+    <div class="status" id="dashboardStatus" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer id="siteFooter"><div>© <span id="year"></span> <strong>TECHNORYN AI</strong>. All rights reserved.</div><div class="footer-note">A workspace for curious minds and creative work.</div></footer>
+
+  <div class="modal-backdrop hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section class="modal">
+      <button class="close-modal" id="closeModal" type="button" aria-label="Close">×</button>
+      <h2 id="modalTitle">Welcome back</h2><p class="modal-sub" id="modalSubtitle">Sign in to continue to your creator workspace.</p>
+      <form id="authForm">
+        <div class="field"><label for="emailInput">Email address</label><input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="passwordInput">Password</label><input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+        <button class="btn btn-primary full" id="emailSubmit" type="submit">Sign in with email</button>
+      </form>
+      <div class="divider">OR</div><button class="google-btn" id="googleSignIn" type="button">Continue with Google</button>
+      <div class="modal-links"><button class="link-btn" id="toggleAuthMode" type="button">Create an account</button><button class="link-btn" id="forgotPassword" type="button">Forgot password?</button></div>
+      <div class="status" id="authStatus" role="status" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    "use strict";
+
+    const SUPABASE_URL = "https://ixbbhzdhwnketqxcnhhd.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_j8o7MznuA9PNVKtOQuqP7w_S-5RGJwp";
+    const IMAGE_API = "https://technoryn-ai-image-api.technoryn-ai.workers.dev";
+
+    const $ = id => document.getElementById(id);
+    let supabaseClient = null;
+    let currentSession = null;
+    let authMode = "signin";
+    let isGeneratingImage = false;
+    let selectedVideoImageUrl = null;
+
+    $("year").textContent = new Date().getFullYear();
+    
+    function setStatus(element, message, type = "") {
+      element.textContent = message;
+      element.className = "status" + (type ? " " + type : "");
+    }
+
+    function setImageStatus(message, isError = false) {
+      $("imageStatus").textContent = message;
+      $("imageStatus").style.color = isError ? "#ff9b83" : "#e8d4bb";
+    }
+
+    function openLogin(mode = "signin") {
+      setAuthMode(mode);
+      $("loginModal").classList.remove("hidden");
+      setStatus($("authStatus"), "");
+    }
+
+    function closeLogin() {
+      $("loginModal").classList.add("hidden");
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode === "signup" ? "signup" : "signin";
+      const signingUp = authMode === "signup";
+      $("modalTitle").textContent = signingUp ? "Create your account" : "Welcome back";
+      $("modalSubtitle").textContent = signingUp
+        ? "Create your TECHNORYN AI Creator account to get started."
+        : "Sign in to continue to your creator workspace.";
+      $("emailSubmit").textContent = signingUp ? "Create account" : "Sign in with email";
+      $("toggleAuthMode").textContent = signingUp ? "Already have an account? Sign in" : "Create an account";
+      $("forgotPassword").classList.toggle("hidden", signingUp);
+      $("passwordInput").autocomplete = signingUp ? "new-password" : "current-password";
+      setStatus($("authStatus"), "");
+    }
+
+    function showHome() {
+      $("homePage").classList.remove("hidden");
+      $("dashboardPage").classList.add("hidden");
+      $("siteFooter").classList.remove("hidden");
+      $("headerSignIn").classList.remove("hidden");
+      $("headerGetStarted").classList.remove("hidden");
+      $("signOutButton").classList.add("hidden");
+    }
+
+    async function showDashboard(session) {
+      currentSession = session;
+      if (!session) {
+        showHome();
+        return;
+      }
+      $("homePage").classList.add("hidden");
+      $("dashboardPage").classList.remove("hidden");
+      $("siteFooter").classList.add("hidden");
+      $("headerSignIn").classList.add("hidden");
+      $("headerGetStarted").classList.add("hidden");
+      $("signOutButton").classList.remove("hidden");
+      $("accountEmail").textContent = session.user?.email || "Signed in";
+      closeLogin();
+      await loadCredits();
+    }
+
+    function extractCreditBalance(data) {
+      let value = Array.isArray(data) ? data[0] : data;
+      if (value && typeof value === "object") {
+        value = value.balance ?? value.credits ?? value.available_credits ?? value.get_my_credits;
+      }
+      if (typeof value === "string" && value.trim() !== "") value = Number(value);
+      return typeof value === "number" && Number.isFinite(value) ? value : null;
+    }
+
+    async function loadCredits() {
+      if (!currentSession || !supabaseClient) return;
+      $("creditBalance").textContent = "…";
+      $("creditCaption").textContent = "Loading your account balance…";
+      const { data, error } = await supabaseClient.rpc("get_my_credits");
+      if (error) {
+        $("creditBalance").textContent = "—";
+        $("creditCaption").textContent = "Unable to load credits. Please refresh.";
+        setStatus($("dashboardStatus"), "Credit balance could not be loaded: " + error.message, "error");
+        return;
+      }
+      const balance = extractCreditBalance(data);
+      if (balance === null) {
+        $("creditBalance").textContent = "—";
+        $("creditCaption").textContent = "Your account is signed in, but the credit response was not recognised.";
+        setStatus($("dashboardStatus"), "The get_my_credits response did not contain a readable balance. No account data has been changed.", "error");
+        return;
+      }
+      $("creditBalance").textContent = String(balance);
+      $("creditCaption").textContent = "Credits available in your account";
+      setStatus($("dashboardStatus"), "");
+    }
+
+    async function handleEmailAuth(event) {
+      event.preventDefault();
+      if (!supabaseClient) {
+        setStatus($("authStatus"), "Authentication is not configured. Please check the Supabase key in this file.", "error");
+        return;
+      }
+      const email = $("emailInput").value.trim();
+      const password = $("passwordInput").value;
+      const submitButton = $("emailSubmit");
+      submitButton.disabled = true;
+      setStatus($("authStatus"), authMode === "signup" ? "Creating your account…" : "Signing you in…");
+      try {
+        const result = authMode === "signup"
+          ? await supabaseClient.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } })
+          : await supabaseClient.auth.signInWithPassword({ email, password });
+        if (result.error) throw result.error;
+        if (authMode === "signup" && !result.data.session) {
+          setStatus($("authStatus"), "Account request submitted. Check your email for the confirmation link.", "success");
+        } else if (result.data.session) {
+          currentSession = result.data.session;
+          closeLogin();
+          await showDashboard(result.data.session);
+        } else {
+          setStatus($("authStatus"), "Request completed. Follow any confirmation instructions sent to your email.", "success");
+        }
+      } catch (error) {
+        setStatus($("authStatus"), error.message || "Authentication failed. Please try again.", "error");
+      } finally {
+        submitButton.disabled = false;
+      }
+    }
+    
+    async function handleGoogleSignIn() {
+      if (!supabaseClient) {
+        setStatus($("authStatus"), "Authentication is not configured. Please check the Supabase key in this file.", "error");
+        return;
+      }
+      const button = $("googleSignIn");
+      button.disabled = true;
+      setStatus($("authStatus"), "Connecting to Google…");
+      try {
+        const { error } = await supabaseClient.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: window.location.origin }
+        });
+        if (error) throw error;
+      } catch (error) {
+        setStatus($("authStatus"), error.message || "Google sign-in could not be started.", "error");
+        button.disabled = false;
+      }
+    }
+
+    async function handleForgotPassword() {
+      if (!supabaseClient) return;
+      const email = $("emailInput").value.trim();
+      if (!email) {
+        setStatus($("authStatus"), "Enter your email address first, then select Forgot password?", "error");
+        $("emailInput").focus();
+        return;
+      }
+      const button = $("forgotPassword");
+      button.disabled = true;
+      try {
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin
+        });
+        if (error) throw error;
+        setStatus($("authStatus"), "Password reset instructions have been requested. Check your email.", "success");
+      } catch (error) {
+        setStatus($("authStatus"), error.message || "Could not request a password reset.", "error");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function handleSignOut() {
+      if (!supabaseClient) return;
+      const button = $("signOutButton");
+      button.disabled = true;
+      try {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) throw error;
+        currentSession = null;
+        showHome();
+        $("creditBalance").textContent = "—";
+      } catch (error) {
+        setStatus($("dashboardStatus"), error.message || "Sign out failed.", "error");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function openCreatorPanel(panelId) {
+      $("imageCreatorPanel").classList.add("hidden");
+      $("videoCreatorPanel").classList.add("hidden");
+      $(panelId).classList.remove("hidden");
+      $(panelId).scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function closeCreatorPanel(panelId) {
+      $(panelId).classList.add("hidden");
+    }
+
+    function normaliseImageSource(payload) {
+      const candidate = payload?.image ?? payload?.image_url ?? payload?.url ?? payload?.output;
+      if (typeof candidate !== "string" || !candidate.trim()) return null;
+      const value = candidate.trim();
+      if (value.startsWith("data:image/")) return value;
+      if (/^https?:\/\//i.test(value)) return value;
+      if (/^[A-Za-z0-9+/=\r\n]+$/.test(value) && value.length > 100) {
+        return "data:image/png;base64," + value.replace(/\s/g, "");
+      }
+      return null;
+    }
+
+    async function generateImage() {
+      if (isGeneratingImage) return;
+      if (!currentSession) {
+        openLogin("signin");
+        setStatus($("authStatus"), "Please sign in before generating an image.", "error");
+        return;
+      }
+      const prompt = $("imagePrompt").value.trim();
+      if (!prompt) {
+        setImageStatus("Please enter an image description first.", true);
+        $("imagePrompt").focus();
+        return;
+      }
+      isGeneratingImage = true;
+      const button = $("generateImage");
+      button.disabled = true;
+      button.textContent = "Generating…";
+      $("generatedImage").classList.add("hidden");
+      $("downloadImage").classList.add("hidden");
+      setImageStatus("Your image is being created. Please keep this page open…");
+      try {
+        const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+        if (sessionError) throw sessionError;
+        const session = sessionData.session;
+        if (!session?.access_token) throw new Error("Your sign-in session has expired. Please sign in again.");
+        const response = await fetch(IMAGE_API, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + session.access_token
+          },
+          body: JSON.stringify({ prompt })
+        });
+        const responseText = await response.text();
+        let payload;
+        try { payload = responseText ? JSON.parse(responseText) : {}; }
+        catch { payload = { message: responseText }; }
+        if (!response.ok) {
+          throw new Error(payload.error || payload.message || "Image generation failed (HTTP " + response.status + ").");
+        }
+        const imageSource = normaliseImageSource(payload);
+        if (!imageSource) throw new Error("The image service responded, but no readable image was found in its response.");
+        $("generatedImage").src = imageSource;
+        $("generatedImage").classList.remove("hidden");
+        $("downloadImage").href = imageSource;
+        $("downloadImage").classList.remove("hidden");
+        setImageStatus("Your image is ready. 10 credits have been used.");
+        try { await loadCredits(); } catch (creditError) { console.error("Credit refresh issue:", creditError); }
+      } catch (error) {
+        setImageStatus(error.message || "Something went wrong while creating the image.", true);
+      } finally {
+        isGeneratingImage = false;
+        button.disabled = false;
+        button.textContent = "Generate Image";
+      }
+    }
+
+    function handleVideoImageSelection(event) {
+      const file = event.target.files && event.target.files[0];
+      if (selectedVideoImageUrl) {
+        URL.revokeObjectURL(selectedVideoImageUrl);
+        selectedVideoImageUrl = null;
+      }
+      if (!file) {
+        $("videoImageName").textContent = "No image selected. Leave this empty for text-to-video.";
+        $("videoImagePreview").classList.add("hidden");
+        $("videoImagePreview").removeAttribute("src");
+        return;
+      }
+      if (!file.type.startsWith("image/")) {
+        event.target.value = "";
+        $("videoImageName").textContent = "Please choose a valid image file.";
+        $("videoImagePreview").classList.add("hidden");
+        return;
+      }
+      selectedVideoImageUrl = URL.createObjectURL(file);
+      $("videoImageName").textContent = file.name + " selected. Video generation is not connected yet.";
+      $("videoImagePreview").src = selectedVideoImageUrl;
+      $("videoImagePreview").classList.remove("hidden");
+      $("videoStatus").textContent = "Your image is ready for the future image-to-video workflow. No credits will be charged.";
+    }
+
+    function initialiseSupabase() {
+      if (!window.supabase?.createClient) {
+        showHome();
+        setStatus($("authStatus"), "The Supabase library could not be loaded. Check your internet connection and refresh.", "error");
+        return;
+      }
+      if (!SUPABASE_PUBLISHABLE_KEY || SUPABASE_PUBLISHABLE_KEY.includes("REPLACE_WITH_")) {
+        showHome();
+        setStatus($("authStatus"), "Supabase setup is incomplete: replace the publishable-key placeholder with your existing project key before using sign-in.", "error");
+        return;
+      }
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        currentSession = session;
+        Promise.resolve().then(() => showDashboard(session));
+      });
+      supabaseClient.auth.getSession().then(({ data, error }) => {
+        if (error) {
+          showHome();
+          setStatus($("authStatus"), error.message, "error");
+          return;
+        }
+        showDashboard(data.session);
+      }).catch(error => {
+        showHome();
+        setStatus($("authStatus"), error.message || "Could not restore your sign-in session.", "error");
+      });
+    }
+
+    $("headerSignIn").addEventListener("click", () => openLogin("signin"));
+    $("headerGetStarted").addEventListener("click", () => openLogin("signup"));
+    $("heroGetStarted").addEventListener("click", () => openLogin("signup"));
+    $("stripGetStarted").addEventListener("click", () => openLogin("signup"));
+    $("closeModal").addEventListener("click", closeLogin);
+    $("toggleAuthMode").addEventListener("click", () => setAuthMode(authMode === "signin" ? "signup" : "signin"));
+    $("authForm").addEventListener("submit", handleEmailAuth);
+    $("googleSignIn").addEventListener("click", handleGoogleSignIn);
+    $("forgotPassword").addEventListener("click", handleForgotPassword);
+    $("signOutButton").addEventListener("click", handleSignOut);
+    $("refreshCredits").addEventListener("click", loadCredits);
+    $("openImageCreator").addEventListener("click", () => openCreatorPanel("imageCreatorPanel"));
+    $("closeImageCreator").addEventListener("click", () => closeCreatorPanel("imageCreatorPanel"));
+    $("generateImage").addEventListener("click", generateImage);
+    $("openVideoCreator").addEventListener("click", () => openCreatorPanel("videoCreatorPanel"));
+    $("closeVideoCreator").addEventListener("click", () => closeCreatorPanel("videoCreatorPanel"));
+    $("videoImage").addEventListener("change", handleVideoImageSelection);
+
+    // Video generation remains disabled until a real service is connected; no video credits are charged.
+    initialiseSupabase();
+  </script>
+</body>
+</html>
