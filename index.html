@@ -161,9 +161,9 @@ button:disabled{cursor:not-allowed;opacity:.58}
 @keyframes tnSpin{to{transform:rotate(360deg)}}
 @media(max-width:900px){
   .topbar{grid-template-columns:1fr auto}.prisma-nav{display:none}
-  .prisma-hero-main{grid-template-columns:1fr;align-content:end;gap:24px}
-  .prisma-wordmark{font-size:clamp(56px,13.8vw,104px);white-space:nowrap}
-  .prisma-hero-side{justify-self:end;max-width:min(78%,410px)}
+  .prisma-hero-main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:end;align-items:end;gap:18px;padding-top:150px;min-width:0}
+  .prisma-wordmark{position:static;display:block;width:100%;min-width:0;max-width:100%;margin:0;font-size:clamp(38px,10vw,68px);line-height:.92;letter-spacing:-.075em;white-space:nowrap}
+  .prisma-hero-side{position:static;justify-self:end;align-self:end;width:min(100%,420px);max-width:100%;padding:0;margin:0}
   .features,.tools-grid{grid-template-columns:1fr}
   .feature{min-height:0}.feature-index{padding-bottom:34px}
   .hero-headline{font-size:20px;margin-bottom:8px}
@@ -175,10 +175,9 @@ button:disabled{cursor:not-allowed;opacity:.58}
   .nav-actions{gap:6px}.nav-actions .btn{min-height:34px;padding:7px 10px;font-size:10px}
   .prisma-hero{min-height:100svh;padding:0 6% 32px}
   .prisma-hero-nav{top:105px;left:6%;right:6%;font-size:7px;letter-spacing:.1em}
-  .prisma-hero-main{gap:22px;padding-top:125px}
-  .prisma-wordmark{font-size:clamp(48px,12.4vw,82px);letter-spacing:-.07em}
-  .prisma-hero-side{max-width:84%;padding:0}
-  .prisma-wordmark{position:relative;top:-32px}
+  .prisma-hero-main{gap:16px;padding-top:145px}
+  .prisma-wordmark{font-size:clamp(38px,10vw,62px);letter-spacing:-.075em}
+  .prisma-hero-side{width:min(100%,390px);max-width:100%;padding:0;margin:0;position:static}
   .prisma-hero-side>p{font-size:12px;line-height:1.65;margin-bottom:16px}
   .prisma-pill{font-size:11px;padding-left:16px;gap:10px}.prisma-pill-icon{width:32px;height:32px}
   .prisma-scroll{display:none}
@@ -198,7 +197,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
 }
 @media(max-width:390px){
   .brand small{font-size:7px}.nav-actions .btn{padding:6px 9px}
-  .prisma-wordmark{font-size:12.4vw}
+  .prisma-wordmark{font-size:clamp(36px,10vw,48px)}
   .prisma-hero-nav span:last-child{display:none}
 }
 @media(prefers-reduced-motion:reduce){
