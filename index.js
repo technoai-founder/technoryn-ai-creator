@@ -102,8 +102,8 @@ export default {
         );
         const signedValue = `${user.id}:${kieData.data.taskId}`;
         const signature = await crypto.subtle.sign("HMAC", signingKey, new TextEncoder().encode(signedValue));
-        const signatureText = btoa(String.fromCharCode(...new Uint8Array(signature)))
-          .replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+        const signatureText = Array.from(new Uint8Array(signature))
+          .map(byte => byte.toString(16).padStart(2, "0")).join("");
         return reply({ taskToken: `${kieData.data.taskId}.${signatureText}`, state: "waiting" });
       }
 
