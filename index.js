@@ -104,7 +104,7 @@ export default {
         });
         const kieData = await kieResponse.json();
         if (!kieResponse.ok || kieData?.code !== 200 || !kieData?.data?.taskId) {
-          return reply({ error: kieData?.msg || "Kie.ai could not start the music task." }, 502);
+          return reply({ error: "The music service could not start your request. Please try again shortly." }, 502);
         }
 
         const signingKey = await crypto.subtle.importKey(
@@ -142,12 +142,12 @@ export default {
         );
         const statusData = await statusResponse.json();
         if (!statusResponse.ok || statusData?.code !== 200 || !statusData?.data) {
-          return reply({ error: statusData?.msg || "Unable to check the music task." }, 502);
+          return reply({ error: "We could not check your music generation status. Please try again shortly." }, 502);
         }
         const task = statusData.data;
         const state = String(task.state || task.status || "waiting").toLowerCase();
         if (state === "fail" || state === "failed") {
-          return reply({ state: "fail", error: task.failMsg || task.failMessage || statusData?.msg || "Kie.ai could not complete this music generation." });
+          return reply({ state: "fail", error: "The music service could not complete this generation. No TECHNORYN credits were deducted." });
         }
         let result = task.resultJson;
         if (typeof result === "string") {
@@ -176,7 +176,7 @@ export default {
         }
         if (state !== "success") return reply({ state, tracks: [] });
         if (!tracks.length) {
-          return reply({ state: "success", tracks: [], error: "Kie.ai marked this task successful but returned no playable audio URL. No TECHNORYN credits were deducted." });
+          return reply({ state: "success", tracks: [], error: "The music service finished processing but did not return playable audio. No TECHNORYN credits were deducted." });
         }
         const chargeResponse = await fetch(
           `${supabaseUrl}/rest/v1/rpc/charge_music_generation`,
