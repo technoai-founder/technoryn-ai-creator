@@ -142,6 +142,7 @@ export default {
           try { result = JSON.parse(result); } catch { result = {}; }
         }
         const candidates = [
+          result?.data?.data,
           result?.response?.data,
           result?.resultObject?.data,
           result?.data,
