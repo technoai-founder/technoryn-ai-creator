@@ -301,7 +301,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">✧</div><h3>AI Image Creator</h3><p>Turn your imagination into beautiful AI-generated images.</p><button class="btn btn-primary" id="openImageCreator" type="button">Open Image Creator <span aria-hidden="true">↗</span></button></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">▶</div><h3>AI Video Creator</h3><p>Prepare video concepts and preview an image for a future animation workflow.</p><span class="soon soon-inline">Generation coming soon</span><button class="btn btn-primary" id="openVideoCreator" type="button">Open Video Creator <span aria-hidden="true">↗</span></button></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">✎</div><h3>AI Writer</h3><p>Create articles, YouTube scripts, captions, emails and more with AI.</p><a class="btn btn-primary" href="writer.html">Open AI Writer <span aria-hidden="true">↗</span></a></article>
-      <article class="tool-card"><div class="feature-icon" aria-hidden="true">♫</div><h3>AI Music Studio</h3><p>Explore new musical ideas and sound concepts.</p><span class="soon">Coming soon</span></article>
+      <article class="tool-card"><div class="feature-icon" aria-hidden="true">♫</div><h3>AI Music Studio</h3><p>Create original music from a description, with vocals or as an instrumental track.</p><button class="btn btn-primary" id="openMusicStudio" type="button">Open Music Studio <span aria-hidden="true">↗</span></button></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">▧</div><h3>Thumbnail Maker</h3><p>Plan striking artwork and visual directions for your content.</p><span class="soon">Coming soon</span></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">✦</div><h3>AI Assistant</h3><p>Get help organising, shaping and developing your ideas.</p><span class="soon">Coming soon</span></article>
     </section>
@@ -328,6 +328,19 @@ button:disabled{cursor:not-allowed;opacity:.58}
       <div class="creator-actions"><button class="btn btn-primary" id="generateVideo" type="button" disabled>Video generation not connected yet</button><button class="btn btn-light" id="closeVideoCreator" type="button">Close</button></div>
       <p id="videoStatus" class="creator-status" role="status" aria-live="polite">Video generation service is not connected yet. No credits will be charged.</p>
       <div class="creator-result"><video id="generatedVideo" class="hidden" controls playsinline></video><a id="downloadVideo" class="download-link hidden" download="technoryn-ai-video.mp4">Download Video</a></div>
+    </section>
+
+    <section id="musicStudioPanel" class="creator-panel hidden" aria-labelledby="musicStudioTitle">
+      <h2 id="musicStudioTitle">♫ AI Music Studio</h2>
+      <p>Describe the music you want to create. Kie.ai processes each request using its own trial/API credits. No TECHNORYN account credits are deducted.</p>
+      <label for="musicPrompt">Music description</label>
+      <textarea id="musicPrompt" maxlength="3000" placeholder="An uplifting cinematic electronic track with a powerful build, warm synths and a memorable melody..."></textarea>
+      <label for="musicStyle">Music style (optional)</label>
+      <input id="musicStyle" type="text" maxlength="1000" placeholder="Cinematic electronic, orchestral, ambient..." style="display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(13,11,9,.58);color:var(--cream)">
+      <label style="display:flex;align-items:center;gap:10px;margin-top:18px"><input id="musicInstrumental" type="checkbox" checked style="width:17px;height:17px;accent-color:var(--cream)"> Instrumental (no vocals)</label>
+      <div class="creator-actions"><button class="btn btn-primary" id="generateMusic" type="button">Generate Music <span aria-hidden="true">↗</span></button><button class="btn btn-light" id="closeMusicStudio" type="button">Close</button></div>
+      <p id="musicStatus" class="creator-status" role="status" aria-live="polite"></p>
+      <div id="musicResults" class="creator-result"></div>
     </section>
 
     <section class="history-panel"><h2>Creation history</h2><p>Images you create during this visit appear below. Permanent saved history arrives once the history system is connected.</p><div id="sessionHistory" class="session-history"></div></section>
@@ -606,6 +619,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
     function openCreatorPanel(panelId) {
       $("imageCreatorPanel").classList.add("hidden");
       $("videoCreatorPanel").classList.add("hidden");
+      $("musicStudioPanel").classList.add("hidden");
       $(panelId).classList.remove("hidden");
       $(panelId).scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -692,6 +706,116 @@ button:disabled{cursor:not-allowed;opacity:.58}
       }
     }
 
+    let isGeneratingMusic = false;
+    let activeMusicTaskToken = null;
+
+    function setMusicStatus(message, isError = false) {
+      $("musicStatus").textContent = message;
+      $("musicStatus").style.color = isError ? "#ffad9a" : "rgba(243,239,230,.7)";
+    }
+
+    async function musicApiRequest(payload) {
+      const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+      if (sessionError) throw sessionError;
+      const token = sessionData.session?.access_token;
+      if (!token) throw new Error("Your sign-in session has expired. Please sign in again.");
+      const response = await fetch(IMAGE_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+        body: JSON.stringify(payload)
+      });
+      const raw = await response.text();
+      let data;
+      try { data = raw ? JSON.parse(raw) : {}; } catch { data = { error: raw }; }
+      if (!response.ok) throw new Error(data.error || data.message || "Music service request failed (HTTP " + response.status + ").");
+      return data;
+    }
+
+    function showMusicTracks(tracks) {
+      const container = $("musicResults");
+      container.innerHTML = "";
+      tracks.forEach((track, index) => {
+        const card = document.createElement("div");
+        card.style.cssText = "margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(243,239,230,.035)";
+        const heading = document.createElement("h3");
+        heading.textContent = track.title || "Generated track " + (index + 1);
+        heading.style.cssText = "margin:0 0 12px;font:600 18px var(--display);color:var(--cream)";
+        const audio = document.createElement("audio");
+        audio.controls = true;
+        audio.preload = "none";
+        audio.src = track.audioUrl;
+        audio.style.cssText = "display:block;width:100%;margin:10px 0";
+        const download = document.createElement("a");
+        download.href = track.audioUrl;
+        download.target = "_blank";
+        download.rel = "noopener noreferrer";
+        download.className = "download-link";
+        download.textContent = "Open / download track";
+        card.append(heading,audio,download);
+        container.append(card);
+      });
+    }
+
+    async function pollMusicTask(taskToken) {
+      const startedAt = Date.now();
+      while (Date.now() - startedAt < 12 * 60 * 1000) {
+        await new Promise(resolve => setTimeout(resolve, 5000));
+        const result = await musicApiRequest({ action: "musicStatus", taskToken });
+        if (result.state === "success") {
+          if (!Array.isArray(result.tracks) || !result.tracks.length) {
+            throw new Error("Music generation completed, but the service did not return a playable track. Check your Kie.ai task log.");
+          }
+          showMusicTracks(result.tracks);
+          setMusicStatus("Your music is ready. " + result.tracks.length + " track(s) generated.");
+          return;
+        }
+        if (result.state === "fail") throw new Error(result.error || "Kie.ai could not complete this music generation.");
+        setMusicStatus("Your music is being composed. Please keep this page open…");
+      }
+      throw new Error("This music task is taking longer than expected. You can check its status in your Kie.ai task logs.");
+    }
+
+    async function generateMusic() {
+      if (isGeneratingMusic) return;
+      if (!currentSession) {
+        openLogin("signin");
+        setStatus($("authStatus"), "Please sign in before generating music.", "error");
+        return;
+      }
+      const prompt = $("musicPrompt").value.trim();
+      const style = $("musicStyle").value.trim();
+      if (!prompt) {
+        setMusicStatus("Please describe the music you want to create.", true);
+        $("musicPrompt").focus();
+        return;
+      }
+      isGeneratingMusic = true;
+      const button = $("generateMusic");
+      button.disabled = true;
+      button.textContent = "Starting…";
+      $("musicResults").innerHTML = "";
+      setMusicStatus("Starting your music generation task…");
+      try {
+        const created = await musicApiRequest({
+          action: "generateMusic",
+          prompt,
+          style,
+          instrumental: $("musicInstrumental").checked
+        });
+        if (!created.taskToken) throw new Error("The music service did not return a task reference.");
+        activeMusicTaskToken = created.taskToken;
+        setMusicStatus("Your request has been accepted. Music generation is now in progress…");
+        button.textContent = "Generating…";
+        await pollMusicTask(activeMusicTaskToken);
+      } catch (error) {
+        setMusicStatus(error.message || "Music generation failed. Please try again.", true);
+      } finally {
+        isGeneratingMusic = false;
+        button.disabled = false;
+        button.innerHTML = 'Generate Music <span aria-hidden="true">↗</span>';
+      }
+    }
+
     function addSessionCreation(src, prompt) {
       const figure = document.createElement("figure");
       const img = document.createElement("img");
@@ -775,6 +899,9 @@ button:disabled{cursor:not-allowed;opacity:.58}
     $("openImageCreator").addEventListener("click", () => openCreatorPanel("imageCreatorPanel"));
     $("closeImageCreator").addEventListener("click", () => closeCreatorPanel("imageCreatorPanel"));
     $("generateImage").addEventListener("click", generateImage);
+    $("openMusicStudio").addEventListener("click", () => openCreatorPanel("musicStudioPanel"));
+    $("closeMusicStudio").addEventListener("click", () => closeCreatorPanel("musicStudioPanel"));
+    $("generateMusic").addEventListener("click", generateMusic);
     $("openVideoCreator").addEventListener("click", () => openCreatorPanel("videoCreatorPanel"));
     $("closeVideoCreator").addEventListener("click", () => closeCreatorPanel("videoCreatorPanel"));
     $("videoImage").addEventListener("change", handleVideoImageSelection);
