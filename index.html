@@ -766,7 +766,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
             throw new Error("Music generation completed, but the service did not return a playable track. Check your Kie.ai task log.");
           }
           showMusicTracks(result.tracks);
-          setMusicStatus("Your music is ready. " + result.tracks.length + " track(s) generated.");
+          setMusicStatus("Your music is ready. " + result.tracks.length + " track(s) generated. 15 credits deducted.");
           return;
         }
         if (result.state === "fail") throw new Error(result.error || "Kie.ai could not complete this music generation.");
@@ -789,6 +789,11 @@ button:disabled{cursor:not-allowed;opacity:.58}
         $("musicPrompt").focus();
         return;
       }
+      const currentBalance = Number($("creditBalance").textContent);
+      if ($("creditBalance").textContent.trim() !== "" && Number.isFinite(currentBalance) && currentBalance < 15) {
+        setMusicStatus("You need at least 15 credits to generate music. Your current balance is " + currentBalance + ".", true);
+        return;
+      }
       isGeneratingMusic = true;
       const button = $("generateMusic");
       button.disabled = true;
@@ -807,6 +812,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
         setMusicStatus("Your request has been accepted. Music generation is now in progress…");
         button.textContent = "Generating…";
         await pollMusicTask(activeMusicTaskToken);
+        try { await loadCredits(); } catch (creditError) { console.error("Music credit refresh issue:", creditError); }
       } catch (error) {
         setMusicStatus(error.message || "Music generation failed. Please try again.", true);
       } finally {
