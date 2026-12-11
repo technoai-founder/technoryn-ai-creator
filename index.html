@@ -302,7 +302,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">▶</div><h3>AI Video Creator</h3><p>Prepare video concepts and preview an image for a future animation workflow.</p><span class="soon soon-inline">Generation coming soon</span><button class="btn btn-primary" id="openVideoCreator" type="button">Open Video Creator <span aria-hidden="true">↗</span></button></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">✎</div><h3>AI Writer</h3><p>Create articles, YouTube scripts, captions, emails and more with AI.</p><a class="btn btn-primary" href="writer.html">Open AI Writer <span aria-hidden="true">↗</span></a></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">♫</div><h3>AI Music Studio</h3><p>Create original music from a description, with vocals or as an instrumental track.</p><button class="btn btn-primary" id="openMusicStudio" type="button">Open Music Studio <span aria-hidden="true">↗</span></button></article>
-      <article class="tool-card"><div class="feature-icon" aria-hidden="true">▧</div><h3>Thumbnail Maker</h3><p>Plan striking artwork and visual directions for your content.</p><span class="soon">Coming soon</span></article>
+      <article class="tool-card"><div class="feature-icon" aria-hidden="true">▧</div><h3>Thumbnail Maker</h3><p>Create bold, widescreen YouTube thumbnails for your videos.</p><button class="btn btn-primary" id="openThumbnailMaker" type="button">Open Thumbnail Maker <span aria-hidden="true">↗</span></button></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">✦</div><h3>AI Assistant</h3><p>Get help organising, shaping and developing your ideas.</p><span class="soon">Coming soon</span></article>
     </section>
 
@@ -328,6 +328,28 @@ button:disabled{cursor:not-allowed;opacity:.58}
       <div class="creator-actions"><button class="btn btn-primary" id="generateVideo" type="button" disabled>Video generation not connected yet</button><button class="btn btn-light" id="closeVideoCreator" type="button">Close</button></div>
       <p id="videoStatus" class="creator-status" role="status" aria-live="polite">Video generation service is not connected yet. No credits will be charged.</p>
       <div class="creator-result"><video id="generatedVideo" class="hidden" controls playsinline></video><a id="downloadVideo" class="download-link hidden" download="technoryn-ai-video.mp4">Download Video</a></div>
+    </section>
+
+    <section id="thumbnailMakerPanel" class="creator-panel hidden" aria-labelledby="thumbnailMakerTitle">
+      <h2 id="thumbnailMakerTitle">▧ AI Thumbnail Maker</h2>
+      <p>Create a widescreen YouTube thumbnail. Each successful thumbnail uses 10 TECHNORYN credits; failed generations are not charged.</p>
+      <label for="thumbnailTopic">Video topic</label>
+      <input id="thumbnailTopic" type="text" maxlength="300" placeholder="For example: I built my own AI company" style="display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(13,11,9,.58);color:var(--cream)">
+      <label for="thumbnailHeadline">Thumbnail headline (short text)</label>
+      <input id="thumbnailHeadline" type="text" maxlength="60" placeholder="I BUILT AN AI COMPANY" style="display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(13,11,9,.58);color:var(--cream)">
+      <label for="thumbnailStyle">Visual style</label>
+      <select id="thumbnailStyle" style="display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#17130f;color:var(--cream)">
+        <option value="Cinematic, dramatic lighting, high contrast, premium YouTube creator style">Cinematic and dramatic</option>
+        <option value="Clean, modern, minimal, premium editorial design">Clean and minimal</option>
+        <option value="Bold, vibrant, energetic, high-impact creator thumbnail">Bold and vibrant</option>
+        <option value="Futuristic technology, electric blue accents, sophisticated AI aesthetic">Futuristic technology</option>
+        <option value="Photorealistic, professional photography, natural dramatic lighting">Photorealistic</option>
+      </select>
+      <label for="thumbnailDetails">Extra visual details (optional)</label>
+      <textarea id="thumbnailDetails" maxlength="800" placeholder="Colours, objects, mood, composition or anything else to include..."></textarea>
+      <div class="creator-actions"><button class="btn btn-primary" id="generateThumbnail" type="button">Generate Thumbnail <span aria-hidden="true">↗</span></button><button class="btn btn-light" id="closeThumbnailMaker" type="button">Close</button></div>
+      <p id="thumbnailStatus" class="creator-status" role="status" aria-live="polite"></p>
+      <div class="creator-result"><img id="generatedThumbnail" class="hidden" alt="Generated YouTube thumbnail" style="aspect-ratio:16/9;object-fit:cover"><a id="downloadThumbnail" class="download-link hidden" download="technoryn-ai-thumbnail.png">Download Thumbnail</a></div>
     </section>
 
     <section id="musicStudioPanel" class="creator-panel hidden" aria-labelledby="musicStudioTitle">
@@ -620,6 +642,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
       $("imageCreatorPanel").classList.add("hidden");
       $("videoCreatorPanel").classList.add("hidden");
       $("musicStudioPanel").classList.add("hidden");
+      $("thumbnailMakerPanel").classList.add("hidden");
       $(panelId).classList.remove("hidden");
       $(panelId).scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -703,6 +726,80 @@ button:disabled{cursor:not-allowed;opacity:.58}
         button.disabled = false;
         button.classList.remove("is-loading");
         button.innerHTML = 'Generate Image <span aria-hidden="true">↗</span>';
+      }
+    }
+
+    let isGeneratingThumbnail = false;
+
+    function setThumbnailStatus(message, isError = false) {
+      $("thumbnailStatus").textContent = message;
+      $("thumbnailStatus").style.color = isError ? "#ffad9a" : "rgba(243,239,230,.7)";
+    }
+
+    async function generateThumbnail() {
+      if (isGeneratingThumbnail) return;
+      const topic = $("thumbnailTopic").value.trim();
+      const headline = $("thumbnailHeadline").value.trim();
+      if (!topic || !headline) {
+        setThumbnailStatus("Please enter both a video topic and a short thumbnail headline.", true);
+        (topic ? $("thumbnailHeadline") : $("thumbnailTopic")).focus();
+        return;
+      }
+      const balance = Number($("creditBalance").textContent);
+      if ($("creditBalance").textContent.trim() !== "" && Number.isFinite(balance) && balance < 10) {
+        setThumbnailStatus("You need at least 10 credits to create a thumbnail. Your current balance is " + balance + ".", true);
+        return;
+      }
+      const style = $("thumbnailStyle").value;
+      const details = $("thumbnailDetails").value.trim();
+      const prompt = [
+        "Create a professional YouTube video thumbnail in a wide landscape 16:9 composition, 1280 by 720 pixels.",
+        "Video topic: " + topic + ".",
+        "Main headline to display prominently and spell exactly: " + headline + ".",
+        "Visual direction: " + style + ".",
+        details ? "Additional visual details: " + details + "." : "",
+        "Use a clear focal subject, strong visual hierarchy, crisp details, high contrast and balanced negative space.",
+        "Keep the main subject and headline safely inside the frame. Do not add logos, watermarks, borders or extra text."
+      ].filter(Boolean).join(" ");
+      isGeneratingThumbnail = true;
+      const button = $("generateThumbnail");
+      button.disabled = true;
+      button.classList.add("is-loading");
+      button.textContent = "Creating…";
+      $("generatedThumbnail").classList.add("hidden");
+      $("downloadThumbnail").classList.add("hidden");
+      setThumbnailStatus("Creating your 16:9 thumbnail. Please keep this page open…");
+      try {
+        const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+        if (sessionError) throw sessionError;
+        const session = sessionData.session;
+        if (!session?.access_token) throw new Error("Your sign-in session has expired. Please sign in again.");
+        const response = await fetch(IMAGE_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + session.access_token },
+          body: JSON.stringify({ action: "generateThumbnail", prompt })
+        });
+        const raw = await response.text();
+        let payload;
+        try { payload = raw ? JSON.parse(raw) : {}; } catch { payload = { error: raw }; }
+        if (!response.ok) throw new Error(payload.error || "Thumbnail generation failed (HTTP " + response.status + ").");
+        const imageSource = normaliseImageSource(payload);
+        if (!imageSource) throw new Error("The thumbnail service did not return a readable image.");
+        $("generatedThumbnail").src = imageSource;
+        $("generatedThumbnail").classList.remove("hidden");
+        $("downloadThumbnail").href = imageSource;
+        $("downloadThumbnail").download = "technoryn-ai-thumbnail.png";
+        $("downloadThumbnail").classList.remove("hidden");
+        setThumbnailStatus("Your thumbnail is ready. 10 TECHNORYN credits have been used.");
+        addSessionCreation(imageSource, "Thumbnail: " + headline);
+        try { await loadCredits(); } catch (creditError) { console.error("Thumbnail credit refresh issue:", creditError); }
+      } catch (error) {
+        setThumbnailStatus(error.message || "Thumbnail generation failed. Please try again.", true);
+      } finally {
+        isGeneratingThumbnail = false;
+        button.disabled = false;
+        button.classList.remove("is-loading");
+        button.innerHTML = 'Generate Thumbnail <span aria-hidden="true">↗</span>';
       }
     }
 
@@ -910,6 +1007,9 @@ button:disabled{cursor:not-allowed;opacity:.58}
     $("openImageCreator").addEventListener("click", () => openCreatorPanel("imageCreatorPanel"));
     $("closeImageCreator").addEventListener("click", () => closeCreatorPanel("imageCreatorPanel"));
     $("generateImage").addEventListener("click", generateImage);
+    $("openThumbnailMaker").addEventListener("click", () => openCreatorPanel("thumbnailMakerPanel"));
+    $("closeThumbnailMaker").addEventListener("click", () => closeCreatorPanel("thumbnailMakerPanel"));
+    $("generateThumbnail").addEventListener("click", generateThumbnail);
     $("openMusicStudio").addEventListener("click", () => openCreatorPanel("musicStudioPanel"));
     $("closeMusicStudio").addEventListener("click", () => closeCreatorPanel("musicStudioPanel"));
     $("generateMusic").addEventListener("click", generateMusic);
