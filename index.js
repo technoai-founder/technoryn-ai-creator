@@ -108,9 +108,7 @@ export default {
       }
 
       if (body.action === "musicStatus") {
-        if (!env.KIE_API_KEY) {
-          return reply({ error: "Music service is not configured yet." }, 503);
-        }
+        if (!env.KIE_API_KEY) return reply({ error: "Music service is not configured yet." }, 503);
         const taskToken = typeof body.taskToken === "string" ? body.taskToken : "";
         const splitAt = taskToken.lastIndexOf(".");
         if (splitAt < 1) return reply({ error: "Invalid music task token." }, 400);
@@ -122,12 +120,11 @@ export default {
         );
         const signedValue = `${user.id}:${taskId}`;
         const signature = await crypto.subtle.sign("HMAC", signingKey, new TextEncoder().encode(signedValue));
-        const expectedSignature = btoa(String.fromCharCode(...new Uint8Array(signature)))
-          .replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+        const expectedSignature = Array.from(new Uint8Array(signature))
+          .map(byte => byte.toString(16).padStart(2, "0")).join("");
         if (suppliedSignature !== expectedSignature) {
           return reply({ error: "This music task does not belong to your signed-in account." }, 403);
         }
-
         const statusResponse = await fetch(
           `https://api.kie.ai/api/v1/jobs/recordInfo?taskId=${encodeURIComponent(taskId)}`,
           { headers: { Authorization: `Bearer ${env.KIE_API_KEY}` } }
@@ -137,42 +134,53 @@ export default {
           return reply({ error: statusData?.msg || "Unable to check the music task." }, 502);
         }
         const task = statusData.data;
+        const state = String(task.state || task.status || "waiting").toLowerCase();
+        if (state === "fail" || state === "failed") {
+          return reply({ state: "fail", error: task.failMsg || task.failMessage || statusData?.msg || "Kie.ai could not complete this music generation." });
+        }
         let result = task.resultJson;
         if (typeof result === "string") {
           try { result = JSON.parse(result); } catch { result = {}; }
         }
-        const candidates = [
-          result?.data?.data,
-          result?.response?.data,
-          result?.resultObject?.data,
-          result?.data,
-          result?.response?.resultUrls,
-          result?.resultUrls
+        const arrays = [
+          result?.resultUrls, result?.resultObject?.resultUrls, result?.resultObject?.data,
+          result?.data, result?.data?.data, result?.response?.data, result?.response?.sunoData,
+          task.response?.data, task.response?.sunoData
         ];
         let tracks = [];
-        for (const candidate of candidates) {
-          if (Array.isArray(candidate)) {
-            tracks = candidate.map((item, index) => ({
+        for (const candidate of arrays) {
+          if (!Array.isArray(candidate)) continue;
+          tracks = candidate.map((item, index) => {
+            if (typeof item === "string") {
+              return { id: String(index + 1), title: `Generated track ${index + 1}`, audioUrl: item };
+            }
+            return {
               id: item?.id || String(index + 1),
               title: item?.title || `Generated track ${index + 1}`,
               audioUrl: item?.audio_url || item?.audioUrl || item?.url || item?.stream_audio_url || item?.streamAudioUrl,
               duration: item?.duration || null
-            })).filter(item => typeof item.audioUrl === "string" && /^https:\/\//i.test(item.audioUrl));
-            if (tracks.length) break;
-          }
+            };
+          }).filter(item => typeof item.audioUrl === "string" && /^https:\/\//i.test(item.audioUrl));
+          if (tracks.length) break;
         }
-        if (!tracks.length && Array.isArray(result?.resultObject?.resultUrls)) {
-          tracks = result.resultObject.resultUrls
-            .filter(url => typeof url === "string" && /^https:\/\//i.test(url))
-            .map((url, index) => ({ id: String(index + 1), title: `Generated track ${index + 1}`, audioUrl: url }));
+        if (state !== "success") return reply({ state, tracks: [] });
+        if (!tracks.length) {
+          return reply({ state: "success", tracks: [], error: "Kie.ai marked this task successful but returned no playable audio URL. No TECHNORYN credits were deducted." });
         }
-        return reply({
-          state: task.state || "waiting",
-          tracks,
-          error: task.failMsg || null
-        });
+        const chargeResponse = await fetch(
+          `${supabaseUrl}/rest/v1/rpc/charge_music_generation`,
+          { method: "POST", headers, body: JSON.stringify({ p_task_id: taskId }) }
+        );
+        if (!chargeResponse.ok) {
+          const chargeText = await chargeResponse.text();
+          return reply({ error: chargeText || "Music was generated, but the 15-credit deduction could not be confirmed. Please contact support before retrying." }, 500);
+        }
+        const charged = await chargeResponse.json();
+        if (charged !== true) {
+          return reply({ error: "Music was generated, but your balance is insufficient for the 15-credit charge. Please contact support before retrying." }, 402);
+        }
+        return reply({ state: "success", tracks, creditsDeducted: 15 });
       }
-
       const prompt = body.prompt;
 
       if (
@@ -242,9 +250,7 @@ export default {
       });
 
     } catch (error) {
-      return reply({
-        error: "Image generation failed. Please try again."
-      }, 500);
+      return reply({ error: error?.message || "The request failed. Please try again." }, 500);
     }
   }
 };
