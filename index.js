@@ -72,8 +72,8 @@ export default {
         const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
         const style = typeof body.style === "string" ? body.style.trim() : "";
         const instrumental = body.instrumental !== false;
-        if (!prompt || prompt.length > 3000 || style.length > 1000) {
-          return reply({ error: "Enter a music description (up to 3000 characters) and a style (up to 1000 characters)." }, 400);
+        if (!prompt || prompt.length > 3000 || !style || style.length > 1000) {
+          return reply({ error: "Enter a music description (up to 3000 characters) and a music style (up to 1000 characters). A style is required by the selected Kie.ai generation mode." }, 400);
         }
 
         const balanceResponse = await fetch(
