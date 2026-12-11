@@ -332,7 +332,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
 
     <section id="musicStudioPanel" class="creator-panel hidden" aria-labelledby="musicStudioTitle">
       <h2 id="musicStudioTitle">♫ AI Music Studio</h2>
-      <p>Each successful music generation uses 15 TECHNORYN credits. Failed generations are not charged. Kie.ai also uses its own API credits.</p>
+      <p>Each successful music generation uses 15 TECHNORYN credits. Failed generations are not charged.</p>
       <label for="musicPrompt">Music description</label>
       <textarea id="musicPrompt" maxlength="3000" placeholder="An uplifting cinematic electronic track with a powerful build, warm synths and a memorable melody..."></textarea>
       <label for="musicStyle">Music style (required)</label>
@@ -763,13 +763,13 @@ button:disabled{cursor:not-allowed;opacity:.58}
         const result = await musicApiRequest({ action: "musicStatus", taskToken });
         if (result.state === "success") {
           if (!Array.isArray(result.tracks) || !result.tracks.length) {
-            throw new Error("Music generation completed, but the service did not return a playable track. Check your Kie.ai task log.");
+            throw new Error("Music generation completed, but the service did not return a playable track. Please try again later or contact TECHNORYN support.");
           }
           showMusicTracks(result.tracks);
           setMusicStatus("Your music is ready. " + result.tracks.length + " track(s) generated. 15 credits deducted.");
           return;
         }
-        if (result.state === "fail") throw new Error(result.error || "Kie.ai could not complete this music generation.");
+        if (result.state === "fail") throw new Error(result.error || "The music service could not complete this generation.");
         setMusicStatus("Your music is being composed. Please keep this page open…");
       }
       throw new Error("This music task is taking longer than expected. You can check its status in your Kie.ai task logs.");
@@ -790,7 +790,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
         return;
       }
       if (!style) {
-        setMusicStatus("Please enter a music style. Kie.ai requires a style for this generation mode.", true);
+        setMusicStatus("Please enter a music style. A music style is required to create your track.", true);
         $("musicStyle").focus();
         return;
       }
