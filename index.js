@@ -65,6 +65,36 @@ export default {
 
       const body = await request.json();
 
+      if (body.action === "generateThumbnail") {
+        const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
+        if (!prompt || prompt.length > 3500) {
+          return reply({ error: "Enter a thumbnail description of up to 3500 characters." }, 400);
+        }
+        const balanceResponse = await fetch(
+          `${supabaseUrl}/rest/v1/rpc/get_my_credits`,
+          { method: "POST", headers, body: JSON.stringify({}) }
+        );
+        if (!balanceResponse.ok) return reply({ error: "Unable to check your credits before thumbnail generation." }, 500);
+        const balanceData = await balanceResponse.json();
+        const balance = Array.isArray(balanceData) ? balanceData[0]?.balance : balanceData?.balance;
+        if (typeof balance !== "number" || balance < 10) {
+          return reply({ error: `You need at least 10 credits to create a thumbnail. Your current balance is ${Number.isFinite(balance) ? balance : "unavailable"}.` }, 402);
+        }
+        const result = await env.AI.run(
+          "@cf/black-forest-labs/flux-1-schnell",
+          { prompt, width: 1280, height: 720 }
+        );
+        if (!result?.image) return reply({ error: "Thumbnail generation failed. No TECHNORYN credits were deducted." }, 500);
+        const deductionResponse = await fetch(
+          `${supabaseUrl}/rest/v1/rpc/use_creator_credits`,
+          { method: "POST", headers, body: JSON.stringify({ credits_to_use: 10 }) }
+        );
+        if (!deductionResponse.ok) return reply({ error: "The thumbnail was created, but its 10-credit deduction could not be confirmed. Please refresh your balance before generating again." }, 500);
+        const deducted = await deductionResponse.json();
+        if (deducted !== true) return reply({ error: "The thumbnail was created, but your balance could not cover its 10-credit charge. Please contact support before retrying." }, 402);
+        return reply({ image: `data:image/jpeg;base64,${result.image}` });
+      }
+
       if (body.action === "generateMusic") {
         if (!env.KIE_API_KEY) {
           return reply({ error: "Music service is not configured yet." }, 503);
