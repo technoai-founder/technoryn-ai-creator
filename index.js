@@ -76,6 +76,17 @@ export default {
           return reply({ error: "Enter a music description (up to 3000 characters) and a style (up to 1000 characters)." }, 400);
         }
 
+        const balanceResponse = await fetch(
+          `${supabaseUrl}/rest/v1/rpc/get_my_credits`,
+          { method: "POST", headers, body: JSON.stringify({}) }
+        );
+        if (!balanceResponse.ok) return reply({ error: "Unable to check your credits before music generation." }, 500);
+        const balanceData = await balanceResponse.json();
+        const balance = Array.isArray(balanceData) ? balanceData[0]?.balance : balanceData?.balance;
+        if (typeof balance !== "number" || balance < 15) {
+          return reply({ error: `You need at least 15 credits to generate music. Your current balance is ${Number.isFinite(balance) ? balance : "unavailable"}.` }, 402);
+        }
+
         const input = {
           custom_mode: false,
           instrumental,
