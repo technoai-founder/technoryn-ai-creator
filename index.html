@@ -332,11 +332,11 @@ button:disabled{cursor:not-allowed;opacity:.58}
 
     <section id="musicStudioPanel" class="creator-panel hidden" aria-labelledby="musicStudioTitle">
       <h2 id="musicStudioTitle">♫ AI Music Studio</h2>
-      <p>Describe the music you want to create. Kie.ai processes each request using its own trial/API credits. No TECHNORYN account credits are deducted.</p>
+      <p>Each successful music generation uses 15 TECHNORYN credits. Failed generations are not charged. Kie.ai also uses its own API credits.</p>
       <label for="musicPrompt">Music description</label>
       <textarea id="musicPrompt" maxlength="3000" placeholder="An uplifting cinematic electronic track with a powerful build, warm synths and a memorable melody..."></textarea>
-      <label for="musicStyle">Music style (optional)</label>
-      <input id="musicStyle" type="text" maxlength="1000" placeholder="Cinematic electronic, orchestral, ambient..." style="display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(13,11,9,.58);color:var(--cream)">
+      <label for="musicStyle">Music style (required)</label>
+      <input id="musicStyle" type="text" maxlength="1000" required placeholder="Cinematic electronic, orchestral, ambient..." style="display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(13,11,9,.58);color:var(--cream)">
       <label style="display:flex;align-items:center;gap:10px;margin-top:18px"><input id="musicInstrumental" type="checkbox" checked style="width:17px;height:17px;accent-color:var(--cream)"> Instrumental (no vocals)</label>
       <div class="creator-actions"><button class="btn btn-primary" id="generateMusic" type="button">Generate Music <span aria-hidden="true">↗</span></button><button class="btn btn-light" id="closeMusicStudio" type="button">Close</button></div>
       <p id="musicStatus" class="creator-status" role="status" aria-live="polite"></p>
@@ -787,6 +787,11 @@ button:disabled{cursor:not-allowed;opacity:.58}
       if (!prompt) {
         setMusicStatus("Please describe the music you want to create.", true);
         $("musicPrompt").focus();
+        return;
+      }
+      if (!style) {
+        setMusicStatus("Please enter a music style. Kie.ai requires a style for this generation mode.", true);
+        $("musicStyle").focus();
         return;
       }
       const currentBalance = Number($("creditBalance").textContent);
