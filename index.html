@@ -772,7 +772,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
         if (result.state === "fail") throw new Error(result.error || "The music service could not complete this generation.");
         setMusicStatus("Your music is being composed. Please keep this page open…");
       }
-      throw new Error("This music task is taking longer than expected. You can check its status in your Kie.ai task logs.");
+      throw new Error("This music task is taking longer than expected. Please wait a little longer, then refresh your Music Studio.");
     }
 
     async function generateMusic() {
