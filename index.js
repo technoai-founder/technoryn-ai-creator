@@ -64,6 +64,114 @@ export default {
       }
 
       const body = await request.json();
+
+      if (body.action === "generateMusic") {
+        if (!env.KIE_API_KEY) {
+          return reply({ error: "Music service is not configured yet." }, 503);
+        }
+        const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
+        const style = typeof body.style === "string" ? body.style.trim() : "";
+        const instrumental = body.instrumental !== false;
+        if (!prompt || prompt.length > 3000 || style.length > 1000) {
+          return reply({ error: "Enter a music description (up to 3000 characters) and a style (up to 1000 characters)." }, 400);
+        }
+
+        const input = {
+          custom_mode: false,
+          instrumental,
+          model: "V6",
+          prompt,
+          ...(style ? { style } : {})
+        };
+        const kieResponse = await fetch("https://api.kie.ai/api/v1/jobs/createTask", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${env.KIE_API_KEY}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ model: "ai-music-api/generate", input })
+        });
+        const kieData = await kieResponse.json();
+        if (!kieResponse.ok || kieData?.code !== 200 || !kieData?.data?.taskId) {
+          return reply({ error: kieData?.msg || "Kie.ai could not start the music task." }, 502);
+        }
+
+        const signingKey = await crypto.subtle.importKey(
+          "raw", new TextEncoder().encode(env.KIE_API_KEY),
+          { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+        );
+        const signedValue = `${user.id}:${kieData.data.taskId}`;
+        const signature = await crypto.subtle.sign("HMAC", signingKey, new TextEncoder().encode(signedValue));
+        const signatureText = btoa(String.fromCharCode(...new Uint8Array(signature)))
+          .replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+        return reply({ taskToken: `${kieData.data.taskId}.${signatureText}`, state: "waiting" });
+      }
+
+      if (body.action === "musicStatus") {
+        if (!env.KIE_API_KEY) {
+          return reply({ error: "Music service is not configured yet." }, 503);
+        }
+        const taskToken = typeof body.taskToken === "string" ? body.taskToken : "";
+        const splitAt = taskToken.lastIndexOf(".");
+        if (splitAt < 1) return reply({ error: "Invalid music task token." }, 400);
+        const taskId = taskToken.slice(0, splitAt);
+        const suppliedSignature = taskToken.slice(splitAt + 1);
+        const signingKey = await crypto.subtle.importKey(
+          "raw", new TextEncoder().encode(env.KIE_API_KEY),
+          { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+        );
+        const signedValue = `${user.id}:${taskId}`;
+        const signature = await crypto.subtle.sign("HMAC", signingKey, new TextEncoder().encode(signedValue));
+        const expectedSignature = btoa(String.fromCharCode(...new Uint8Array(signature)))
+          .replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+        if (suppliedSignature !== expectedSignature) {
+          return reply({ error: "This music task does not belong to your signed-in account." }, 403);
+        }
+
+        const statusResponse = await fetch(
+          `https://api.kie.ai/api/v1/jobs/recordInfo?taskId=${encodeURIComponent(taskId)}`,
+          { headers: { Authorization: `Bearer ${env.KIE_API_KEY}` } }
+        );
+        const statusData = await statusResponse.json();
+        if (!statusResponse.ok || statusData?.code !== 200 || !statusData?.data) {
+          return reply({ error: statusData?.msg || "Unable to check the music task." }, 502);
+        }
+        const task = statusData.data;
+        let result = task.resultJson;
+        if (typeof result === "string") {
+          try { result = JSON.parse(result); } catch { result = {}; }
+        }
+        const candidates = [
+          result?.response?.data,
+          result?.resultObject?.data,
+          result?.data,
+          result?.response?.resultUrls,
+          result?.resultUrls
+        ];
+        let tracks = [];
+        for (const candidate of candidates) {
+          if (Array.isArray(candidate)) {
+            tracks = candidate.map((item, index) => ({
+              id: item?.id || String(index + 1),
+              title: item?.title || `Generated track ${index + 1}`,
+              audioUrl: item?.audio_url || item?.audioUrl || item?.url || item?.stream_audio_url || item?.streamAudioUrl,
+              duration: item?.duration || null
+            })).filter(item => typeof item.audioUrl === "string" && /^https:\/\//i.test(item.audioUrl));
+            if (tracks.length) break;
+          }
+        }
+        if (!tracks.length && Array.isArray(result?.resultObject?.resultUrls)) {
+          tracks = result.resultObject.resultUrls
+            .filter(url => typeof url === "string" && /^https:\/\//i.test(url))
+            .map((url, index) => ({ id: String(index + 1), title: `Generated track ${index + 1}`, audioUrl: url }));
+        }
+        return reply({
+          state: task.state || "waiting",
+          tracks,
+          error: task.failMsg || null
+        });
+      }
+
       const prompt = body.prompt;
 
       if (
