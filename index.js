@@ -67,8 +67,8 @@ export default {
 
       if (body.action === "generateThumbnail") {
         const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
-        if (!prompt || prompt.length > 3500) {
-          return reply({ error: "Enter a thumbnail description of up to 3500 characters." }, 400);
+        if (!prompt || prompt.length > 2048) {
+          return reply({ error: "Enter a thumbnail description of up to 2048 characters." }, 400);
         }
         const balanceResponse = await fetch(
           `${supabaseUrl}/rest/v1/rpc/get_my_credits`,
@@ -82,7 +82,7 @@ export default {
         }
         const result = await env.AI.run(
           "@cf/black-forest-labs/flux-1-schnell",
-          { prompt, width: 1280, height: 720 }
+          { prompt }
         );
         if (!result?.image) return reply({ error: "Thumbnail generation failed. No TECHNORYN credits were deducted." }, 500);
         const deductionResponse = await fetch(
