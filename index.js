@@ -84,7 +84,7 @@ export default {
           return reply({ error: "The AI Assistant service is not connected. Please contact the site administrator." }, 503);
         }
         try {
-          const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+          const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct-fast", {
             messages,
             max_tokens: 500,
             temperature: 0.6
