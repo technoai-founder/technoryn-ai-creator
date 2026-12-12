@@ -135,6 +135,25 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .session-history img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);border-radius:12px}
 .session-history figcaption{margin-top:6px;color:var(--dim);font-size:11px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
+
+/* TECHNORYN AI Assistant */
+.assistant-panel{padding-bottom:22px}
+.assistant-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+.assistant-badge{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font:10px var(--mono);letter-spacing:.08em}
+.assistant-badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#9cc8a3;box-shadow:0 0 12px rgba(156,200,163,.55)}
+.assistant-messages{display:flex;flex-direction:column;gap:14px;max-height:560px;min-height:220px;overflow-y:auto;margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(13,11,9,.46);scroll-behavior:smooth}
+.assistant-message{max-width:min(88%,760px);padding:13px 16px;border:1px solid var(--line);border-radius:15px;color:var(--cream);font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant-message.user{align-self:flex-end;background:rgba(243,239,230,.11);border-bottom-right-radius:5px}
+.assistant-message.assistant{align-self:flex-start;background:rgba(243,239,230,.045);border-bottom-left-radius:5px}
+.assistant-message.system{align-self:center;max-width:100%;padding:7px 12px;border:0;color:var(--dim);font-size:11px;text-align:center}
+.assistant-composer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;margin-top:14px}
+.assistant-composer textarea{min-height:58px;max-height:160px;resize:vertical}
+.assistant-footnote{margin:10px 0 0;color:var(--dim);font-size:10px;line-height:1.6}
+.assistant-quick-prompts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.assistant-quick-prompts button{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(243,239,230,.045);color:var(--soft);font-size:11px}
+.assistant-quick-prompts button:hover{background:rgba(243,239,230,.1);color:var(--cream)}
+@media(max-width:640px){.assistant-messages{padding:12px;max-height:55vh}.assistant-message{max-width:96%}.assistant-composer{grid-template-columns:1fr}.assistant-composer .btn{width:100%}}
+
 /* Authentication */
 .modal-backdrop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:rgba(6,5,4,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .modal{position:relative;width:min(100%,470px);max-height:min(92vh,780px);overflow:auto;padding:clamp(26px,5vw,38px);border:1px solid rgba(243,239,230,.24);border-radius:22px;background:rgba(13,11,9,.91);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 35px 110px rgba(0,0,0,.55);color:var(--cream)}
@@ -303,7 +322,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">✎</div><h3>AI Writer</h3><p>Create articles, YouTube scripts, captions, emails and more with AI.</p><a class="btn btn-primary" href="writer.html">Open AI Writer <span aria-hidden="true">↗</span></a></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">♫</div><h3>AI Music Studio</h3><p>Create original music from a description, with vocals or as an instrumental track.</p><button class="btn btn-primary" id="openMusicStudio" type="button">Open Music Studio <span aria-hidden="true">↗</span></button></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">▧</div><h3>Thumbnail Maker</h3><p>Create bold, widescreen YouTube thumbnails for your videos.</p><button class="btn btn-primary" id="openThumbnailMaker" type="button">Open Thumbnail Maker <span aria-hidden="true">↗</span></button></article>
-      <article class="tool-card"><div class="feature-icon" aria-hidden="true">✦</div><h3>AI Assistant</h3><p>Get help organising, shaping and developing your ideas.</p><span class="soon">Coming soon</span></article>
+      <article class="tool-card"><div class="feature-icon" aria-hidden="true">✦</div><h3>AI Assistant</h3><p>Chat naturally, develop ideas, get coding help and plan your next creation.</p><button class="btn btn-primary" id="openAssistant" type="button">Open AI Assistant <span aria-hidden="true">↗</span></button></article>
     </section>
 
     <section id="imageCreatorPanel" class="creator-panel hidden" aria-labelledby="imageCreatorTitle">
@@ -350,6 +369,29 @@ button:disabled{cursor:not-allowed;opacity:.58}
       <div class="creator-actions"><button class="btn btn-primary" id="generateThumbnail" type="button">Generate Thumbnail <span aria-hidden="true">↗</span></button><button class="btn btn-light" id="closeThumbnailMaker" type="button">Close</button></div>
       <p id="thumbnailStatus" class="creator-status" role="status" aria-live="polite"></p>
       <div class="creator-result"><img id="generatedThumbnail" class="hidden" alt="Generated YouTube thumbnail" style="aspect-ratio:16/9;object-fit:cover"><a id="downloadThumbnail" class="download-link hidden" download="technoryn-ai-thumbnail.png">Download Thumbnail</a></div>
+    </section>
+
+
+    <section id="assistantPanel" class="creator-panel assistant-panel hidden" aria-labelledby="assistantTitle">
+      <h2 id="assistantTitle">✦ TECHNORYN AI Assistant</h2>
+      <p>Your creative and technical companion. Ask questions, develop ideas, plan content or get help with code.</p>
+      <div class="assistant-toolbar"><span class="assistant-badge">AI ASSISTANT · READY</span><button class="btn btn-light" id="clearAssistant" type="button">New conversation</button></div>
+      <div id="assistantMessages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="assistant-message assistant">Hello! I’m the TECHNORYN AI Assistant. What would you like to work on today?</div>
+      </div>
+      <div class="assistant-quick-prompts" aria-label="Suggested prompts">
+        <button type="button" data-assistant-prompt="Give me five fresh YouTube video ideas about technology and AI.">YouTube ideas</button>
+        <button type="button" data-assistant-prompt="Help me plan the next development milestone for TECHNORYN AI.">Startup planning</button>
+        <button type="button" data-assistant-prompt="Explain this coding problem step by step: ">Coding help</button>
+        <button type="button" data-assistant-prompt="Help me write a clear, professional description for my project.">Writing help</button>
+      </div>
+      <form id="assistantForm" class="assistant-composer">
+        <textarea id="assistantInput" maxlength="1800" rows="2" aria-label="Message for AI Assistant" placeholder="Message TECHNORYN AI Assistant…"></textarea>
+        <button class="btn btn-primary" id="assistantSend" type="submit">Send <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="assistant-footnote">Conversation is kept in this browser session only. AI replies use Cloudflare Workers AI; no TECHNORYN credits are deducted. Usage is subject to your Cloudflare plan and daily allowance.</p>
+      <div class="creator-actions"><button class="btn btn-light" id="closeAssistant" type="button">Close Assistant</button></div>
+      <p id="assistantStatus" class="creator-status" role="status" aria-live="polite"></p>
     </section>
 
     <section id="musicStudioPanel" class="creator-panel hidden" aria-labelledby="musicStudioTitle">
@@ -643,6 +685,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
       $("videoCreatorPanel").classList.add("hidden");
       $("musicStudioPanel").classList.add("hidden");
       $("thumbnailMakerPanel").classList.add("hidden");
+      $("assistantPanel").classList.add("hidden");
       $(panelId).classList.remove("hidden");
       $(panelId).scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -800,6 +843,82 @@ button:disabled{cursor:not-allowed;opacity:.58}
         button.disabled = false;
         button.classList.remove("is-loading");
         button.innerHTML = 'Generate Thumbnail <span aria-hidden="true">↗</span>';
+      }
+    }
+
+
+    let assistantHistory = [];
+    let isAssistantSending = false;
+
+    function appendAssistantMessage(role, content) {
+      const node = document.createElement("div");
+      node.className = "assistant-message " + role;
+      node.textContent = content;
+      $("assistantMessages").appendChild(node);
+      $("assistantMessages").scrollTop = $("assistantMessages").scrollHeight;
+    }
+
+    function resetAssistant() {
+      assistantHistory = [];
+      $("assistantMessages").innerHTML = "";
+      appendAssistantMessage("assistant", "Hello! I’m the TECHNORYN AI Assistant. What would you like to work on today?");
+      $("assistantInput").value = "";
+      $("assistantStatus").textContent = "New conversation started.";
+    }
+
+    async function sendAssistantMessage(event) {
+      if (event) event.preventDefault();
+      if (isAssistantSending) return;
+      const input = $("assistantInput");
+      const message = input.value.trim();
+      if (!message) { input.focus(); return; }
+      if (!currentSession || !supabaseClient) {
+        openLogin("signin");
+        setStatus($("authStatus"), "Please sign in to use TECHNORYN AI Assistant.", "error");
+        return;
+      }
+      if (message.length > 1800) {
+        $("assistantStatus").textContent = "Please keep each message under 1,800 characters.";
+        return;
+      }
+      isAssistantSending = true;
+      const button = $("assistantSend");
+      button.disabled = true;
+      button.classList.add("is-loading");
+      button.textContent = "Thinking…";
+      input.disabled = true;
+      appendAssistantMessage("user", message);
+      input.value = "";
+      $("assistantStatus").textContent = "TECHNORYN AI is thinking…";
+      const nextHistory = [...assistantHistory, { role: "user", content: message }].slice(-10);
+      try {
+        const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+        if (sessionError) throw sessionError;
+        const token = sessionData.session?.access_token;
+        if (!token) throw new Error("Your sign-in session has expired. Please sign in again.");
+        const response = await fetch(IMAGE_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+          body: JSON.stringify({ action: "assistantChat", messages: nextHistory })
+        });
+        const raw = await response.text();
+        let payload;
+        try { payload = raw ? JSON.parse(raw) : {}; } catch { payload = { error: raw }; }
+        if (!response.ok) throw new Error(payload.error || "The assistant could not respond (HTTP " + response.status + ").");
+        if (typeof payload.reply !== "string" || !payload.reply.trim()) throw new Error("The assistant returned an empty response. Please try again.");
+        assistantHistory = [...nextHistory, { role: "assistant", content: payload.reply }].slice(-10);
+        appendAssistantMessage("assistant", payload.reply);
+        $("assistantStatus").textContent = "Reply received. No TECHNORYN credits were used.";
+      } catch (error) {
+        appendAssistantMessage("system", error.message || "Something went wrong. Please try again.");
+        $("assistantStatus").textContent = "Message was not completed. Please try again.";
+      } finally {
+        isAssistantSending = false;
+        button.disabled = false;
+        button.classList.remove("is-loading");
+        button.innerHTML = 'Send <span aria-hidden="true">↗</span>';
+        input.disabled = false;
+        input.focus();
       }
     }
 
@@ -1010,6 +1129,17 @@ button:disabled{cursor:not-allowed;opacity:.58}
     $("openThumbnailMaker").addEventListener("click", () => openCreatorPanel("thumbnailMakerPanel"));
     $("closeThumbnailMaker").addEventListener("click", () => closeCreatorPanel("thumbnailMakerPanel"));
     $("generateThumbnail").addEventListener("click", generateThumbnail);
+
+    $("openAssistant").addEventListener("click", () => openCreatorPanel("assistantPanel"));
+    $("closeAssistant").addEventListener("click", () => closeCreatorPanel("assistantPanel"));
+    $("clearAssistant").addEventListener("click", resetAssistant);
+    $("assistantForm").addEventListener("submit", sendAssistantMessage);
+    document.querySelectorAll("[data-assistant-prompt]").forEach(button => {
+      button.addEventListener("click", () => {
+        $("assistantInput").value = button.getAttribute("data-assistant-prompt") || "";
+        $("assistantInput").focus();
+      });
+    });
     $("openMusicStudio").addEventListener("click", () => openCreatorPanel("musicStudioPanel"));
     $("closeMusicStudio").addEventListener("click", () => closeCreatorPanel("musicStudioPanel"));
     $("generateMusic").addEventListener("click", generateMusic);
