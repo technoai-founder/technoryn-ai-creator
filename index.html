@@ -154,6 +154,25 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .assistant-quick-prompts button:hover{background:rgba(243,239,230,.1);color:var(--cream)}
 @media(max-width:640px){.assistant-messages{padding:12px;max-height:55vh}.assistant-message{max-width:96%}.assistant-composer{grid-template-columns:1fr}.assistant-composer .btn{width:100%}}
 
+/* TECHNORYN local photo + video editor */
+.editor-shell{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:18px;margin-top:20px}
+.editor-stage,.editor-controls{min-width:0;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(13,11,9,.48)}
+.editor-stage{display:grid;place-items:center;min-height:260px;overflow:hidden}
+.editor-stage canvas{display:block;width:100%;max-height:560px;object-fit:contain;background:#090807;border-radius:10px}
+.editor-stage video{display:block;width:100%;max-height:560px;background:#090807;border-radius:10px}
+.editor-placeholder{color:var(--dim);text-align:center;font-size:13px;padding:30px}
+.editor-controls .field{margin:12px 0}
+.editor-controls input[type=range]{width:100%;accent-color:#d2b08c}
+.editor-controls input[type=file],.editor-controls input[type=text],.editor-controls input[type=number]{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(13,11,9,.58);color:var(--cream);font-size:12px}
+.editor-control-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.editor-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.editor-tabs button[aria-pressed=true]{background:var(--cream);color:var(--base)}
+.editor-readout{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font:10px var(--mono)}
+.editor-note{color:var(--dim);font-size:11px;line-height:1.6;margin-top:12px}
+.editor-preview-wrap{position:relative;width:100%;max-width:780px}
+.editor-preview-wrap video{width:100%}
+.editor-video-overlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:90%;color:white;font-weight:800;font-size:clamp(18px,4vw,42px);line-height:1.1;text-align:center;text-shadow:0 2px 12px #000;pointer-events:none;white-space:pre-wrap}
+@media(max-width:760px){.editor-shell{grid-template-columns:1fr}.editor-stage{min-height:190px}.editor-controls{padding:14px}.editor-control-row{grid-template-columns:1fr 1fr}}
 /* Authentication */
 .modal-backdrop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:rgba(6,5,4,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .modal{position:relative;width:min(100%,470px);max-height:min(92vh,780px);overflow:auto;padding:clamp(26px,5vw,38px);border:1px solid rgba(243,239,230,.24);border-radius:22px;background:rgba(13,11,9,.91);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 35px 110px rgba(0,0,0,.55);color:var(--cream)}
@@ -323,6 +342,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">♫</div><h3>AI Music Studio</h3><p>Create original music from a description, with vocals or as an instrumental track.</p><button class="btn btn-primary" id="openMusicStudio" type="button">Open Music Studio <span aria-hidden="true">↗</span></button></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">▧</div><h3>Thumbnail Maker</h3><p>Create bold, widescreen YouTube thumbnails for your videos.</p><button class="btn btn-primary" id="openThumbnailMaker" type="button">Open Thumbnail Maker <span aria-hidden="true">↗</span></button></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">✦</div><h3>AI Assistant</h3><p>Chat naturally, develop ideas, get coding help and plan your next creation.</p><button class="btn btn-primary" id="openAssistant" type="button">Open AI Assistant <span aria-hidden="true">↗</span></button></article>
+      <article class="tool-card"><div class="feature-icon" aria-hidden="true">✂</div><h3>Photo & Video Editor</h3><p>Edit photos and video clips with filters, text overlays, trimming and local export. No generation credits required.</p><button class="btn btn-primary" id="openMediaEditor" type="button">Open Editor <span aria-hidden="true">↗</span></button></article>
     </section>
 
     <section id="imageCreatorPanel" class="creator-panel hidden" aria-labelledby="imageCreatorTitle">
@@ -348,6 +368,38 @@ button:disabled{cursor:not-allowed;opacity:.58}
       <p id="videoStatus" class="creator-status" role="status" aria-live="polite">Video generation service is not connected yet. No credits will be charged.</p>
       <div class="creator-result"><video id="generatedVideo" class="hidden" controls playsinline></video><a id="downloadVideo" class="download-link hidden" download="technoryn-ai-video.mp4">Download Video</a></div>
     </section>
+
+    <section id="mediaEditorPanel" class="creator-panel hidden" aria-labelledby="mediaEditorTitle">
+<h2 id="mediaEditorTitle">✂ TECHNORYN Photo & Video Editor</h2>
+<p>Edit files on your device. Your original media stays on your device; editing and exports do not use TECHNORYN generation credits.</p>
+<div class="editor-tabs" role="group" aria-label="Choose editor"><button class="btn btn-light" id="photoModeTab" type="button" aria-pressed="true">Photo editor</button><button class="btn btn-light" id="videoModeTab" type="button" aria-pressed="false">Video editor</button></div>
+<section id="photoEditorMode"><div class="editor-shell">
+<div class="editor-stage"><div id="photoEditorEmpty" class="editor-placeholder">Choose a photo to begin editing.</div><canvas id="photoEditorCanvas" class="hidden"></canvas></div>
+<div class="editor-controls">
+<div class="field"><label for="photoEditorFile">Choose photo</label><input id="photoEditorFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div>
+<div class="field"><label for="photoBrightness">Brightness</label><input id="photoBrightness" type="range" min="50" max="150" value="100"><div class="editor-readout"><span>50%</span><span id="photoBrightnessValue">100%</span><span>150%</span></div></div>
+<div class="field"><label for="photoContrast">Contrast</label><input id="photoContrast" type="range" min="50" max="150" value="100"><div class="editor-readout"><span>50%</span><span id="photoContrastValue">100%</span><span>150%</span></div></div>
+<div class="field"><label for="photoSaturation">Saturation</label><input id="photoSaturation" type="range" min="0" max="200" value="100"><div class="editor-readout"><span>0%</span><span id="photoSaturationValue">100%</span><span>200%</span></div></div>
+<div class="field"><label for="photoOverlayText">Add text to photo</label><input id="photoOverlayText" type="text" maxlength="80" placeholder="Your title or caption"></div>
+<div class="editor-control-row"><button class="btn btn-light" id="photoRotate" type="button">Rotate 90°</button><button class="btn btn-light" id="photoReset" type="button">Reset edits</button></div>
+<div class="creator-actions"><button class="btn btn-primary" id="exportPhoto" type="button" disabled>Export photo</button></div>
+<p id="photoEditorStatus" class="editor-note" role="status" aria-live="polite">Supports JPG, PNG and WebP photos.</p>
+</div></div></section>
+<section id="videoEditorMode" class="hidden"><div class="editor-shell">
+<div class="editor-stage"><div id="videoEditorEmpty" class="editor-placeholder">Choose a video clip to begin editing.</div><div id="videoEditorPreviewWrap" class="editor-preview-wrap hidden"><video id="videoEditorPreview" controls playsinline preload="metadata"></video><div id="videoEditorOverlay" class="editor-video-overlay"></div></div></div>
+<div class="editor-controls">
+<div class="field"><label for="videoEditorFile">Choose video</label><input id="videoEditorFile" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v"></div>
+<div class="field"><label for="videoTrimStart">Trim start (seconds)</label><input id="videoTrimStart" type="number" min="0" step="0.1" value="0"><div class="editor-note" id="videoDurationLabel">Duration will appear after selecting a clip.</div></div>
+<div class="field"><label for="videoTrimEnd">Trim end (seconds)</label><input id="videoTrimEnd" type="number" min="0" step="0.1" value="0"></div>
+<div class="field"><label for="videoBrightness">Brightness</label><input id="videoBrightness" type="range" min="50" max="150" value="100"></div>
+<div class="field"><label for="videoContrast">Contrast</label><input id="videoContrast" type="range" min="50" max="150" value="100"></div>
+<div class="field"><label for="videoSaturation">Saturation</label><input id="videoSaturation" type="range" min="0" max="200" value="100"></div>
+<div class="field"><label for="videoOverlayText">Add text overlay</label><input id="videoOverlayText" type="text" maxlength="80" placeholder="Your title or caption"></div>
+<div class="creator-actions"><button class="btn btn-primary" id="exportVideo" type="button" disabled>Export edited video</button><button class="btn btn-light" id="resetVideoEdits" type="button">Reset edits</button></div>
+<p id="videoEditorStatus" class="editor-note" role="status" aria-live="polite">Video export depends on browser recording support. Large clips may take time.</p>
+</div></div><div id="videoExportResult" class="creator-result"></div></section>
+<div class="creator-actions"><button class="btn btn-light" id="closeMediaEditor" type="button">Close editor</button></div>
+</section>
 
     <section id="thumbnailMakerPanel" class="creator-panel hidden" aria-labelledby="thumbnailMakerTitle">
       <h2 id="thumbnailMakerTitle">▧ AI Thumbnail Maker</h2>
@@ -686,6 +738,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
       $("musicStudioPanel").classList.add("hidden");
       $("thumbnailMakerPanel").classList.add("hidden");
       $("assistantPanel").classList.add("hidden");
+      $("mediaEditorPanel").classList.add("hidden");
       $(panelId).classList.remove("hidden");
       $(panelId).scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -1080,7 +1133,45 @@ button:disabled{cursor:not-allowed;opacity:.58}
       $("videoStatus").textContent = "Your image is ready for the future image-to-video workflow. No credits will be charged.";
     }
 
-    function initialiseSupabase() {
+// Local Photo & Video Editor — processing stays in the browser.
+let photoEditorImage=null,photoEditorObjectUrl=null,photoEditorRotation=0,videoEditorObjectUrl=null,videoEditorBusy=false;
+function setPhotoEditorStatus(message,error=false){$("photoEditorStatus").textContent=message;$("photoEditorStatus").style.color=error?"#ffad9a":"rgba(243,239,230,.7)";}
+function setVideoEditorStatus(message,error=false){$("videoEditorStatus").textContent=message;$("videoEditorStatus").style.color=error?"#ffad9a":"rgba(243,239,230,.7)";}
+function photoEditorFilter(){return "brightness("+$("photoBrightness").value+"%) contrast("+$("photoContrast").value+"%) saturate("+$("photoSaturation").value+"%)";}
+function drawPhotoEditor(){
+ if(!photoEditorImage)return;
+ const canvas=$("photoEditorCanvas"),ctx=canvas.getContext("2d"),w=photoEditorImage.naturalWidth,h=photoEditorImage.naturalHeight,rotated=Math.abs(photoEditorRotation%180)===90;
+ canvas.width=rotated?h:w;canvas.height=rotated?w:h;ctx.save();ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(photoEditorRotation*Math.PI/180);ctx.filter=photoEditorFilter();ctx.drawImage(photoEditorImage,-w/2,-h/2,w,h);ctx.filter="none";
+ const text=$("photoOverlayText").value.trim();if(text){const size=Math.max(24,Math.round(canvas.width*.055));ctx.font="700 "+size+"px Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineWidth=Math.max(3,size*.12);ctx.strokeStyle="rgba(0,0,0,.72)";ctx.fillStyle="#fff";const max=canvas.width*.86,lines=[];let line="";text.split(/\s+/).forEach(word=>{const test=line?line+" "+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word;}else line=test;});if(line)lines.push(line);const lh=size*1.2,top=canvas.height*.78-(lines.length-1)*lh/2;lines.forEach((part,i)=>{ctx.strokeText(part,0,top+i*lh,max);ctx.fillText(part,0,top+i*lh,max);});}
+ ctx.restore();canvas.classList.remove("hidden");$("photoEditorEmpty").classList.add("hidden");
+}
+function setEditorMode(mode){const photo=mode==="photo";$("photoEditorMode").classList.toggle("hidden",!photo);$("videoEditorMode").classList.toggle("hidden",photo);$("photoModeTab").setAttribute("aria-pressed",String(photo));$("videoModeTab").setAttribute("aria-pressed",String(!photo));}
+function loadPhotoForEditor(file){if(!file)return;if(!file.type.startsWith("image/")){setPhotoEditorStatus("Please choose an image file.",true);return;}if(photoEditorObjectUrl)URL.revokeObjectURL(photoEditorObjectUrl);photoEditorObjectUrl=URL.createObjectURL(file);const img=new Image();img.onload=()=>{photoEditorImage=img;photoEditorRotation=0;["photoBrightness","photoContrast","photoSaturation"].forEach(id=>$(id).value="100");$("photoOverlayText").value="";$("exportPhoto").disabled=false;drawPhotoEditor();setPhotoEditorStatus("Photo loaded. Adjust the look and export when ready.");};img.onerror=()=>setPhotoEditorStatus("This image could not be opened.",true);img.src=photoEditorObjectUrl;}
+function resetPhotoEditor(){if(!photoEditorImage)return;photoEditorRotation=0;["photoBrightness","photoContrast","photoSaturation"].forEach(id=>$(id).value="100");$("photoOverlayText").value="";drawPhotoEditor();setPhotoEditorStatus("Photo edits reset.");}
+async function exportPhotoEditor(){if(!photoEditorImage)return;const button=$("exportPhoto");button.disabled=true;setPhotoEditorStatus("Preparing your edited photo…");try{drawPhotoEditor();const blob=await new Promise((resolve,reject)=>$("photoEditorCanvas").toBlob(b=>b?resolve(b):reject(new Error("Photo export failed.")),"image/png"));const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="technoryn-edited-photo.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);setPhotoEditorStatus("Your edited photo has been exported. No credits used.");}catch(e){setPhotoEditorStatus(e.message||"Could not export this photo.",true);}finally{button.disabled=false;}}
+function loadVideoForEditor(file){if(!file)return;if(!file.type.startsWith("video/")){setVideoEditorStatus("Please choose a video file.",true);return;}if(videoEditorObjectUrl)URL.revokeObjectURL(videoEditorObjectUrl);videoEditorObjectUrl=URL.createObjectURL(file);const v=$("videoEditorPreview");v.src=videoEditorObjectUrl;$("videoEditorEmpty").classList.add("hidden");$("videoEditorPreviewWrap").classList.remove("hidden");v.onloadedmetadata=()=>{$("videoTrimStart").value="0";$("videoTrimEnd").value=v.duration.toFixed(1);$("videoTrimStart").max=v.duration;$("videoTrimEnd").max=v.duration;$("videoDurationLabel").textContent="Clip duration: "+v.duration.toFixed(1)+" seconds.";$("exportVideo").disabled=false;updateVideoEditorPreview();setVideoEditorStatus("Clip loaded. Set trim points, adjust the look and add a title.");};v.onerror=()=>setVideoEditorStatus("This video format could not be opened in your browser.",true);}
+function updateVideoEditorPreview(){const v=$("videoEditorPreview");v.style.filter="brightness("+$("videoBrightness").value+"%) contrast("+$("videoContrast").value+"%) saturate("+$("videoSaturation").value+"%)";$("videoEditorOverlay").textContent=$("videoOverlayText").value;}
+function resetVideoEditor(){["videoBrightness","videoContrast","videoSaturation"].forEach(id=>$(id).value="100");$("videoOverlayText").value="";const v=$("videoEditorPreview");if(Number.isFinite(v.duration)){$("videoTrimStart").value="0";$("videoTrimEnd").value=v.duration.toFixed(1);}updateVideoEditorPreview();setVideoEditorStatus("Video edits reset.");}
+function supportedRecorderType(){if(!window.MediaRecorder)return"";return["video/mp4;codecs=h264,aac","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t))||"";}
+async function exportVideoEditor(){
+ const v=$("videoEditorPreview");if(!v.src||videoEditorBusy)return;const mime=supportedRecorderType();
+ if(!mime||!HTMLCanvasElement.prototype.captureStream){setVideoEditorStatus("This browser cannot export edited video. Try a recent desktop Chrome or another browser with MediaRecorder support.",true);return;}
+ const start=Number($("videoTrimStart").value),end=Number($("videoTrimEnd").value);if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end>v.duration||end<=start){setVideoEditorStatus("Please set a valid trim range within the clip duration.",true);return;}
+ videoEditorBusy=true;const button=$("exportVideo");button.disabled=true;$("videoExportResult").innerHTML="";setVideoEditorStatus("Preparing video export. Keep this editor open…");let recorder=null,raf=0,stopped=false,stream=null;
+ try{
+  const canvas=document.createElement("canvas"),scale=Math.min(1,1920/Math.max(v.videoWidth,v.videoHeight));canvas.width=Math.max(2,Math.round(v.videoWidth*scale));canvas.height=Math.max(2,Math.round(v.videoHeight*scale));const ctx=canvas.getContext("2d");stream=canvas.captureStream(30);
+  if(typeof v.captureStream==="function"){try{v.captureStream().getAudioTracks().forEach(t=>stream.addTrack(t));}catch(_){}}
+  const chunks=[];recorder=new MediaRecorder(stream,{mimeType:mime});const done=new Promise((resolve,reject)=>{recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};recorder.onerror=()=>reject(new Error("The browser stopped the video export unexpectedly."));recorder.onstop=resolve;});
+  const draw=()=>{if(stopped)return;ctx.filter="brightness("+$("videoBrightness").value+"%) contrast("+$("videoContrast").value+"%) saturate("+$("videoSaturation").value+"%)";ctx.drawImage(v,0,0,canvas.width,canvas.height);ctx.filter="none";const t=$("videoOverlayText").value.trim();if(t){const size=Math.max(22,Math.round(canvas.width*.045));ctx.font="700 "+size+"px Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineWidth=Math.max(3,size*.12);ctx.strokeStyle="rgba(0,0,0,.75)";ctx.fillStyle="#fff";ctx.strokeText(t,canvas.width/2,canvas.height*.82,canvas.width*.88);ctx.fillText(t,canvas.width/2,canvas.height*.82,canvas.width*.88);}raf=requestAnimationFrame(draw);};
+  v.pause();await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(new Error("Could not seek to the selected start time.")),10000);v.addEventListener("seeked",()=>{clearTimeout(timeout);resolve();},{once:true});v.currentTime=start;});
+  recorder.start(250);draw();await v.play();await new Promise((resolve,reject)=>{const check=()=>{if(v.currentTime>=end||v.ended)resolve();else if(v.error)reject(new Error("Video playback failed during export."));else setTimeout(check,100);};check();});
+  v.pause();stopped=true;cancelAnimationFrame(raf);if(recorder.state!=="inactive")recorder.stop();await done;stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mime});if(!blob.size)throw new Error("The browser produced an empty video file.");
+  const ext=mime.includes("mp4")?"mp4":"webm",url=URL.createObjectURL(blob),a=document.createElement("a"),out=document.createElement("video");a.href=url;a.download="technoryn-edited-video."+ext;a.className="download-link";a.textContent="Download edited video ("+ext.toUpperCase()+")";out.controls=true;out.playsInline=true;out.src=url;out.style.cssText="display:block;width:100%;max-width:780px;margin-top:14px;border-radius:14px";$("videoExportResult").append(out,a);setVideoEditorStatus("Your edited video is ready. Export format: "+ext.toUpperCase()+". No credits used.");
+ }catch(e){stopped=true;cancelAnimationFrame(raf);if(recorder&&recorder.state!=="inactive")recorder.stop();if(stream)stream.getTracks().forEach(t=>t.stop());setVideoEditorStatus(e.message||"Video export failed in this browser.",true);}
+ finally{videoEditorBusy=false;button.disabled=false;}
+}
+
+        function initialiseSupabase() {
       if (!window.supabase?.createClient) {
         showHome();
         setStatus($("authStatus"), "The Supabase library could not be loaded. Check your internet connection and refresh.", "error");
@@ -1123,6 +1214,20 @@ button:disabled{cursor:not-allowed;opacity:.58}
     $("forgotPassword").addEventListener("click", handleForgotPassword);
     $("signOutButton").addEventListener("click", handleSignOut);
     $("refreshCredits").addEventListener("click", loadCredits);
+    $("openMediaEditor").addEventListener("click",()=>{openCreatorPanel("mediaEditorPanel");setEditorMode("photo");});
+$("closeMediaEditor").addEventListener("click",()=>closeCreatorPanel("mediaEditorPanel"));
+$("photoModeTab").addEventListener("click",()=>setEditorMode("photo"));
+$("videoModeTab").addEventListener("click",()=>setEditorMode("video"));
+$("photoEditorFile").addEventListener("change",e=>loadPhotoForEditor(e.target.files&&e.target.files[0]));
+["photoBrightness","photoContrast","photoSaturation","photoOverlayText"].forEach(id=>$(id).addEventListener("input",()=>{const readout=$(id+"Value");if(readout)readout.textContent=$(id).value+"%";drawPhotoEditor();}));
+$("photoRotate").addEventListener("click",()=>{if(photoEditorImage){photoEditorRotation=(photoEditorRotation+90)%360;drawPhotoEditor();}});
+$("photoReset").addEventListener("click",resetPhotoEditor);
+$("exportPhoto").addEventListener("click",exportPhotoEditor);
+$("videoEditorFile").addEventListener("change",e=>loadVideoForEditor(e.target.files&&e.target.files[0]));
+["videoBrightness","videoContrast","videoSaturation","videoOverlayText"].forEach(id=>$(id).addEventListener("input",updateVideoEditorPreview));
+$("resetVideoEdits").addEventListener("click",resetVideoEditor);
+$("exportVideo").addEventListener("click",exportVideoEditor);
+$("videoEditorPreview").addEventListener("timeupdate",()=>{const end=Number($("videoTrimEnd").value);if(end>0&&$("videoEditorPreview").currentTime>=end)$("videoEditorPreview").pause();});
     $("openImageCreator").addEventListener("click", () => openCreatorPanel("imageCreatorPanel"));
     $("closeImageCreator").addEventListener("click", () => closeCreatorPanel("imageCreatorPanel"));
     $("generateImage").addEventListener("click", generateImage);
