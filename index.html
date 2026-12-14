@@ -375,7 +375,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
       <div class="creator-result"><video id="generatedVideo" class="hidden" controls playsinline></video><a id="downloadVideo" class="download-link hidden" download="technoryn-ai-video.mp4">Download Video</a></div>
     </section>
 
-    <section id="thumbnailMakerPanel class="creator-panel hidden" aria-labelledby="thumbnailMakerTitle">
+    <section id="thumbnailMakerPanel" class="creator-panel hidden" aria-labelledby="thumbnailMakerTitle">
       <h2 id="thumbnailMakerTitle">▧ AI Thumbnail Maker</h2>
       <p>Create a widescreen YouTube thumbnail. Each successful thumbnail uses 10 TECHNORYN credits; failed generations are not charged.</p>
       <label for="thumbnailTopic">Video topic</label>
@@ -718,14 +718,14 @@ button:disabled{cursor:not-allowed;opacity:.58}
     }
 
     function openCreatorPanel(panelId) {
-      $("imageCreatorPanel").classList.add("hidden");
-      $("videoCreatorPanel").classList.add("hidden");
-      $("musicStudioPanel").classList.add("hidden");
-      $("thumbnailMakerPanel").classList.add("hidden");
-      $("assistantPanel").classList.add("hidden");
-      $("mediaEditorPanel").classList.add("hidden");
-      $(panelId).classList.remove("hidden");
-      $(panelId).scrollIntoView({ behavior: "smooth", block: "start" });
+      document.querySelectorAll(".creator-panel").forEach(panel => panel.classList.add("hidden"));
+      const panel = $(panelId);
+      if (!panel) {
+        console.error("Creator panel not found:", panelId);
+        return;
+      }
+      panel.classList.remove("hidden");
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function closeCreatorPanel(panelId) {
