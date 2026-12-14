@@ -342,7 +342,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">♫</div><h3>AI Music Studio</h3><p>Create original music from a description, with vocals or as an instrumental track.</p><button class="btn btn-primary" id="openMusicStudio" type="button">Open Music Studio <span aria-hidden="true">↗</span></button></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">▧</div><h3>Thumbnail Maker</h3><p>Create bold, widescreen YouTube thumbnails for your videos.</p><button class="btn btn-primary" id="openThumbnailMaker" type="button">Open Thumbnail Maker <span aria-hidden="true">↗</span></button></article>
       <article class="tool-card"><div class="feature-icon" aria-hidden="true">✦</div><h3>AI Assistant</h3><p>Chat naturally, develop ideas, get coding help and plan your next creation.</p><button class="btn btn-primary" id="openAssistant" type="button">Open AI Assistant <span aria-hidden="true">↗</span></button></article>
-      <article class="tool-card"><div class="feature-icon" aria-hidden="true">✂</div><h3>Photo & Video Editor</h3><p>Edit photos and video clips with filters, text overlays, trimming and local export. No generation credits required.</p><button class="btn btn-primary" id="openMediaEditor" type="button">Open Editor <span aria-hidden="true">↗</span></button></article>
+      <article class="tool-card"><div class="feature-icon" aria-hidden="true">✂</div><h3>Photo & Video Editor</h3><p>Edit photos and video clips with filters, text overlays, trimming and local export. No generation credits required.</p><a class="btn btn-primary" href="editor.html">Open Editor <span aria-hidden="true">↗</span></a></article>
     </section>
 
     <section id="imageCreatorPanel" class="creator-panel hidden" aria-labelledby="imageCreatorTitle">
@@ -369,39 +369,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
       <div class="creator-result"><video id="generatedVideo" class="hidden" controls playsinline></video><a id="downloadVideo" class="download-link hidden" download="technoryn-ai-video.mp4">Download Video</a></div>
     </section>
 
-    <section id="mediaEditorPanel" class="creator-panel hidden" aria-labelledby="mediaEditorTitle">
-<h2 id="mediaEditorTitle">✂ TECHNORYN Photo & Video Editor</h2>
-<p>Edit files on your device. Your original media stays on your device; editing and exports do not use TECHNORYN generation credits.</p>
-<div class="editor-tabs" role="group" aria-label="Choose editor"><button class="btn btn-light" id="photoModeTab" type="button" aria-pressed="true">Photo editor</button><button class="btn btn-light" id="videoModeTab" type="button" aria-pressed="false">Video editor</button></div>
-<section id="photoEditorMode"><div class="editor-shell">
-<div class="editor-stage"><div id="photoEditorEmpty" class="editor-placeholder">Choose a photo to begin editing.</div><canvas id="photoEditorCanvas" class="hidden"></canvas></div>
-<div class="editor-controls">
-<div class="field"><label for="photoEditorFile">Choose photo</label><input id="photoEditorFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div>
-<div class="field"><label for="photoBrightness">Brightness</label><input id="photoBrightness" type="range" min="50" max="150" value="100"><div class="editor-readout"><span>50%</span><span id="photoBrightnessValue">100%</span><span>150%</span></div></div>
-<div class="field"><label for="photoContrast">Contrast</label><input id="photoContrast" type="range" min="50" max="150" value="100"><div class="editor-readout"><span>50%</span><span id="photoContrastValue">100%</span><span>150%</span></div></div>
-<div class="field"><label for="photoSaturation">Saturation</label><input id="photoSaturation" type="range" min="0" max="200" value="100"><div class="editor-readout"><span>0%</span><span id="photoSaturationValue">100%</span><span>200%</span></div></div>
-<div class="field"><label for="photoOverlayText">Add text to photo</label><input id="photoOverlayText" type="text" maxlength="80" placeholder="Your title or caption"></div>
-<div class="editor-control-row"><button class="btn btn-light" id="photoRotate" type="button">Rotate 90°</button><button class="btn btn-light" id="photoReset" type="button">Reset edits</button></div>
-<div class="creator-actions"><button class="btn btn-primary" id="exportPhoto" type="button" disabled>Export photo</button></div>
-<p id="photoEditorStatus" class="editor-note" role="status" aria-live="polite">Supports JPG, PNG and WebP photos.</p>
-</div></div></section>
-<section id="videoEditorMode" class="hidden"><div class="editor-shell">
-<div class="editor-stage"><div id="videoEditorEmpty" class="editor-placeholder">Choose a video clip to begin editing.</div><div id="videoEditorPreviewWrap" class="editor-preview-wrap hidden"><video id="videoEditorPreview" controls playsinline preload="metadata"></video><div id="videoEditorOverlay" class="editor-video-overlay"></div></div></div>
-<div class="editor-controls">
-<div class="field"><label for="videoEditorFile">Choose video</label><input id="videoEditorFile" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v"></div>
-<div class="field"><label for="videoTrimStart">Trim start (seconds)</label><input id="videoTrimStart" type="number" min="0" step="0.1" value="0"><div class="editor-note" id="videoDurationLabel">Duration will appear after selecting a clip.</div></div>
-<div class="field"><label for="videoTrimEnd">Trim end (seconds)</label><input id="videoTrimEnd" type="number" min="0" step="0.1" value="0"></div>
-<div class="field"><label for="videoBrightness">Brightness</label><input id="videoBrightness" type="range" min="50" max="150" value="100"></div>
-<div class="field"><label for="videoContrast">Contrast</label><input id="videoContrast" type="range" min="50" max="150" value="100"></div>
-<div class="field"><label for="videoSaturation">Saturation</label><input id="videoSaturation" type="range" min="0" max="200" value="100"></div>
-<div class="field"><label for="videoOverlayText">Add text overlay</label><input id="videoOverlayText" type="text" maxlength="80" placeholder="Your title or caption"></div>
-<div class="creator-actions"><button class="btn btn-primary" id="exportVideo" type="button" disabled>Export edited video</button><button class="btn btn-light" id="resetVideoEdits" type="button">Reset edits</button></div>
-<p id="videoEditorStatus" class="editor-note" role="status" aria-live="polite">Video export depends on browser recording support. Large clips may take time.</p>
-</div></div><div id="videoExportResult" class="creator-result"></div></section>
-<div class="creator-actions"><button class="btn btn-light" id="closeMediaEditor" type="button">Close editor</button></div>
-</section>
-
-    <section id="thumbnailMakerPanel" class="creator-panel hidden" aria-labelledby="thumbnailMakerTitle">
+    <section id="thumbnailMakerPanel class="creator-panel hidden" aria-labelledby="thumbnailMakerTitle">
       <h2 id="thumbnailMakerTitle">▧ AI Thumbnail Maker</h2>
       <p>Create a widescreen YouTube thumbnail. Each successful thumbnail uses 10 TECHNORYN credits; failed generations are not charged.</p>
       <label for="thumbnailTopic">Video topic</label>
@@ -1214,20 +1182,7 @@ async function exportVideoEditor(){
     $("forgotPassword").addEventListener("click", handleForgotPassword);
     $("signOutButton").addEventListener("click", handleSignOut);
     $("refreshCredits").addEventListener("click", loadCredits);
-    $("openMediaEditor").addEventListener("click",()=>{openCreatorPanel("mediaEditorPanel");setEditorMode("photo");});
-$("closeMediaEditor").addEventListener("click",()=>closeCreatorPanel("mediaEditorPanel"));
-$("photoModeTab").addEventListener("click",()=>setEditorMode("photo"));
-$("videoModeTab").addEventListener("click",()=>setEditorMode("video"));
-$("photoEditorFile").addEventListener("change",e=>loadPhotoForEditor(e.target.files&&e.target.files[0]));
-["photoBrightness","photoContrast","photoSaturation","photoOverlayText"].forEach(id=>$(id).addEventListener("input",()=>{const readout=$(id+"Value");if(readout)readout.textContent=$(id).value+"%";drawPhotoEditor();}));
-$("photoRotate").addEventListener("click",()=>{if(photoEditorImage){photoEditorRotation=(photoEditorRotation+90)%360;drawPhotoEditor();}});
-$("photoReset").addEventListener("click",resetPhotoEditor);
-$("exportPhoto").addEventListener("click",exportPhotoEditor);
-$("videoEditorFile").addEventListener("change",e=>loadVideoForEditor(e.target.files&&e.target.files[0]));
-["videoBrightness","videoContrast","videoSaturation","videoOverlayText"].forEach(id=>$(id).addEventListener("input",updateVideoEditorPreview));
-$("resetVideoEdits").addEventListener("click",resetVideoEditor);
-$("exportVideo").addEventListener("click",exportVideoEditor);
-$("videoEditorPreview").addEventListener("timeupdate",()=>{const end=Number($("videoTrimEnd").value);if(end>0&&$("videoEditorPreview").currentTime>=end)$("videoEditorPreview").pause();});
+
     $("openImageCreator").addEventListener("click", () => openCreatorPanel("imageCreatorPanel"));
     $("closeImageCreator").addEventListener("click", () => closeCreatorPanel("imageCreatorPanel"));
     $("generateImage").addEventListener("click", generateImage);
