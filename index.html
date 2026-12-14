@@ -100,6 +100,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
 .credit-card{display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(100%,1290px);margin:0 auto 64px;padding:clamp(27px,4vw,40px);border:1px solid var(--line);border-radius:22px;background:rgba(243,239,230,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .credit-card small{color:var(--dim);font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .credit-number{margin-top:8px;color:var(--cream);font:500 clamp(56px,7vw,84px)/.95 var(--display);letter-spacing:-.06em}
+.credit-number.employee-balance::after{content:" ∞";font-size:.72em;vertical-align:baseline;letter-spacing:-.08em;color:var(--cream)}
 .credit-caption{margin-top:9px;color:var(--soft);font-size:12px}
 .dash-section-heading{width:min(100%,1290px);margin:0 auto 23px}
 .dash-section-heading h2{margin:13px 0 7px;font:500 clamp(31px,4vw,48px)/1 var(--display);letter-spacing:-.045em}
@@ -577,6 +578,8 @@ button:disabled{cursor:not-allowed;opacity:.58}
         return;
       }
       $("creditBalance").textContent = String(balance);
+      $("creditBalance").classList.toggle("employee-balance", currentIsEmployee);
+      $("creditBalance").setAttribute("aria-label", currentIsEmployee ? balance + " monthly credits; unlimited image and assistant access" : balance + " credits");
       const imageDescription = $("imageCreatorPanel")?.querySelector("p");
       if (imageDescription) imageDescription.textContent = currentIsEmployee
         ? "Verified employee access: unlimited AI image generation. No credits are used."
