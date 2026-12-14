@@ -577,9 +577,13 @@ button:disabled{cursor:not-allowed;opacity:.58}
         return;
       }
       $("creditBalance").textContent = String(balance);
+      const imageDescription = $("imageCreatorPanel")?.querySelector("p");
+      if (imageDescription) imageDescription.textContent = currentIsEmployee
+        ? "Verified employee access: unlimited AI image generation. No credits are used."
+        : "Describe the image you wish to create. 10 credits are used after a successful generation.";
       $("creditCaption").textContent = currentIsEmployee
-        ? "100 monthly credits for other tools · Unlimited AI Image Creator and AI Assistant"
-        : "100 monthly credits for your creative tools";
+        ? "100 monthly credits for credit-based tools · Unlimited AI Image Creator and AI Assistant"
+        : "100 monthly credits for credit-based tools";
       setStatus($("dashboardStatus"), "");
     }
 
