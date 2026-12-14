@@ -466,6 +466,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
     const $ = id => document.getElementById(id);
     let supabaseClient = null;
     let currentSession = null;
+    let currentIsEmployee = false;
     let authMode = "signin";
     let isGeneratingImage = false;
     let selectedVideoImageUrl = null;
@@ -566,6 +567,8 @@ button:disabled{cursor:not-allowed;opacity:.58}
         setStatus($("dashboardStatus"), "Credit balance could not be loaded: " + error.message, "error");
         return;
       }
+      const creditRecord = Array.isArray(data) ? data[0] : data;
+      currentIsEmployee = creditRecord?.is_employee === true;
       const balance = extractCreditBalance(data);
       if (balance === null) {
         $("creditBalance").textContent = "—";
@@ -574,7 +577,9 @@ button:disabled{cursor:not-allowed;opacity:.58}
         return;
       }
       $("creditBalance").textContent = String(balance);
-      $("creditCaption").textContent = "Credits available in your account";
+      $("creditCaption").textContent = currentIsEmployee
+        ? "100 monthly credits for other tools · Unlimited AI Image Creator and AI Assistant"
+        : "100 monthly credits for your creative tools";
       setStatus($("dashboardStatus"), "");
     }
 
@@ -746,7 +751,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
         return;
       }
       const shownBalance = Number($("creditBalance").textContent);
-      if ($("creditBalance").textContent.trim() !== "" && Number.isFinite(shownBalance) && shownBalance < 10) {
+      if (!currentIsEmployee && $("creditBalance").textContent.trim() !== "" && Number.isFinite(shownBalance) && shownBalance < 10) {
         setImageStatus("You need at least 10 credits to create an image. Your current balance is " + shownBalance + ".", true);
         return;
       }
@@ -785,7 +790,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
         $("downloadImage").href = imageSource;
         $("downloadImage").download = "technoryn-ai-image." + (imageSource.startsWith("data:image/jpeg") ? "jpg" : "png");
         $("downloadImage").classList.remove("hidden");
-        setImageStatus("Your image is ready. 10 credits have been used.");
+        setImageStatus(currentIsEmployee ? "Your image is ready. Unlimited employee image access — no credits used." : "Your image is ready. 10 credits have been used.");
         addSessionCreation(imageSource, prompt);
         try { await loadCredits(); } catch (creditError) { console.error("Credit refresh issue:", creditError); }
       } catch (error) {
