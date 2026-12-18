@@ -257,9 +257,9 @@ button:disabled{cursor:not-allowed;opacity:.58}
 </head>
 <body>
 <div id="creatorIntroOverlay" class="creator-intro-overlay" aria-hidden="true">
-  <video id="creatorIntroVideo" class="creator-intro-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-cleancrop-20261218" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
+  <video id="creatorIntroVideo" class="creator-intro-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-retryfix-20261218" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
 </div>
-<video id="studioBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=creator-background-newdoom-20261218" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
+<video id="studioBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=creator-background-retryfix-20261218" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="TECHNORYN AI Creator home"><span class="brand-mark" aria-hidden="true">T</span><span>TECHNORYN AI<small>CREATOR STUDIO</small></span></a>
     <nav class="prisma-nav" aria-label="Primary navigation">
@@ -471,8 +471,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
   var intro=document.getElementById("creatorIntroVideo");
   var background=document.getElementById("studioBackground");
   if(!layer||!intro||!background)return;
-  var finished=false,attempt=0,retryTimer=0;
-  var originalSrc=background.getAttribute("src");
+  var finished=false,started=false,attempts=0,retryTimer=0;
   function revealBackground(){
     if(finished)return;
     finished=true;
@@ -482,31 +481,46 @@ button:disabled{cursor:not-allowed;opacity:.58}
   }
   function tryBackground(){
     if(finished)return;
-    attempt++;
-    if(attempt>6)return;
-    if(attempt>1){
-      background.src=originalSrc+(originalSrc.indexOf("?")>=0?"&":"?")+"retry="+attempt;
-      background.load();
+    finished=true;
+    window.clearTimeout(retryTimer);
+    var p=background.play();
+    if(p&&typeof p.then==="function"){
+      p.then(function(){
+        layer.classList.add("is-finished");
+        window.setTimeout(function(){if(layer.parentNode)layer.remove();},650);
+      }).catch(function(){finished=false;});
     }
-    var play=background.play();
-    if(play&&typeof play.catch==="function")play.catch(function(){});
-    retryTimer=window.setTimeout(function(){
-      if(!finished){
-        if(background.readyState>=2) {
-          var p=background.play();
-          if(p&&typeof p.catch==="function")p.catch(function(){});
-        } else tryBackground();
-      }
-    },2200);
   }
-  background.addEventListener("playing",revealBackground);
-  background.addEventListener("error",function(){if(!finished)tryBackground();});
+  function startIntro(){
+    if(finished||started)return;
+    attempts++;
+    try{
+      var p=intro.play();
+      if(p&&typeof p.catch==="function")p.catch(function(){
+        // Do not skip the intro on an autoplay rejection. Retry when the browser
+        // has loaded enough media or after the next user gesture.
+      });
+    }catch(e){}
+  }
+  intro.addEventListener("playing",function(){started=true;});
+  intro.addEventListener("canplay",startIntro);
+  intro.addEventListener("loadeddata",startIntro);
   intro.addEventListener("ended",tryBackground,{once:true});
-  intro.addEventListener("error",tryBackground,{once:true});
-  try{
-    var p=intro.play();
-    if(p&&typeof p.catch==="function")p.catch(tryBackground);
-  }catch(e){tryBackground();}
+  intro.addEventListener("error",function(){
+    // Only a genuine media load/decode error permits falling back to the ambience.
+    if(!started)tryBackground();
+  });
+  document.addEventListener("pointerdown",startIntro,{passive:true});
+  document.addEventListener("touchstart",startIntro,{passive:true});
+  document.addEventListener("keydown",startIntro);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden&&!started&&!finished)startIntro();
+  });
+  intro.load();
+  if(intro.readyState>=2)startIntro();
+  window.setTimeout(function(){
+    if(!started&&!finished&&intro.error)tryBackground();
+  },15000);
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
