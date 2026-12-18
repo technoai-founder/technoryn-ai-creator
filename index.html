@@ -476,45 +476,50 @@ button:disabled{cursor:not-allowed;opacity:.58}
   var doomsday=document.getElementById("creatorDoomsdayVideo");
   var background=document.getElementById("studioBackground");
   if(!layer||!emblem||!doomsday||!background)return;
-  var stage=1,started=false,backgroundStarted=false;
-  function playVideo(video){
-    try{var p=video.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
+  var stage=1,playAttempts=0,retryTimer=null,backgroundStarted=false;
+  function safePlay(video){
+    try{var promise=video.play();if(promise&&promise.catch)promise.catch(function(){});}catch(error){}
   }
-  function startEmblem(){
-    if(stage!==1||started)return;
-    playVideo(emblem);
-  }
-  function startDoomsday(){
+  function showDoomsday(){
     if(stage!==1)return;
-    stage=2;
-    emblem.pause();
-    layer.classList.add("show-doomsday");
-    doomsday.currentTime=0;
-    playVideo(doomsday);
+    stage=2;emblem.pause();layer.classList.add("show-doomsday");
+    doomsday.pause();try{doomsday.currentTime=0;}catch(error){}
+    playAttempts=0;safePlay(doomsday);
   }
-  function startBackground(){
+  function retryDoomsday(){
+    if(stage!==2||playAttempts>=4)return;
+    playAttempts++;
+    window.clearTimeout(retryTimer);
+    retryTimer=window.setTimeout(function(){
+      if(stage!==2)return;
+      try{doomsday.pause();doomsday.load();safePlay(doomsday);}catch(error){}
+    },700*playAttempts);
+  }
+  function showFinalBackground(){
     if(stage!==2||backgroundStarted)return;
-    stage=3;
-    backgroundStarted=true;
-    playVideo(background);
-    layer.classList.add("is-finished");
-    window.setTimeout(function(){if(layer.parentNode)layer.remove();},650);
+    stage=3;backgroundStarted=true;window.clearTimeout(retryTimer);
+    background.loop=true;safePlay(background);layer.classList.add("is-finished");
+    window.setTimeout(function(){if(layer.parentNode)layer.remove();},700);
   }
-  emblem.addEventListener("playing",function(){started=true;});
-  emblem.addEventListener("canplay",startEmblem);
-  emblem.addEventListener("loadeddata",startEmblem);
-  emblem.addEventListener("ended",startDoomsday,{once:true});
-  doomsday.addEventListener("canplay",function(){if(stage===2&&!doomsday.paused){}});
-  doomsday.addEventListener("ended",startBackground,{once:true});
-  document.addEventListener("pointerdown",function(){if(stage===1)startEmblem();else if(stage===2)playVideo(doomsday);else if(stage===3)playVideo(background);},{passive:true});
-  document.addEventListener("touchstart",function(){if(stage===1)startEmblem();else if(stage===2)playVideo(doomsday);else if(stage===3)playVideo(background);},{passive:true});
-  document.addEventListener("keydown",function(){if(stage===1)startEmblem();else if(stage===2)playVideo(doomsday);else if(stage===3)playVideo(background);});
-  document.addEventListener("visibilitychange",function(){if(!document.hidden){if(stage===1)startEmblem();else if(stage===2)playVideo(doomsday);else if(stage===3)playVideo(background);}});
-  emblem.load();doomsday.load();background.load();
-  if(emblem.readyState>=2)startEmblem();
-  // If the first clip genuinely fails to decode, continue to the second supplied clip.
-  emblem.addEventListener("error",function(){if(stage===1)startDoomsday();});
-  doomsday.addEventListener("error",function(){if(stage===2)startBackground();});
+  function resumeCurrent(){
+    if(document.hidden)return;
+    if(stage===1)safePlay(emblem);
+    else if(stage===2)safePlay(doomsday);
+    else if(stage===3)safePlay(background);
+  }
+  emblem.addEventListener("ended",showDoomsday,{once:true});
+  doomsday.addEventListener("playing",function(){playAttempts=0;});
+  doomsday.addEventListener("ended",showFinalBackground,{once:true});
+  doomsday.addEventListener("error",retryDoomsday);
+  doomsday.addEventListener("stalled",retryDoomsday);
+  doomsday.addEventListener("waiting",function(){if(stage===2&&doomsday.currentTime===0)retryDoomsday();});
+  background.addEventListener("error",function(){if(stage===3)window.setTimeout(function(){safePlay(background);},1200);});
+  document.addEventListener("pointerdown",resumeCurrent,{passive:true});
+  document.addEventListener("touchstart",resumeCurrent,{passive:true});
+  document.addEventListener("keydown",resumeCurrent);
+  document.addEventListener("visibilitychange",resumeCurrent);
+  emblem.addEventListener("error",function(){showDoomsday();},{once:true});
+  emblem.load();doomsday.load();background.load();safePlay(emblem);
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
