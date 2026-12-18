@@ -260,10 +260,10 @@ button:disabled{cursor:not-allowed;opacity:.58}
 </head>
 <body>
 <div id="creatorIntroOverlay" class="creator-intro-overlay" aria-hidden="true">
-  <video id="creatorIntroVideo" class="creator-intro-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=green-emblem-20261218" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
-  <video id="creatorDoomsdayVideo" class="creator-intro-video creator-doomsday-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-doomsday.mp4?v=doomsday-wallpaper-20261218" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
+  <video id="creatorIntroVideo" class="creator-intro-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=green-emblem-final-20261218" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
+  <video id="creatorDoomsdayVideo" class="creator-intro-video creator-doomsday-video" src="https://d2jqrm6oza8nb6.cloudfront.net/datasets/2d766ec7-d180-45fa-8d71-a273fb125d05.mp4?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMjQyODAxNWY0MWI5YjkzYyIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzcxMTk2N30.wCXiruYGWxrO7dtsmkYFJSu4G9GAMvY9bvExOj_gWn4" muted playsinline webkit-playsinline preload="auto" crossorigin="anonymous" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
 </div>
-<video id="studioBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=ruler-throne-background-20261218" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
+<video id="studioBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=ruler-throne-background-final-20261218" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="TECHNORYN AI Creator home"><span class="brand-mark" aria-hidden="true">T</span><span>TECHNORYN AI<small>CREATOR STUDIO</small></span></a>
     <nav class="prisma-nav" aria-label="Primary navigation">
@@ -492,7 +492,8 @@ button:disabled{cursor:not-allowed;opacity:.58}
     window.clearTimeout(retryTimer);
     retryTimer=window.setTimeout(function(){
       if(stage!==2)return;
-      try{doomsday.pause();doomsday.load();safePlay(doomsday);}catch(error){}
+      // Retry the same second clip only; never advance to the third clip on a load error.
+      safePlay(doomsday);
     },700*playAttempts);
   }
   function showFinalBackground(){
@@ -519,7 +520,7 @@ button:disabled{cursor:not-allowed;opacity:.58}
   document.addEventListener("keydown",resumeCurrent);
   document.addEventListener("visibilitychange",resumeCurrent);
   emblem.addEventListener("error",function(){showDoomsday();},{once:true});
-  emblem.load();doomsday.load();background.load();safePlay(emblem);
+  emblem.load();doomsday.preload="auto";doomsday.load();background.load();safePlay(emblem);
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
