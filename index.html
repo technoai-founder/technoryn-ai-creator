@@ -255,10 +255,33 @@ button:disabled{cursor:not-allowed;opacity:.58}
 @media(max-aspect-ratio:3/4){.bg-video{object-fit:cover!important;object-position:center center!important}}
 @media(prefers-reduced-motion:reduce){.bg-video{transition:none}}
 </style>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<script>
+/* Remove stale intro shell left by previous Creator Studio versions. */
+(function(){
+  try {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(regs){
+        regs.forEach(function(reg){ reg.unregister(); });
+      }).catch(function(){});
+    }
+    if ("caches" in window) {
+      caches.keys().then(function(keys){
+        keys.filter(function(key){ return /creator|technoryn.*shell/i.test(key); })
+          .forEach(function(key){ caches.delete(key); });
+      }).catch(function(){});
+    }
+  } catch(e) {}
+})();
+</script>
+<style>
+/* This product has no opening intro layer; only the in-app background videos are shown. */
+#creatorIntroOverlay,#creatorIntroVideo,#creatorDoomsdayVideo,.creator-intro-overlay,.creator-intro-screen{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
 </head>
 <body>
-<video id="creatorDoomsdayBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-doomsday.mp4?v=creator-studio-background-rebuild-20261218" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
-<video id="creatorRulerBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=creator-studio-ruler-background-rebuild-20261218" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
+<video id="creatorDoomsdayBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-doomsday.mp4?v=creator-studio-clean-doomsday-bg-v3" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
+<video id="creatorRulerBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=creator-studio-ruler-bg-v3" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
 <div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
 <header class="topbar">
     <a class="brand" href="#top" aria-label="TECHNORYN AI Creator home"><span class="brand-mark" aria-hidden="true">T</span><span>TECHNORYN AI<small>CREATOR STUDIO</small></span></a>
