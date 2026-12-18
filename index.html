@@ -246,20 +246,20 @@ button:disabled{cursor:not-allowed;opacity:.58}
   .is-loading:before{animation-duration:2.4s}
 }
 
-/* Full-screen responsive cinematic video layers: no visible player frame or controls. */
-.creator-intro-overlay{position:fixed;inset:0;width:100%;height:100vh;height:100svh;height:100dvh;min-height:100%;z-index:99999;display:block;overflow:hidden;background:#000;opacity:1;visibility:visible;pointer-events:none;transition:opacity .58s ease,visibility .58s ease}
-.creator-intro-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center center;background:#000;border:0;outline:0}
-.bg-video{position:fixed;inset:0;width:100%;height:100vh;height:100svh;height:100dvh;object-fit:cover;object-position:center center;z-index:0;background:#000;pointer-events:none}
+/* Force the intro and ambience to fill the viewport; never render as a small landscape player. */
+.creator-intro-overlay{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100svh!important;height:100dvh!important;min-height:100%!important;z-index:99999!important;display:block!important;overflow:hidden!important;background:transparent!important;opacity:1;visibility:visible;pointer-events:none;transition:opacity .58s ease,visibility .58s ease}
+.creator-intro-video{position:absolute!important;inset:0!important;display:block!important;width:100vw!important;height:100%!important;min-width:100vw!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;background:transparent!important;border:0;outline:0}
+.bg-video{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100svh!important;height:100dvh!important;min-width:100vw!important;min-height:100%!important;object-fit:cover!important;object-position:center center!important;z-index:0!important;background:transparent!important;pointer-events:none}
 .creator-intro-overlay.is-finished{opacity:0;visibility:hidden}
-@media(max-aspect-ratio:3/4){.creator-intro-video,.bg-video{object-position:center center}}
+@media(max-aspect-ratio:3/4){.creator-intro-video,.bg-video{object-fit:cover!important;object-position:center center!important}}
 @media(prefers-reduced-motion:reduce){.creator-intro-overlay{transition:none}}
 </style>
 </head>
 <body>
 <div id="creatorIntroOverlay" class="creator-intro-overlay" aria-hidden="true">
-  <video id="creatorIntroVideo" class="creator-intro-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-20261218" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
+  <video id="creatorIntroVideo" class="creator-intro-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-fullscreen-v3" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
 </div>
-<video id="studioBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=creator-background-20261218" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
+<video id="studioBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=creator-background-fullscreen-v3" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="TECHNORYN AI Creator home"><span class="brand-mark" aria-hidden="true">T</span><span>TECHNORYN AI<small>CREATOR STUDIO</small></span></a>
     <nav class="prisma-nav" aria-label="Primary navigation">
