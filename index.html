@@ -248,7 +248,10 @@ button:disabled{cursor:not-allowed;opacity:.58}
 
 /* Force the intro and ambience to fill the viewport; never render as a small landscape player. */
 .creator-intro-overlay{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100svh!important;height:100dvh!important;min-height:100%!important;z-index:99999!important;display:block!important;overflow:hidden!important;background:transparent!important;opacity:1;visibility:visible;pointer-events:none;transition:opacity .58s ease,visibility .58s ease}
-.creator-intro-video{position:absolute!important;inset:0!important;display:block!important;width:100vw!important;height:100%!important;min-width:100vw!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;background:transparent!important;border:0;outline:0}
+.creator-intro-video{position:absolute!important;inset:0!important;display:block!important;width:100vw!important;height:100%!important;min-width:100vw!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;background:transparent!important;border:0;outline:0;opacity:1;transition:opacity .25s ease}
+.creator-doomsday-video{opacity:0!important}
+.creator-intro-overlay.show-doomsday #creatorIntroVideo{opacity:0!important}
+.creator-intro-overlay.show-doomsday #creatorDoomsdayVideo{opacity:1!important}
 .bg-video{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100svh!important;height:100dvh!important;min-width:100vw!important;min-height:100%!important;object-fit:cover!important;object-position:center center!important;z-index:0!important;background:transparent!important;pointer-events:none}
 .creator-intro-overlay.is-finished{opacity:0;visibility:hidden}
 @media(max-aspect-ratio:3/4){.creator-intro-video,.bg-video{object-fit:cover!important;object-position:center center!important}}
@@ -257,9 +260,10 @@ button:disabled{cursor:not-allowed;opacity:.58}
 </head>
 <body>
 <div id="creatorIntroOverlay" class="creator-intro-overlay" aria-hidden="true">
-  <video id="creatorIntroVideo" class="creator-intro-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-retryfix-20261218" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
+  <video id="creatorIntroVideo" class="creator-intro-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=green-emblem-20261218" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
+  <video id="creatorDoomsdayVideo" class="creator-intro-video creator-doomsday-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-doomsday.mp4?v=doomsday-wallpaper-20261218" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
 </div>
-<video id="studioBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=creator-background-retryfix-20261218" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
+<video id="studioBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=ruler-throne-background-20261218" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="TECHNORYN AI Creator home"><span class="brand-mark" aria-hidden="true">T</span><span>TECHNORYN AI<small>CREATOR STUDIO</small></span></a>
     <nav class="prisma-nav" aria-label="Primary navigation">
@@ -468,59 +472,49 @@ button:disabled{cursor:not-allowed;opacity:.58}
 <script id="creator-video-sequence">
 (function(){
   var layer=document.getElementById("creatorIntroOverlay");
-  var intro=document.getElementById("creatorIntroVideo");
+  var emblem=document.getElementById("creatorIntroVideo");
+  var doomsday=document.getElementById("creatorDoomsdayVideo");
   var background=document.getElementById("studioBackground");
-  if(!layer||!intro||!background)return;
-  var finished=false,started=false,attempts=0,retryTimer=0;
-  function revealBackground(){
-    if(finished)return;
-    finished=true;
-    window.clearTimeout(retryTimer);
+  if(!layer||!emblem||!doomsday||!background)return;
+  var stage=1,started=false,backgroundStarted=false;
+  function playVideo(video){
+    try{var p=video.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
+  }
+  function startEmblem(){
+    if(stage!==1||started)return;
+    playVideo(emblem);
+  }
+  function startDoomsday(){
+    if(stage!==1)return;
+    stage=2;
+    emblem.pause();
+    layer.classList.add("show-doomsday");
+    doomsday.currentTime=0;
+    playVideo(doomsday);
+  }
+  function startBackground(){
+    if(stage!==2||backgroundStarted)return;
+    stage=3;
+    backgroundStarted=true;
+    playVideo(background);
     layer.classList.add("is-finished");
     window.setTimeout(function(){if(layer.parentNode)layer.remove();},650);
   }
-  function tryBackground(){
-    if(finished)return;
-    finished=true;
-    window.clearTimeout(retryTimer);
-    var p=background.play();
-    if(p&&typeof p.then==="function"){
-      p.then(function(){
-        layer.classList.add("is-finished");
-        window.setTimeout(function(){if(layer.parentNode)layer.remove();},650);
-      }).catch(function(){finished=false;});
-    }
-  }
-  function startIntro(){
-    if(finished||started)return;
-    attempts++;
-    try{
-      var p=intro.play();
-      if(p&&typeof p.catch==="function")p.catch(function(){
-        // Do not skip the intro on an autoplay rejection. Retry when the browser
-        // has loaded enough media or after the next user gesture.
-      });
-    }catch(e){}
-  }
-  intro.addEventListener("playing",function(){started=true;});
-  intro.addEventListener("canplay",startIntro);
-  intro.addEventListener("loadeddata",startIntro);
-  intro.addEventListener("ended",tryBackground,{once:true});
-  intro.addEventListener("error",function(){
-    // Only a genuine media load/decode error permits falling back to the ambience.
-    if(!started)tryBackground();
-  });
-  document.addEventListener("pointerdown",startIntro,{passive:true});
-  document.addEventListener("touchstart",startIntro,{passive:true});
-  document.addEventListener("keydown",startIntro);
-  document.addEventListener("visibilitychange",function(){
-    if(!document.hidden&&!started&&!finished)startIntro();
-  });
-  intro.load();
-  if(intro.readyState>=2)startIntro();
-  window.setTimeout(function(){
-    if(!started&&!finished&&intro.error)tryBackground();
-  },15000);
+  emblem.addEventListener("playing",function(){started=true;});
+  emblem.addEventListener("canplay",startEmblem);
+  emblem.addEventListener("loadeddata",startEmblem);
+  emblem.addEventListener("ended",startDoomsday,{once:true});
+  doomsday.addEventListener("canplay",function(){if(stage===2&&!doomsday.paused){}});
+  doomsday.addEventListener("ended",startBackground,{once:true});
+  document.addEventListener("pointerdown",function(){if(stage===1)startEmblem();else if(stage===2)playVideo(doomsday);else if(stage===3)playVideo(background);},{passive:true});
+  document.addEventListener("touchstart",function(){if(stage===1)startEmblem();else if(stage===2)playVideo(doomsday);else if(stage===3)playVideo(background);},{passive:true});
+  document.addEventListener("keydown",function(){if(stage===1)startEmblem();else if(stage===2)playVideo(doomsday);else if(stage===3)playVideo(background);});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden){if(stage===1)startEmblem();else if(stage===2)playVideo(doomsday);else if(stage===3)playVideo(background);}});
+  emblem.load();doomsday.load();background.load();
+  if(emblem.readyState>=2)startEmblem();
+  // If the first clip genuinely fails to decode, continue to the second supplied clip.
+  emblem.addEventListener("error",function(){if(stage===1)startDoomsday();});
+  doomsday.addEventListener("error",function(){if(stage===2)startBackground();});
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
