@@ -246,15 +246,18 @@ button:disabled{cursor:not-allowed;opacity:.58}
   .is-loading:before{animation-duration:2.4s}
 }
 
-.creator-intro-overlay{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:#000;opacity:1;visibility:visible;pointer-events:none;transition:opacity .58s ease,visibility .58s ease}
-.creator-intro-video{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#000}
+/* Full-screen responsive cinematic video layers: no visible player frame or controls. */
+.creator-intro-overlay{position:fixed;inset:0;width:100%;height:100vh;height:100svh;height:100dvh;min-height:100%;z-index:99999;display:block;overflow:hidden;background:#000;opacity:1;visibility:visible;pointer-events:none;transition:opacity .58s ease,visibility .58s ease}
+.creator-intro-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center center;background:#000;border:0;outline:0}
+.bg-video{position:fixed;inset:0;width:100%;height:100vh;height:100svh;height:100dvh;object-fit:cover;object-position:center center;z-index:0;background:#000;pointer-events:none}
 .creator-intro-overlay.is-finished{opacity:0;visibility:hidden}
+@media(max-aspect-ratio:3/4){.creator-intro-video,.bg-video{object-position:center center}}
 @media(prefers-reduced-motion:reduce){.creator-intro-overlay{transition:none}}
 </style>
 </head>
 <body>
 <div id="creatorIntroOverlay" class="creator-intro-overlay" aria-hidden="true">
-  <video id="creatorIntroVideo" class="creator-intro-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-20261218" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+  <video id="creatorIntroVideo" class="creator-intro-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-20261218" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
 </div>
 <video id="studioBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=creator-background-20261218" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
   <header class="topbar">
