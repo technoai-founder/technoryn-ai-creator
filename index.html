@@ -246,25 +246,21 @@ button:disabled{cursor:not-allowed;opacity:.58}
   .is-loading:before{animation-duration:2.4s}
 }
 
-/* Force the intro and ambience to fill the viewport; never render as a small landscape player. */
-.creator-intro-overlay{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100svh!important;height:100dvh!important;min-height:100%!important;z-index:99999!important;display:block!important;overflow:hidden!important;background:transparent!important;opacity:1;visibility:visible;pointer-events:none;transition:opacity .58s ease,visibility .58s ease}
-.creator-intro-video{position:absolute!important;inset:0!important;display:block!important;width:100vw!important;height:100%!important;min-width:100vw!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;background:transparent!important;border:0;outline:0;opacity:1;transition:opacity .25s ease}
-.creator-doomsday-video{opacity:0!important}
-.creator-intro-overlay.show-doomsday #creatorIntroVideo{opacity:0!important}
-.creator-intro-overlay.show-doomsday #creatorDoomsdayVideo{opacity:1!important}
-.bg-video{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100svh!important;height:100dvh!important;min-width:100vw!important;min-height:100%!important;object-fit:cover!important;object-position:center center!important;z-index:0!important;background:transparent!important;pointer-events:none}
-.creator-intro-overlay.is-finished{opacity:0;visibility:hidden}
-@media(max-aspect-ratio:3/4){.creator-intro-video,.bg-video{object-fit:cover!important;object-position:center center!important}}
-@media(prefers-reduced-motion:reduce){.creator-intro-overlay{transition:none}}
+/* Creator Studio in-app cinematic backgrounds only — no intro overlay. */
+.bg-video{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100svh!important;height:100dvh!important;min-width:100vw!important;min-height:100%!important;object-fit:cover!important;object-position:center center!important;z-index:0!important;background:transparent!important;pointer-events:none;opacity:1;transition:opacity .7s ease}
+#creatorDoomsdayBackground{opacity:1}
+#creatorRulerBackground{opacity:0}
+#creatorRulerBackground.is-active{opacity:1}
+#creatorDoomsdayBackground.is-hidden{opacity:0}
+@media(max-aspect-ratio:3/4){.bg-video{object-fit:cover!important;object-position:center center!important}}
+@media(prefers-reduced-motion:reduce){.bg-video{transition:none}}
 </style>
 </head>
 <body>
-<div id="creatorIntroOverlay" class="creator-intro-overlay" aria-hidden="true">
-  <video id="creatorIntroVideo" class="creator-intro-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=green-emblem-final-20261218" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
-  <video id="creatorDoomsdayVideo" class="creator-intro-video creator-doomsday-video" src="https://d2jqrm6oza8nb6.cloudfront.net/datasets/2d766ec7-d180-45fa-8d71-a273fb125d05.mp4?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMjQyODAxNWY0MWI5YjkzYyIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5NzcxMTk2N30.wCXiruYGWxrO7dtsmkYFJSu4G9GAMvY9bvExOj_gWn4" muted playsinline webkit-playsinline preload="auto" crossorigin="anonymous" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
-</div>
-<video id="studioBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=ruler-throne-background-final-20261218" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
-  <header class="topbar">
+<video id="creatorDoomsdayBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-doomsday.mp4?v=creator-studio-background-rebuild-20261218" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
+<video id="creatorRulerBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=creator-studio-ruler-background-rebuild-20261218" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
+<div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
+<header class="topbar">
     <a class="brand" href="#top" aria-label="TECHNORYN AI Creator home"><span class="brand-mark" aria-hidden="true">T</span><span>TECHNORYN AI<small>CREATOR STUDIO</small></span></a>
     <nav class="prisma-nav" aria-label="Primary navigation">
       <a href="#story">Our story</a><a href="#collective">Creative tools</a><a href="#vision">Explore</a><a href="#join">Get started</a>
@@ -471,56 +467,47 @@ button:disabled{cursor:not-allowed;opacity:.58}
   <script>(function(){var items=document.querySelectorAll(".reveal");var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce||!("IntersectionObserver" in window)){items.forEach(function(el){el.classList.add("in")});return}var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target)}})},{threshold:.14,rootMargin:"0px 0px -8% 0px"});items.forEach(function(el){observer.observe(el)})})();</script>
 <script id="creator-video-sequence">
 (function(){
-  var layer=document.getElementById("creatorIntroOverlay");
-  var emblem=document.getElementById("creatorIntroVideo");
-  var doomsday=document.getElementById("creatorDoomsdayVideo");
-  var background=document.getElementById("studioBackground");
-  if(!layer||!emblem||!doomsday||!background)return;
-  var stage=1,playAttempts=0,retryTimer=null,backgroundStarted=false;
-  function safePlay(video){
-    try{var promise=video.play();if(promise&&promise.catch)promise.catch(function(){});}catch(error){}
-  }
-  function showDoomsday(){
-    if(stage!==1)return;
-    stage=2;emblem.pause();layer.classList.add("show-doomsday");
-    doomsday.pause();try{doomsday.currentTime=0;}catch(error){}
-    playAttempts=0;safePlay(doomsday);
+  var doomsday=document.getElementById("creatorDoomsdayBackground");
+  var ruler=document.getElementById("creatorRulerBackground");
+  if(!doomsday||!ruler)return;
+  var stage=1,retryTimer=null,attempts=0,switching=false;
+  function playMuted(video){
+    video.muted=true;
+    try{var p=video.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
   }
   function retryDoomsday(){
-    if(stage!==2||playAttempts>=4)return;
-    playAttempts++;
-    window.clearTimeout(retryTimer);
+    if(stage!==1||attempts>=12)return;
+    attempts++;window.clearTimeout(retryTimer);
     retryTimer=window.setTimeout(function(){
-      if(stage!==2)return;
-      // Retry the same second clip only; never advance to the third clip on a load error.
-      safePlay(doomsday);
-    },700*playAttempts);
+      if(stage!==1)return;
+      if(doomsday.readyState<2)doomsday.load();
+      playMuted(doomsday);
+    },Math.min(500*attempts,3000));
   }
-  function showFinalBackground(){
-    if(stage!==2||backgroundStarted)return;
-    stage=3;backgroundStarted=true;window.clearTimeout(retryTimer);
-    background.loop=true;safePlay(background);layer.classList.add("is-finished");
-    window.setTimeout(function(){if(layer.parentNode)layer.remove();},700);
+  function startRulerAfterDoomsday(){
+    if(stage!==1||switching)return;
+    switching=true;stage=2;ruler.loop=true;
+    try{ruler.currentTime=0;}catch(e){}
+    playMuted(ruler);
   }
-  function resumeCurrent(){
-    if(document.hidden)return;
-    if(stage===1)safePlay(emblem);
-    else if(stage===2)safePlay(doomsday);
-    else if(stage===3)safePlay(background);
-  }
-  emblem.addEventListener("ended",showDoomsday,{once:true});
-  doomsday.addEventListener("playing",function(){playAttempts=0;});
-  doomsday.addEventListener("ended",showFinalBackground,{once:true});
+  ruler.addEventListener("playing",function(){
+    if(stage!==2)return;
+    ruler.classList.add("is-active");
+    doomsday.classList.add("is-hidden");
+    doomsday.pause();
+  });
+  doomsday.addEventListener("playing",function(){attempts=0;});
+  doomsday.addEventListener("ended",startRulerAfterDoomsday,{once:true});
   doomsday.addEventListener("error",retryDoomsday);
   doomsday.addEventListener("stalled",retryDoomsday);
-  doomsday.addEventListener("waiting",function(){if(stage===2&&doomsday.currentTime===0)retryDoomsday();});
-  background.addEventListener("error",function(){if(stage===3)window.setTimeout(function(){safePlay(background);},1200);});
-  document.addEventListener("pointerdown",resumeCurrent,{passive:true});
-  document.addEventListener("touchstart",resumeCurrent,{passive:true});
-  document.addEventListener("keydown",resumeCurrent);
-  document.addEventListener("visibilitychange",resumeCurrent);
-  emblem.addEventListener("error",function(){showDoomsday();},{once:true});
-  emblem.load();doomsday.preload="auto";doomsday.load();background.load();safePlay(emblem);
+  doomsday.addEventListener("waiting",function(){if(stage===1&&doomsday.currentTime<.25)retryDoomsday();});
+  ruler.addEventListener("error",function(){if(stage===2)window.setTimeout(function(){playMuted(ruler);},1200);});
+  function resumeBackground(){if(document.hidden)return;if(stage===1)playMuted(doomsday);else if(stage===2)playMuted(ruler);}
+  document.addEventListener("pointerdown",resumeBackground,{passive:true});
+  document.addEventListener("touchstart",resumeBackground,{passive:true});
+  document.addEventListener("keydown",resumeBackground);
+  document.addEventListener("visibilitychange",resumeBackground);
+  doomsday.load();ruler.load();playMuted(doomsday);
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
