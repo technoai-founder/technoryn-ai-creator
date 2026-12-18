@@ -464,27 +464,46 @@ button:disabled{cursor:not-allowed;opacity:.58}
   <script>(function(){var items=document.querySelectorAll(".reveal");var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce||!("IntersectionObserver" in window)){items.forEach(function(el){el.classList.add("in")});return}var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target)}})},{threshold:.14,rootMargin:"0px 0px -8% 0px"});items.forEach(function(el){observer.observe(el)})})();</script>
 <script id="creator-video-sequence">
 (function(){
-  var introLayer=document.getElementById("creatorIntroOverlay");
-  var introVideo=document.getElementById("creatorIntroVideo");
+  var layer=document.getElementById("creatorIntroOverlay");
+  var intro=document.getElementById("creatorIntroVideo");
   var background=document.getElementById("studioBackground");
-  if(!introLayer||!introVideo||!background)return;
-  var finished=false,fallbackTimer=0;
-  function startBackground(){
+  if(!layer||!intro||!background)return;
+  var finished=false,attempt=0,retryTimer=0;
+  var originalSrc=background.getAttribute("src");
+  function revealBackground(){
     if(finished)return;
     finished=true;
-    window.clearTimeout(fallbackTimer);
-    var result=background.play();
-    if(result&&typeof result.catch==="function")result.catch(function(){});
-    introLayer.classList.add("is-finished");
-    window.setTimeout(function(){if(introLayer.parentNode)introLayer.remove();},650);
+    window.clearTimeout(retryTimer);
+    layer.classList.add("is-finished");
+    window.setTimeout(function(){if(layer.parentNode)layer.remove();},650);
   }
-  introVideo.addEventListener("ended",startBackground,{once:true});
-  introVideo.addEventListener("error",startBackground,{once:true});
-  fallbackTimer=window.setTimeout(startBackground,12000);
+  function tryBackground(){
+    if(finished)return;
+    attempt++;
+    if(attempt>6)return;
+    if(attempt>1){
+      background.src=originalSrc+(originalSrc.indexOf("?")>=0?"&":"?")+"retry="+attempt;
+      background.load();
+    }
+    var play=background.play();
+    if(play&&typeof play.catch==="function")play.catch(function(){});
+    retryTimer=window.setTimeout(function(){
+      if(!finished){
+        if(background.readyState>=2) {
+          var p=background.play();
+          if(p&&typeof p.catch==="function")p.catch(function(){});
+        } else tryBackground();
+      }
+    },2200);
+  }
+  background.addEventListener("playing",revealBackground);
+  background.addEventListener("error",function(){if(!finished)tryBackground();});
+  intro.addEventListener("ended",tryBackground,{once:true});
+  intro.addEventListener("error",tryBackground,{once:true});
   try{
-    var playResult=introVideo.play();
-    if(playResult&&typeof playResult.catch==="function")playResult.catch(startBackground);
-  }catch(error){startBackground();}
+    var p=intro.play();
+    if(p&&typeof p.catch==="function")p.catch(tryBackground);
+  }catch(e){tryBackground();}
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
