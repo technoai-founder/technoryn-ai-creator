@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doomsday Studio | TECHNORYN AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100c0a;color:#f3efe6;font:15px/1.55 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:24px}a{color:#e6bb89}h1{font-size:clamp(36px,7vw,72px);line-height:1;margin:16px 0}p{color:#d0bfb1}section{border:1px solid #503b30;background:#201610;border-radius:18px;padding:20px;margin:20px 0}label{display:block;margin:14px 0 5px}input,select,button{font:inherit;border:1px solid #755a46;border-radius:10px;padding:12px;background:#130e0b;color:#fff;width:100%}button{background:#dca36b;color:#21140f;font-weight:700;cursor:pointer;margin-top:10px}button:disabled{opacity:.5;cursor:wait}canvas{width:100%;display:block;border-radius:12px;background:#090706}small{color:#bba99a} .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}#status{min-height:24px}#download{display:inline-block;margin-top:12px} [hidden]{display:none!important}
+</style></head><body><main><a href="index.html">← Creator Studio</a><p>TECHNORYN AI · CREATIVE TOOLS</p><h1>Doomsday Studio</h1><p>Make an original cinematic title card and animated intro in your browser. No AI service or credits required.</p>
+<section><canvas id="stage" width="1280" height="720" aria-label="Cinematic title preview"></canvas>
+<label for="title">Brand or title</label><input id="title" maxlength="40" value="TECHNORYN AI">
+<label for="logo">Optional logo (PNG, JPG or WebP)</label><input id="logo" type="file" accept="image/png,image/jpeg,image/webp"><button id="clear" type="button">Remove logo</button>
+<div class="row"><div><label for="style">Finish</label><select id="style"><option value="copper">Molten copper</option><option value="silver">Silver chrome</option><option value="gold">Warm gold</option><option value="stone">Obsidian</option></select></div><div><label for="ratio">Format</label><select id="ratio"><option value="wide">16:9 landscape</option><option value="vertical">9:16 portrait</option><option value="square">1:1 square</option></select></div><div><label for="duration">Intro duration</label><select id="duration"><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div></div>
+<div class="row"><button id="still">Download logo image</button><button id="video">Export intro video</button></div>
+<p id="status" role="status" aria-live="polite"></p><a id="download" hidden>Download video</a><small>Video export requires browser recording support. Export runs in real time; keep this page open. The intro is silent.</small>
+</section></main>
+<script>
+const $=id=>document.getElementById(id), c=$('stage'), ctx=c.getContext('2d');
+let logo=null,busy=false,videoUrl=null;
+const palettes={copper:['#fff1c9','#d78a4c','#63321c'],silver:['#ffffff','#a9b6c4','#434b58'],gold:['#fff9d2','#d7a94b','#684519'],stone:['#c7b6ab','#75625c','#2b2220']};
+const sparks=Array.from({length:100},(_,i)=>({x:((i*137.51)%1000)/1000,y:((i*73.31)%1000)/1000,r:1+i%3}));
+function draw(t=1){
+const w=c.width,h=c.height,p=palettes[$('style').value],s=Math.min(w,h),progress=Math.min(1,Math.max(0,t*2));
+ctx.fillStyle='#0b0807';ctx.fillRect(0,0,w,h);
+let g=ctx.createRadialGradient(w/2,h*.48,0,w/2,h*.48,Math.max(w,h)*.65);g.addColorStop(0,'#55301e');g.addColorStop(.45,'#24140e');g.addColorStop(1,'#080605');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ctx.save();ctx.globalAlpha=.55;for(const a of sparks){let x=a.x*w,y=((a.y-t*.07)%1+1)%1*h;ctx.fillStyle=p[1];ctx.beginPath();ctx.arc(x,y,a.r*s/720,0,Math.PI*2);ctx.fill();}ctx.restore();
+ctx.save();ctx.translate(w/2,h/2);ctx.scale(.9+.1*progress,.9+.1*progress);ctx.globalAlpha=progress;
+if(logo){const scale=Math.min(w*.68/logo.width,h*.42/logo.height);ctx.drawImage(logo,-logo.width*scale/2,-h*.28,logo.width*scale,logo.height*scale);}
+const title=$('title').value.trim()||'TECHNORYN AI';let size=s*.15;ctx.font='900 '+size+'px Georgia,serif';while(ctx.measureText(title).width>w*.86&&size>12){size-=2;ctx.font='900 '+size+'px Georgia,serif';}
+ctx.textAlign='center';ctx.textBaseline='middle';let y=logo?h*.23:0;ctx.lineJoin='round';ctx.lineWidth=Math.max(2,size*.055);ctx.strokeStyle='#1a0d08';ctx.shadowColor=p[1];ctx.shadowBlur=s*.035;ctx.strokeText(title,0,y);ctx.shadowBlur=0;g=ctx.createLinearGradient(0,y-size*.55,0,y+size*.55);g.addColorStop(0,p[0]);g.addColorStop(.42,p[1]);g.addColorStop(.52,p[0]);g.addColorStop(1,p[2]);ctx.fillStyle=g;ctx.fillText(title,0,y);ctx.restore();
+}
+function resize(){const r=$('ratio').value;c.width=r==='vertical'?720:1280;c.height=r==='wide'?720:r==='vertical'?1280:1280;draw();}
+['title','style'].forEach(id=>$(id).addEventListener('input',()=>draw()));$('ratio').onchange=resize;
+$('logo').onchange=()=>{const f=$('logo').files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>10*1024*1024){$('status').textContent='Choose a PNG, JPG or WebP under 10 MB.';return;}const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{logo=img;URL.revokeObjectURL(url);draw();$('status').textContent='Logo loaded.';};img.onerror=()=>{URL.revokeObjectURL(url);$('status').textContent='Unable to open image.';};img.src=url;};
+$('clear').onclick=()=>{logo=null;$('logo').value='';draw();};
+$('still').onclick=()=>{draw();c.toBlob(b=>{if(!b){$('status').textContent='Image export failed.';return;}const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='doomsday-title.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);},'image/png');};
+$('video').onclick=async()=>{
+if(busy)return;
+if(!window.MediaRecorder||!c.captureStream){$('status').textContent='Video export is not supported in this browser. Try a recent Chrome browser.';return;}
+const mime=['video/mp4','video/webm;codecs=vp9','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!mime){$('status').textContent='No supported video recording format.';return;}
+busy=true;const controls=[...document.querySelectorAll('input,select,button')];controls.forEach(e=>e.disabled=true);$('download').hidden=true;let stream,rec,raf;
+try{stream=c.captureStream(30);rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000});const chunks=[];const done=new Promise((resolve,reject)=>{rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};rec.onstop=resolve;rec.onerror=()=>reject(Error('Recording failed.'));});const duration=Number($('duration').value),start=performance.now();$('status').textContent='Recording intro… keep this page open.';draw(0);rec.start();await new Promise(resolve=>{function frame(now){const t=(now-start)/1000;draw(t);if(t<duration)raf=requestAnimationFrame(frame);else resolve();}raf=requestAnimationFrame(frame);});rec.stop();await done;const blob=new Blob(chunks,{type:mime});if(!blob.size)throw Error('Empty video export.');if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(blob);$('download').href=videoUrl;$('download').download='doomsday-intro.'+(mime.includes('mp4')?'mp4':'webm');$('download').textContent='Download intro video';$('download').hidden=false;$('status').textContent='Your intro is ready.';}catch(e){$('status').textContent=e.message||'Video export failed.';}finally{if(raf)cancelAnimationFrame(raf);if(rec&&rec.state!=='inactive')rec.stop();if(stream)stream.getTracks().forEach(t=>t.stop());controls.forEach(e=>e.disabled=false);busy=false;draw();}
+};draw();
+</script></body></html>
