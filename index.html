@@ -301,6 +301,13 @@ body:has(#dashboardPage:not(.hidden)) .topbar button {color:#17482d}
 #dashboardPage .status.error {color:#a52a24}
 #dashboardPage .status.success {color:#23633a}
 </style>
+<style id="group-logo-motion">
+#dashboardPage {isolation:isolate}
+#dashboardPage .group-watermark {position:absolute;z-index:-1;pointer-events:none;top:32px;right:4%;width:clamp(90px,20vw,220px);height:auto;opacity:.13;animation:groupFloat 9s ease-in-out infinite;filter:drop-shadow(0 6px 12px rgba(23,60,40,.12))}
+@keyframes groupFloat {0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(9px) rotate(2deg)}}
+@media(max-width:640px){#dashboardPage .group-watermark{width:90px;top:24px;right:12px;opacity:.09}}
+@media(prefers-reduced-motion:reduce){#dashboardPage .group-watermark{animation:none}}
+</style>
 </head>
 <body class="creator-intro-only">
 <video id="creatorIntroBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-sequence-v1" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
@@ -382,6 +389,7 @@ body:has(#dashboardPage:not(.hidden)) .topbar button {color:#17482d}
   </main>
 
   <main id="dashboardPage" class="dashboard hidden">
+    <img class="group-watermark" src="technoryn-group-logo.png" alt="" aria-hidden="true" onerror="this.hidden=true">
     <div class="dash-head">
       <div><div class="eyebrow">Your private workspace</div><h1>Welcome, Creator.</h1><p>A space for your next great idea.</p></div>
       <div class="account-controls"><div class="account-pill" id="accountEmail">Signed in</div><button class="btn btn-light" id="dashResetPassword" type="button">Change password</button><button class="btn btn-light" id="dashSignOut" type="button">Sign out</button></div>
