@@ -589,12 +589,12 @@ body:has(#homePage:not(.hidden)) #headerGetStarted:hover{background:#f4eee5!impo
   <div class="modal-backdrop hidden" id="otpModal" role="dialog" aria-modal="true" aria-labelledby="otpTitle">
     <section class="modal" id="otpStart">
       <button class="close-modal" id="otpClose" type="button" aria-label="Close">×</button>
-      <h2 id="otpTitle">Sign in</h2><p class="modal-sub">We will send a 6-digit code to your email or phone.</p>
+      <h2 id="otpTitle">Continue with email</h2><p class="modal-sub">Enter your email address to receive a 6-digit verification code.</p>
       <form id="otpForm">
-        <div class="field"><label for="otpContact">Email or phone number</label><input id="otpContact" type="text" autocomplete="username" placeholder="you@example.com or +91…" required></div>
+        <div class="field"><label for="otpContact">Email address</label><input id="otpContact" type="email" autocomplete="email" placeholder="you@gmail.com" required></div>
         <button class="btn btn-primary full" id="otpSend" type="submit">Send code</button>
       </form>
-      <div class="modal-links"><button class="link-btn" id="otpPassword" type="button">Use password or Google instead</button></div>
+      
       <div class="status" id="otpStatus" role="status" aria-live="polite"></div>
     </section>
     <div id="otpStep" class="hidden" style="position:fixed;left:50%;top:50%;width:430px;height:730px">
@@ -1363,16 +1363,14 @@ async function exportVideoEditor(){
     function closeOtp() { showOtpStart(); $("otpModal").classList.add("hidden"); }
     async function sendOtp() {
       if (!supabaseClient) throw new Error("Sign-in is not available right now. Please refresh.");
-      const { error } = await supabaseClient.auth.signInWithOtp({ ...otpTarget, options: { shouldCreateUser: false } });
+      const { error } = await supabaseClient.auth.signInWithOtp({ ...otpTarget, options: { shouldCreateUser: true } });
       if (error) throw error;
     }
     $("otpForm").addEventListener("submit", async event => {
       event.preventDefault();
       const value = $("otpContact").value.trim();
-      const phone = value.replace(/[\s()-]/g, "");
-      if (value.includes("@")) otpTarget = { email: value };
-      else if (/^\+[1-9]\d{7,14}$/.test(phone)) otpTarget = { phone };
-      else return setStatus($("otpStatus"), "Enter an email, or a phone number with country code (+91…).", "error");
+      if (!$("otpContact").checkValidity()) return;
+      otpTarget = { email: value };
       $("otpSend").disabled = true;
       setStatus($("otpStatus"), "Sending code…");
       try {
@@ -1404,12 +1402,12 @@ async function exportVideoEditor(){
     });
     $("otpClose").addEventListener("click", closeOtp);
     $("otpCloseStep").addEventListener("click", closeOtp);
-    $("otpPassword").addEventListener("click", () => { closeOtp(); openLogin("signin"); });
+
 
     $("headerSignIn").addEventListener("click", openOtp);
-    $("headerGetStarted").addEventListener("click", () => openLogin("signup"));
-    $("heroGetStarted").addEventListener("click", () => openLogin("signup"));
-    $("stripGetStarted").addEventListener("click", () => openLogin("signup"));
+    $("headerGetStarted").addEventListener("click", openOtp);
+    $("heroGetStarted").addEventListener("click", openOtp);
+    $("stripGetStarted").addEventListener("click", openOtp);
     $("closeModal").addEventListener("click", closeLogin);
     $("toggleAuthMode").addEventListener("click", () => setAuthMode(authMode === "signin" ? "signup" : "signin"));
     $("authForm").addEventListener("submit", handleEmailAuth);
