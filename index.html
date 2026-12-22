@@ -281,6 +281,26 @@ body.creator-intro-only>:not(video){visibility:hidden!important;opacity:0!import
 /* Hide obsolete intro-shell elements, not the actual intro background video. */
 #creatorIntroOverlay,#creatorIntroVideo,.creator-intro-overlay,.creator-intro-screen{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style>
+<style id="creator-white-workspace">
+/* White workspace; retain the existing sign-in and creation flows. */
+body:has(#dashboardPage:not(.hidden)) {background:#fff;color:#183c2a}
+body:has(#dashboardPage:not(.hidden)) .bg-video,
+body:has(#dashboardPage:not(.hidden)) .cinema-scrim,
+body:has(#dashboardPage:not(.hidden)) .cinema-vignette {display:none}
+body:has(#dashboardPage:not(.hidden)) .topbar {background:#fff;border-bottom:1px solid #e1e9e3}
+body:has(#dashboardPage:not(.hidden)) .topbar .brand,
+body:has(#dashboardPage:not(.hidden)) .topbar a,
+body:has(#dashboardPage:not(.hidden)) .topbar button {color:#17482d}
+#dashboardPage {--cream:#173b28;--soft:#3f5548;--dim:#53695b;--line:#d9e5dc;--base:#fff;background:#fff;color:#173b28}
+#dashboardPage .tool-card,#dashboardPage .credit-card,#dashboardPage .history-panel,#dashboardPage .creator-panel {background:#fff;border:1px solid #d9e5dc;box-shadow:0 5px 20px rgba(20,60,35,.07)}
+#dashboardPage .tool-card:hover {background:#f7faf7;border-color:#9dbba5}
+#dashboardPage .btn-primary {background:#17603a;color:#fff}
+#dashboardPage .btn-light,#dashboardPage .btn-dark,#dashboardPage .account-pill,#dashboardPage .feature-icon {background:#f0f6f1;color:#17482d}
+#dashboardPage textarea,#dashboardPage input[type=file],#dashboardPage .assistant-messages,#dashboardPage .editor-stage,#dashboardPage .editor-controls {background:#f7faf7;color:#173b28}
+#dashboardPage .assistant-message {color:#173b28}
+#dashboardPage .status.error {color:#a52a24}
+#dashboardPage .status.success {color:#23633a}
+</style>
 </head>
 <body class="creator-intro-only">
 <video id="creatorIntroBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-sequence-v1" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
