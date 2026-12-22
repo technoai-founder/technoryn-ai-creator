@@ -357,6 +357,22 @@ body:has(#dashboardPage:not(.hidden)){background:#f4eee5!important}
 #dashboardPage .tool-card,#dashboardPage .credit-card,#dashboardPage .history-panel,#dashboardPage .creator-panel{background:#fffdf9!important;border-color:#ded1c0!important}
 body:has(#dashboardPage:not(.hidden)) .topbar{background:#fffdf9!important}
 </style>
+<style id="signed-out-white-logo">
+body:has(#homePage:not(.hidden)){
+ background:#fff!important;color:#30271f;--cream:#30271f;--soft:#59483a;--dim:#705b49;--line:rgba(89,72,58,.22)
+}
+body:has(#homePage:not(.hidden)) .cinema-scrim,
+body:has(#homePage:not(.hidden)) .cinema-vignette,
+body:has(#homePage:not(.hidden)) .bg-video{display:none!important}
+body:has(#homePage:not(.hidden)) .topbar{background:#fff;border-bottom:1px solid #eee7df;color:#30271f}
+body:has(#homePage:not(.hidden)) .brand-mark{
+ font-size:0;border:0;width:42px;height:42px;background:transparent url("technoryn-group-logo.svg") center/contain no-repeat
+}
+body:has(#homePage:not(.hidden)) .page-body{background:#fff}
+body:has(#homePage:not(.hidden)) .prisma-pill{background:#f4eee5;color:#30271f;border-color:#ded1c0}
+body:has(#homePage:not(.hidden)) .prisma-pill-icon{background:#30271f;color:#fff}
+body:has(#homePage:not(.hidden)) .feature{background:#fffdf9}
+</style>
 </head>
 <body>
 <div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
