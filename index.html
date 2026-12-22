@@ -369,10 +369,7 @@ body:has(#dashboardPage:not(.hidden)){background:#f4eee5!important}
 body:has(#dashboardPage:not(.hidden)) .topbar{background:#fffdf9!important}
 </style>
 </head>
-<body class="creator-intro-only">
-<video id="creatorIntroBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-sequence-v1" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
-<video id="creatorDoomsdayBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-doomsday.mp4?v=creator-studio-clean-doomsday-bg-v4" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
-<video id="creatorRulerBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-background.mp4?v=creator-studio-ruler-bg-v4" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
+<body>
 <div class="cinema-scrim" aria-hidden="true"></div><div class="cinema-vignette" aria-hidden="true"></div>
 <header class="topbar">
     <a class="brand" href="#top" aria-label="TECHNORYN AI Creator home"><span class="brand-mark" aria-hidden="true">T</span><span>TECHNORYN AI<small>CREATOR STUDIO</small></span></a>
@@ -581,67 +578,6 @@ body:has(#dashboardPage:not(.hidden)) .topbar{background:#fffdf9!important}
   </div>
 
   <script>(function(){var items=document.querySelectorAll(".reveal");var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce||!("IntersectionObserver" in window)){items.forEach(function(el){el.classList.add("in")});return}var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target)}})},{threshold:.14,rootMargin:"0px 0px -8% 0px"});items.forEach(function(el){observer.observe(el)})})();</script>
-<script id="creator-video-sequence">
-(function(){
- var intro=document.getElementById("creatorIntroBackground");
- var doom=document.getElementById("creatorDoomsdayBackground");
- var ruler=document.getElementById("creatorRulerBackground");
- if(!intro||!doom||!ruler)return;
- var stage=1, introTimer=null, failsafe=null;
- function play(v){
-  v.muted=true;
-  var p=v.play();
-  if(p&&p.catch)p.catch(function(){});
- }
- function show(v){
-  [intro,doom,ruler].forEach(function(x){
-   x.classList.toggle("is-active",x===v);
-   x.classList.toggle("is-hidden",x!==v);
-  });
- }
- function startDoom(){
-  if(stage!==1)return;
-  stage=2;
-  clearTimeout(introTimer);clearTimeout(failsafe);
-  document.body.classList.remove("creator-intro-only");
-  show(doom);
-  try{doom.currentTime=0;}catch(e){}
-  play(doom);
- }
- function startRuler(){
-  if(stage>=3)return;
-  stage=3;
-  show(ruler);
-  try{ruler.currentTime=0;}catch(e){}
-  play(ruler);
- }
- intro.addEventListener("playing",function(){
-  if(stage!==1||introTimer)return;
-  clearTimeout(failsafe);
-  introTimer=setTimeout(startDoom,3500);
- },{once:true});
- intro.addEventListener("ended",startDoom,{once:true});
- intro.addEventListener("error",startDoom,{once:true});
- doom.addEventListener("ended",startRuler,{once:true});
- doom.addEventListener("error",function(){if(stage===2)startRuler();},{once:true});
- ruler.addEventListener("error",function(){
-  if(stage===3)setTimeout(function(){try{ruler.load();}catch(e){}play(ruler);},1200);
- });
- function resume(){
-  if(document.hidden)return;
-  if(stage===1)play(intro);
-  else if(stage===2)play(doom);
-  else if(stage===3)play(ruler);
- }
- document.addEventListener("pointerdown",resume,{passive:true});
- document.addEventListener("touchstart",resume,{passive:true});
- document.addEventListener("visibilitychange",resume);
- show(intro);
- intro.load();doom.load();ruler.load();
- play(intro);
- failsafe=setTimeout(function(){if(stage===1)startDoom();},8000);
-})();
-</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     "use strict";
