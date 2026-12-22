@@ -246,17 +246,6 @@ button:disabled{cursor:not-allowed;opacity:.58}
   .is-loading:before{animation-duration:2.4s}
 }
 
-/* Creator Studio cinematic sequence: intro, Doomsday, then Ruler. */
-.bg-video{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100svh!important;height:100dvh!important;min-width:100vw!important;min-height:100%!important;object-fit:cover!important;object-position:center center!important;z-index:0!important;background:transparent!important;pointer-events:none;opacity:0;transition:opacity .7s ease}
-#creatorIntroBackground{opacity:1}
-#creatorDoomsdayBackground,#creatorRulerBackground{opacity:0}
-#creatorDoomsdayBackground.is-active,#creatorRulerBackground.is-active{opacity:1}
-.bg-video.is-hidden{opacity:0!important}
-@media(max-aspect-ratio:3/4){.bg-video{object-fit:cover!important;object-position:center center!important}}
-@media(prefers-reduced-motion:reduce){.bg-video{transition:none}}
-/* During the 3.5-second opening, show only the intro video — no navigation, tabs, text or dashboard. */
-body.creator-intro-only{background:#000!important;overflow:hidden!important}
-body.creator-intro-only>:not(video){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 </style>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <script>
