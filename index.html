@@ -308,6 +308,15 @@ body:has(#dashboardPage:not(.hidden)) .topbar button {color:#17482d}
 @media(max-width:640px){#dashboardPage .group-watermark{width:90px;top:24px;right:12px;opacity:.09}}
 @media(prefers-reduced-motion:reduce){#dashboardPage .group-watermark{animation:none}}
 </style>
+<style id="workspace-final-fixes">
+#dashboardPage .group-watermark{z-index:0;opacity:.16;top:22px;right:4%;width:clamp(85px,16vw,170px)}
+#dashboardPage > :not(.group-watermark){position:relative;z-index:1}
+#dashboardPage .credit-number.employee-balance{font-size:0}
+#dashboardPage .credit-number.employee-balance::after{font-size:84px;content:"∞";vertical-align:baseline}
+body:has(#dashboardPage:not(.hidden)) .brand-mark{font-size:0;border:0;background:transparent;width:42px;height:42px;background-image:url("technoryn-group-logo.svg");background-size:contain;background-repeat:no-repeat;background-position:center}
+body:has(#dashboardPage:not(.hidden)) .brand small{color:#53695b}
+@media(max-width:640px){#dashboardPage .group-watermark{width:72px;top:15px;right:12px;opacity:.12}#dashboardPage .credit-number.employee-balance::after{font-size:64px}}
+</style>
 </head>
 <body class="creator-intro-only">
 <video id="creatorIntroBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-sequence-v1" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
@@ -389,7 +398,7 @@ body:has(#dashboardPage:not(.hidden)) .topbar button {color:#17482d}
   </main>
 
   <main id="dashboardPage" class="dashboard hidden">
-    <img class="group-watermark" src="technoryn-group-logo.png" alt="" aria-hidden="true" onerror="this.hidden=true">
+    <img class="group-watermark" src="technoryn-group-logo.svg" alt="" aria-hidden="true" onerror="this.hidden=true">
     <div class="dash-head">
       <div><div class="eyebrow">Your private workspace</div><h1>Welcome, Creator.</h1><p>A space for your next great idea.</p></div>
       <div class="account-controls"><div class="account-pill" id="accountEmail">Signed in</div><button class="btn btn-light" id="dashResetPassword" type="button">Change password</button><button class="btn btn-light" id="dashSignOut" type="button">Sign out</button></div>
