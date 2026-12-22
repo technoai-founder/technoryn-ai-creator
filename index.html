@@ -357,6 +357,17 @@ body:has(#dashboardPage:not(.hidden)) .cinema-vignette{display:none!important}
 body:has(#dashboardPage:not(.hidden)) .topbar{background:rgba(255,253,249,.94);color:#30271f}
 body:has(#dashboardPage:not(.hidden)) .topbar .brand,body:has(#dashboardPage:not(.hidden)) .topbar .prisma-nav a{color:#30271f}
 </style>
+<style id="clean-workspace-background">
+/* Keep the workspace legible: no oversized emblem behind content. */
+body:has(#dashboardPage:not(.hidden))::before{display:none!important;animation:none!important}
+body:has(#dashboardPage:not(.hidden)){background:#f4eee5!important}
+#dashboardPage:not(.hidden){background:radial-gradient(ellipse at 95% 5%,rgba(189,129,80,.10),transparent 40%),linear-gradient(160deg,#fffaf3,#f4eee5 60%,#eadfce)!important}
+#dashboardPage .group-watermark{display:none!important}
+#dashboardPage .dash-head{padding:0;min-width:0}
+#dashboardPage .dash-head h1{overflow-wrap:anywhere}
+#dashboardPage .tool-card,#dashboardPage .credit-card,#dashboardPage .history-panel,#dashboardPage .creator-panel{background:#fffdf9!important;border-color:#ded1c0!important}
+body:has(#dashboardPage:not(.hidden)) .topbar{background:#fffdf9!important}
+</style>
 </head>
 <body class="creator-intro-only">
 <video id="creatorIntroBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-sequence-v1" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
