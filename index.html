@@ -578,6 +578,7 @@ body:has(#homePage:not(.hidden)) #headerGetStarted:hover{background:#f4eee5!impo
     <section class="modal">
       <button class="close-modal" id="closeModal" type="button" aria-label="Close">×</button>
       <h2 id="modalTitle">Welcome back</h2><p class="modal-sub" id="modalSubtitle">Sign in to continue to your creator workspace.</p>
+      <div id="signinMethodNotice" style="margin:0 0 14px;padding:12px;border:1px solid #d9c8b8;border-radius:12px;background:#fffdf9;color:#523a2b;font-size:14px;line-height:1.45"><strong>Sign-in method</strong><div style="margin-top:5px">Email and password</div><div style="margin-top:4px;color:#705b4d">Phone sign-in and email verification codes are not available yet.</div></div>
       <form id="authForm">
         <div class="field" id="emailField"><label for="emailInput">Email address</label><input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" required></div>
         <div class="field"><label for="passwordInput" id="passwordLabel">Password</label><div class="pw-wrap"><input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="pw-toggle" id="togglePassword" type="button" aria-controls="passwordInput" aria-pressed="false" aria-label="Show password">Show</button></div></div>
@@ -646,6 +647,7 @@ body:has(#homePage:not(.hidden)) #headerGetStarted:hover{background:#f4eee5!impo
         : signingUp
           ? "Create your TECHNORYN AI Creator account to get started."
           : "Sign in to continue to your creator workspace.";
+      $("signinMethodNotice").classList.toggle("hidden", signingUp || recovering);
       $("emailSubmit").textContent = submitLabel();
       $("toggleAuthMode").textContent = signingUp ? "Already have an account? Sign in" : "Create an account";
       $("forgotPassword").classList.toggle("hidden", signingUp || recovering);
