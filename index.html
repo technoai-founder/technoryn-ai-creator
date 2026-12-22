@@ -332,6 +332,22 @@ body:has(#dashboardPage:not(.hidden)) .brand small{color:#53695b}
 @media(max-width:640px){#dashboardPage .group-watermark{width:clamp(140px,42vw,220px);opacity:.38}}
 @media(prefers-reduced-motion:reduce){#dashboardPage .group-watermark{animation:none;transform:translate(-50%,-50%)}}
 </style>
+<style id="nature-background">
+/* The supplied artwork includes the compass emblem; move it with the artwork. */
+body:has(#dashboardPage:not(.hidden)){background:#fff}
+#dashboardPage{background:transparent!important}
+body:has(#dashboardPage:not(.hidden))::before{
+ content:"";position:fixed;inset:-12px;z-index:0;pointer-events:none;
+ background:#fff url("creator-background.png") center center / cover no-repeat;
+ animation:artworkDrift 14s ease-in-out infinite;
+}
+body:has(#dashboardPage:not(.hidden)) .topbar,
+#dashboardPage > :not(.group-watermark){position:relative;z-index:1}
+#dashboardPage .group-watermark{display:none!important}
+#dashboardPage .tool-card,#dashboardPage .credit-card,#dashboardPage .history-panel,#dashboardPage .creator-panel{background:rgba(255,255,255,.94)}
+@keyframes artworkDrift{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(6px) scale(1.015)}}
+@media(prefers-reduced-motion:reduce){body:has(#dashboardPage:not(.hidden))::before{animation:none}}
+</style>
 </head>
 <body class="creator-intro-only">
 <video id="creatorIntroBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-sequence-v1" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
