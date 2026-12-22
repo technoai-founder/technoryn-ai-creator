@@ -317,6 +317,21 @@ body:has(#dashboardPage:not(.hidden)) .brand-mark{font-size:0;border:0;backgroun
 body:has(#dashboardPage:not(.hidden)) .brand small{color:#53695b}
 @media(max-width:640px){#dashboardPage .group-watermark{width:72px;top:15px;right:12px;opacity:.12}#dashboardPage .credit-number.employee-balance::after{font-size:64px}}
 </style>
+<style id="fixed-centred-compass">
+/* Keep the existing company emblem centred in the viewport while scrolling. */
+#dashboardPage .group-watermark{
+ position:fixed;top:50%;left:50%;right:auto;bottom:auto;
+ width:clamp(150px,38vw,360px);height:auto;opacity:.42;
+ z-index:0;pointer-events:none;filter:drop-shadow(0 5px 12px rgba(23,60,40,.12));
+ animation:centredCompassFloat 8s ease-in-out infinite;
+}
+@keyframes centredCompassFloat{
+ 0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(-3deg)}
+ 50%{transform:translate(-50%,-50%) translateY(8px) rotate(3deg)}
+}
+@media(max-width:640px){#dashboardPage .group-watermark{width:clamp(140px,42vw,220px);opacity:.38}}
+@media(prefers-reduced-motion:reduce){#dashboardPage .group-watermark{animation:none;transform:translate(-50%,-50%)}}
+</style>
 </head>
 <body class="creator-intro-only">
 <video id="creatorIntroBackground" class="bg-video" src="https://technoryn-overlay-media.technoryn-ai.workers.dev/creator-intro.mp4?v=creator-intro-sequence-v1" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" aria-hidden="true"></video>
