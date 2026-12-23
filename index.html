@@ -1385,19 +1385,53 @@ async function exportVideoEditor(){
       $("otpModal").classList.add("hidden");
     }
 
+    let otpRequestInFlight = false;
+    let otpResendNotBefore = 0;
+
+    async function getOtpFunctionErrorMessage(error) {
+      const response = error?.context;
+      if (response && typeof response.clone === "function") {
+        try {
+          const payload = await response.clone().json();
+          if (typeof payload?.error === "string" && payload.error.trim()) return payload.error;
+        } catch (_) {}
+      }
+      return error?.message || "The verification code could not be sent. Please try again.";
+    }
+
     async function requestSecondFactorCode() {
       if (!supabaseClient || !currentSession) throw new Error("Your sign-in session is not available. Please sign in again.");
-      $("otpSend").disabled = true;
+      if (otpRequestInFlight) return;
+      const remainingMs = otpResendNotBefore - Date.now();
+      if (remainingMs > 0) {
+        const seconds = Math.ceil(remainingMs / 1000);
+        showOtpStart("Please wait " + seconds + " seconds before requesting another verification code.", "error");
+        return;
+      }
+      otpRequestInFlight = true;
+      $( "otpSend" ).disabled = true;
       setStatus($("otpStatus"), "Sending a verification code to " + (currentSession.user?.email || "your email") + "…");
       try {
         const { data, error } = await supabaseClient.functions.invoke("creator-google-otp", { body: { action: "start" } });
-        if (error) throw error;
+        if (error) {
+          const message = await getOtpFunctionErrorMessage(error);
+          const status = error?.context?.status;
+          if (status === 429) {
+            const longLimit = /too many codes/i.test(message);
+            otpResendNotBefore = Date.now() + (longLimit ? 60 * 60 * 1000 : 30 * 1000);
+            throw new Error(longLimit
+              ? "Too many verification codes have been requested. Please wait up to one hour before trying again."
+              : "Please wait 30 seconds before requesting another verification code. Your current code may still be valid.");
+          }
+          throw new Error(message);
+        }
         if (data?.verified) {
           otpVerifiedSessionId = getSessionIdentity(currentSession);
           closeOtp();
           await showDashboard(currentSession);
           return;
         }
+        if (data?.sent === true) otpResendNotBefore = Date.now() + 30 * 1000;
         $("otpFrame").src = "otp-key.html#" + encodeURIComponent(currentSession.user?.email || "");
         $("otpStart").classList.add("hidden");
         $("otpStep").classList.remove("hidden");
@@ -1405,6 +1439,7 @@ async function exportVideoEditor(){
       } catch (error) {
         showOtpStart(error.message || "The verification code could not be sent. Please try again.", "error");
       } finally {
+        otpRequestInFlight = false;
         $("otpSend").disabled = false;
       }
     }
